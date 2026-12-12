@@ -920,6 +920,7 @@ static void DrawGrid(ImDrawList* dl, const Page* p, Widget& w, bool on, float sc
             for (int i : order) {
                 Elem& src = els[i];
                 if (src.selOnly && !selHere) continue;
+                if (src.unselOnly && cur) continue;
                 if ((src.tileParity == 1 && idx % 2 == 1) || (src.tileParity == 2 && idx % 2 == 0)) continue;   // (striped rows)
                 if ((src.role == "on" && it.on != 1) || (src.role == "off" && it.on != 0)) continue;   // (a live list item's state)
                 if (src.role == "lock" && !it.locked && !preview) continue;   // (a locked item's padlock)
@@ -932,9 +933,11 @@ static void DrawGrid(ImDrawList* dl, const Page* p, Widget& w, bool on, float sc
                 }
                 Elem e = src;
                 anim::CopyLoad(src, idx, e);   // (its clips go on from last frame)
-                {   // {tile}: this tile's number (0 = the first) in its show-if, text and texture
+                {   // {tile}: this tile's number (0 = the first) in its show-if, text and texture; {i} in its show-if the
+                    // item's number from 1, as a live list's keys count them (<key>.{i}.installed)
                     auto put = [&](std::string& x) { for (size_t k; (k = x.find("{tile}")) != std::string::npos;) x.replace(k, 6, std::to_string(idx)); };
                     if (e.showIf.find("{tile}") != std::string::npos) put(e.showIf);
+                    for (size_t k; (k = e.showIf.find("{i}")) != std::string::npos;) e.showIf.replace(k, 3, std::to_string(idx + 1));
                     if (e.text.find("{tile}") != std::string::npos) put(e.text);
                     if (e.tex.find("{tile}") != std::string::npos) { put(e.tex); e.texIdx = -1; }
                 }
@@ -962,7 +965,7 @@ static void DrawGrid(ImDrawList* dl, const Page* p, Widget& w, bool on, float sc
                     if (e.role == "label" && e.text.find('{') == std::string::npos) e.text = it.label;
                     if (e.role == "value" && kind >= 0 && e.text.find('{') == std::string::npos) e.text = val;
                     if (e.role == "value" && kind < 0 && e.text.find('{') == std::string::npos) e.text = it.value;   // (a live list item's <key>.N.value)
-                    put("{item}", it.label); put("{value}", val); put("{i}", std::to_string(idx + 1)); put("{count}", std::to_string(n));
+                    put("{item}", it.label); put("{value}", kind < 0 ? it.value : val);   // (a live list: its item's <key>.N.value) put("{i}", std::to_string(idx + 1)); put("{count}", std::to_string(n));
                     if (bs) { put("{binding}", bs->label); put("{input}", waiting ? std::string("???") : bs->current ? bs->current() : std::string()); }
                     if (cur && p && p->useSel && (e.role == "label" || e.role == "value")) {
                         memcpy(e.col, p->selCol, sizeof e.col);
@@ -1509,7 +1512,10 @@ static void ElemMenuProps(Elem& e) {
         "page: header text - the menu's title (its right-click menu: Header text); its own text where the menu has none.\n"
         "  {page.title} puts the title into any text. In a shared / linked group it's the title of the menu on screen.");
     Widget* inGrid = WidgetFor(e.group); bool tile = inGrid && GridLike(*inGrid);
-    if (tile) { ImGui::SameLine(); if (ImGui::Checkbox("selected tile only", &e.selOnly)) g_dirty = true; }
+    if (tile) {
+        ImGui::SameLine(); if (ImGui::Checkbox("selected tile only", &e.selOnly)) { if (e.selOnly) e.unselOnly = false; g_dirty = true; }
+        ImGui::SameLine(); if (ImGui::Checkbox("other tiles only", &e.unselOnly)) { if (e.unselOnly) e.selOnly = false; g_dirty = true; }
+    }
     if (tile && ImGui::IsItemHovered()) ImGui::SetTooltip("Drawn on the selected tile only (a highlight that follows the cursor, the picker arrows).");
     Widget* gw = WidgetFor(e.group);
     if (gw && GridLike(*gw) && GridHasTiles(*gw) && GridPiece(e)) {   // a grid's piece: the kinds of tile it's on

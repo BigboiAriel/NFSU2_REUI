@@ -336,6 +336,7 @@ struct Elem {
     int texIdx = -2, fontIdx = -2;        // resolved lazily (-2: not yet)
     std::string role;                     // menus: what it does in its row / page (uied_menu.inc)
     bool selOnly = false;                 // menus: shown on the selected row only
+    bool unselOnly = false;               // menus: shown on every row but the selected one
     bool wrap = false;                    // text: broken into lines to fit its box width (a game screen's long message)
     bool swapAnim = false;                // text: a change of its text animates as the game's help bar ticker does (the
                                           // name / cash: Fade_Out the old, Fade_In the new - SwapText)
@@ -2224,6 +2225,7 @@ static void PutElemS(std::string& o, int m, const Elem& e) {   // one element as
     } else Pf(o, "font=%s\ntext=%s\nalign=%d\n", e.font.c_str(), Esc(e.text).c_str(), e.align);
     if (!e.role.empty()) Pf(o, "role=%s\n", e.role.c_str());
     if (e.selOnly) Pf(o, "selonly=1\n");
+    if (e.unselOnly) Pf(o, "unselonly=1\n");
     if (e.tileKinds) Pf(o, "tilekinds=%d\n", e.tileKinds);
     if (e.tileParity) Pf(o, "tileparity=%d\n", e.tileParity);
     if (e.afterLabel) Pf(o, "afterlabel=1\n");
@@ -2319,6 +2321,7 @@ static void ElemKey(Elem& e, const std::string& k, const std::string& v) {   // 
     else if (k == "highlight") { e.hiMine = true; sscanf(v.c_str(), "%f %f %f %f", &e.hiCol[0], &e.hiCol[1], &e.hiCol[2], &e.hiCol[3]); }
     else if (k == "role") e.role = v;
     else if (k == "selonly") e.selOnly = atoi(v.c_str()) != 0;
+    else if (k == "unselonly") e.unselOnly = atoi(v.c_str()) != 0;
     else if (k == "tilekinds") e.tileKinds = atoi(v.c_str()) & 15;
     else if (k == "tileparity") e.tileParity = std::max(0, std::min(2, atoi(v.c_str())));
     else if (k == "afterlabel") e.afterLabel = atoi(v.c_str()) != 0;

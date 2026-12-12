@@ -300,7 +300,7 @@ static void PApplyChanged(const Elem& was, const Elem& now, const std::vector<El
     PF(showIf) PF(tint) PF(row) PF(hiMine) PA(hiCol) PF(hiTok) PF(hiTokA)
     PF(bindKind) PF(bind) PF(bindMin) PF(bindMax) PF(rotMin) PF(rotMax) PF(cutLo) PF(cutHi)
     PF(anim) PF(bounceScale) PF(bounceMs) PF(bounceGlow) PF(bounceAlpha) PF(keys) PF(playOn)
-    PF(role) PF(selOnly) PF(tileKinds) PF(tileParity) PF(afterLabel)
+    PF(role) PF(selOnly) PF(unselOnly) PF(tileKinds) PF(tileParity) PF(afterLabel)
 #undef PF
 #undef PA
 #undef PG
