@@ -10378,12 +10378,12 @@ group=Garage/Change Parts/Performance Parts/Performance Upgrade/Torque meter
 layer=1
 shape=1.5 1.5 1.5 1.5 0
 fill=0.8118 0.502 0.1882 1
+filltoken=hud.orange 1
 showif=gm.upgrade.parts
 bind=car.torque
 bindkind=1
 bindrange=0 100
 colortoken=hud.line 1
-filltoken=hud.orange 1
 
 [element]
 mode=menus
@@ -10401,12 +10401,12 @@ group=Garage/Change Parts/Performance Parts/Performance Upgrade/Torque meter
 layer=2
 shape=1.5 1.5 1.5 1.5 0
 fill=0.4588 0.0431 0.0431 1
+filltoken=hud.red 1
 showif=gm.upgrade.parts
 bind=car.torque.installed
 bindkind=1
 bindrange=0 100
 colortoken=hud.line 1
-filltoken=hud.red 1
 
 [element]
 mode=menus
@@ -10468,12 +10468,12 @@ group=Garage/Change Parts/Performance Parts/Performance Upgrade/Power meter
 layer=1
 shape=1.5 1.5 1.5 1.5 0
 fill=0.8118 0.502 0.1882 1
+filltoken=hud.orange 1
 showif=gm.upgrade.parts
 bind=car.power
 bindkind=1
 bindrange=0 100
 colortoken=hud.line 1
-filltoken=hud.orange 1
 
 [element]
 mode=menus
@@ -10491,12 +10491,12 @@ group=Garage/Change Parts/Performance Parts/Performance Upgrade/Power meter
 layer=2
 shape=1.5 1.5 1.5 1.5 0
 fill=0.4588 0.0431 0.0431 1
+filltoken=hud.red 1
 showif=gm.upgrade.parts
 bind=car.power.installed
 bindkind=1
 bindrange=0 100
 colortoken=hud.line 1
-filltoken=hud.red 1
 
 [element]
 mode=menus
@@ -11092,7 +11092,7 @@ w=549
 h=24
 scale=1
 color=0.8824 0.8824 0.8824 0
-visible=1
+visible=0
 group=Garage/Change Parts/Performance Parts/Performance Upgrade/Parts
 layer=1
 shape=7 7 7 7 0
@@ -15148,6 +15148,125 @@ pack=
 uv=0 0 1 1
 showif=paint.locked
 
+[element]
+mode=menus
+type=text
+name=Option 1 status selected
+anchor=4
+x=198
+y=-63
+w=0
+h=64
+scale=0.6
+color=1 1 1 1
+visible=1
+group=Garage/Change Parts/Performance Parts/Performance Upgrade/Parts
+layer=2
+font=conduitmditc_tt21i
+text={value}
+align=1
+selonly=1
+showif=gm.upgrade.{i}.installed
+colortoken=hud.text 1
+
+[element]
+mode=menus
+type=text
+name=Option 1 status installed
+anchor=4
+x=198
+y=-63
+w=0
+h=64
+scale=0.6
+color=0.8118 0.502 0.1882 1
+visible=1
+group=Garage/Change Parts/Performance Parts/Performance Upgrade/Parts
+layer=2
+font=conduitmditc_tt21i
+text={value}
+align=1
+unselonly=1
+showif=gm.upgrade.{i}.installed
+colortoken=hud.orange 1
+
+[element]
+mode=menus
+type=text
+name=Part status installed
+anchor=4
+x=232
+y=-29
+w=0
+h=64
+scale=0.6
+color=0.8118 0.502 0.1882 1
+visible=1
+group=Garage/Change Parts/Performance Parts/Performance Upgrade/Package Contents
+layer=2
+font=conduitmditc_tt21i
+text={value}
+align=1
+showif=gm.package.{i}.installed
+colortoken=hud.orange 1
+
+[element]
+mode=menus
+type=shape
+name=Installed dot
+anchor=4
+x=272
+y=-29
+w=8
+h=8
+scale=1
+color=0.8824 0.8824 0.8824 0
+visible=1
+group=Garage/Change Parts/Performance Parts/Performance Upgrade/Package Contents
+layer=2
+shape=4 4 4 4 0
+fill=0.8118 0.502 0.1882 1
+filltoken=hud.orange 1
+showif=gm.package.{i}.installed
+
+[element]
+mode=menus
+type=shape
+name=Option 1 ownership Highlight
+anchor=4
+x=199
+y=-63
+w=128
+h=24
+scale=1
+color=0.8824 0.8824 0.8824 1
+visible=1
+group=Garage/Change Parts/Performance Parts/Performance Upgrade/Parts
+shape=0 7 7 0 0
+fill=0 0 0 0.501961
+selonly=1
+showif=gm.upgrade.shown
+colortoken=hud.line 1
+
+[element]
+mode=menus
+type=shape
+name=Option 1 Highlight
+anchor=4
+x=-77
+y=-63
+w=418
+h=24
+scale=1
+color=0.8824 0.8824 0.8824 1
+visible=1
+group=Garage/Change Parts/Performance Parts/Performance Upgrade/Parts
+shape=7 0 0 7 0
+fill=0 0 0 0.501961
+selonly=1
+showif=gm.upgrade.shown
+colortoken=hud.line 1
+
 [page]
 group=Pause 1/Pause Options/Unipad Options
 start=0
@@ -16127,84 +16246,3 @@ carousel=1 0 1 0 0.85
 grid=3 1 444 62 -221.7 -179.3 126 62 1 1 0.3 -148.3 33 0 0 1
 tile=Button 1
 num=0 1 0.05 0
-
-[element]
-mode=menus
-type=text
-name=Option 1 status selected
-anchor=4
-x=198
-y=-63
-w=0
-h=64
-scale=0.6
-color=1 1 1 1
-visible=1
-group=Garage/Change Parts/Performance Parts/Performance Upgrade/Parts
-layer=2
-font=conduitmditc_tt21i
-text={value}
-align=1
-showif=gm.upgrade.{i}.installed
-colortoken=hud.text 1
-selonly=1
-
-[element]
-mode=menus
-type=text
-name=Option 1 status installed
-anchor=4
-x=198
-y=-63
-w=0
-h=64
-scale=0.6
-color=0.8118 0.502 0.1882 1
-visible=1
-group=Garage/Change Parts/Performance Parts/Performance Upgrade/Parts
-layer=2
-font=conduitmditc_tt21i
-text={value}
-align=1
-showif=gm.upgrade.{i}.installed
-colortoken=hud.orange 1
-unselonly=1
-
-[element]
-mode=menus
-type=text
-name=Part status installed
-anchor=4
-x=232
-y=-29
-w=0
-h=64
-scale=0.6
-color=0.8118 0.502 0.1882 1
-visible=1
-group=Garage/Change Parts/Performance Parts/Performance Upgrade/Package Contents
-layer=2
-font=conduitmditc_tt21i
-text={value}
-align=1
-showif=gm.package.{i}.installed
-colortoken=hud.orange 1
-
-[element]
-mode=menus
-type=shape
-name=Installed dot
-anchor=4
-x=272
-y=-29
-w=8
-h=8
-scale=1
-color=0.8824 0.8824 0.8824 0
-visible=1
-group=Garage/Change Parts/Performance Parts/Performance Upgrade/Package Contents
-layer=2
-shape=4 4 4 4 0
-fill=0.8118 0.502 0.1882 1
-filltoken=hud.orange 1
-showif=gm.package.{i}.installed
