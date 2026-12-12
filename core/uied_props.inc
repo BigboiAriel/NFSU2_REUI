@@ -80,7 +80,7 @@ static void PVectors(Elem& e) {
                 if (ImGui::Selectable(lb.c_str(), e.cutTarget == "group:" + n)) { e.cutTarget = "group:" + n; g_dirty = true; }
             }
             ImGui::SeparatorText("one shape");
-            for (auto& o : Elems()) if (o.type == E_SHAPE && !o.cut && !o.merge && &o != &e && !MenuEdOff(o.group) && ImGui::Selectable((o.name + "##one" + std::to_string((size_t)&o)).c_str(), e.cutTarget == o.name)) { e.cutTarget = o.name; g_dirty = true; }
+            for (auto& o : Elems()) if (o.type == E_SHAPE && !o.merge && &o != &e && !MenuEdOff(o.group) && ImGui::Selectable((o.name + "##one" + std::to_string((size_t)&o)).c_str(), e.cutTarget == o.name)) { e.cutTarget = o.name; g_dirty = true; }
             ImGui::EndCombo();
         }
         PTip(e.merge ? "What it merges into: every shape in its own group, every shape in another group (and the groups inside it),\nor one shape by name (usually: one shape)."
@@ -91,7 +91,7 @@ static void PVectors(Elem& e) {
                      : "Cuts this much wider than the cutter itself (units): room around what sits in the cut-out.\nNegative: the cut is that much smaller than the cutter. Ctrl + click to type.");
         ImGui::EndDisabled();
         int cutters = 0, mergers = 0;
-        if (!e.cut && !e.merge) for (auto& o : Elems()) if (o.type == E_SHAPE && &o != &e && (o.cut || o.merge) && CutHits(o, e)) ++(o.cut ? cutters : mergers);
+        if (!e.merge) for (auto& o : Elems()) if (o.type == E_SHAPE && &o != &e && (o.cut || o.merge) && CutHits(o, e) && !(e.cut && (o.merge || CutHits(e, o)))) ++(o.cut ? cutters : mergers);
         if (cutters || mergers) {
             PIndent();
             if (cutters) ImGui::TextDisabled("%d cutter%s on it", cutters, cutters == 1 ? "" : "s");

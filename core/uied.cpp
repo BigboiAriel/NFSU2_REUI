@@ -935,6 +935,13 @@ static void DrawWorldMap(ImDrawList* dl, Elem& e, ImVec2 a, ImVec2 b, ImU32 col,
 
 // ---- shapes
 static std::vector<Elem>* g_drawList = nullptr;   // the elements being drawn now (where a shape's cutters are)
+// a grid's tiles' cutters as they were last drawn, by the grid's group: they cut shapes outside the grid too (an options
+// bar cutting its row's gap into the box behind the list), following the rows as they scroll. While a grid has a fresh set,
+// its cutter pieces themselves (the first tile's template) don't cut outside it
+struct TileCuts { int frame = -10; std::vector<Elem> cuts; };
+static std::map<std::string, TileCuts> g_tileCuts;
+static bool g_inTileDraw = false;   // (drawing a grid's tile: its own cutters are in g_drawList)
+static bool GridCutterTemplate(const Elem& o);   // (uied_menu.inc)
 // a shape: its stroke and fill textures (shapes.cpp) on its box, turned; cutters found among the elements drawn now
 static bool ResolveGrad(const UGrad& g, float depthScale, shapes::Gradient& out);
 static std::string OwnerPage(const std::string& g);   // (uied_menu.inc)
@@ -972,10 +979,20 @@ static void DrawShape(ImDrawList* dl, Elem& e, ImVec2 a, ImVec2 b, ImU32 col, bo
     shapes::Box box; box.w = pw; box.h = ph;
     for (int i = 0; i < 4; ++i) box.r[i] = std::max(0.f, e.rad[i]) * k;
     std::vector<shapes::Box> cuts;
-    if (g_drawList && !e.cut)   // (a cutter is drawn as itself, not cut by others)
-        for (auto& o : *g_drawList) {
+    std::vector<Elem*> cutters;
+    if (g_drawList) {   // (a cutter can be cut too - a box cut into a panel, with its rows' gaps cut into it - but not by itself,
+                        // nor by a shape it cuts)
+        for (auto& o : *g_drawList) if (g_inTileDraw || !GridCutterTemplate(o)) cutters.push_back(&o);
+        if (!g_inTileDraw) {   // grids' tiles' cutters (theirs as drawn - not the grid's own shapes: its tiles cut those themselves)
+            int now = ImGui::GetFrameCount();
+            for (auto& tc : g_tileCuts) if (now - tc.second.frame <= 1 && !InGroup(e.group, tc.first)) for (auto& o : tc.second.cuts) cutters.push_back(&o);
+        }
+    }
+    for (Elem* op : cutters) {
+            Elem& o = *op;
             if (o.type != E_SHAPE || !o.cut || !o.visible || !ShowIfOk(o)) continue;
             if (!CutHits(o, e)) continue;
+            if (e.cut && ((o.name == e.name && o.group == e.group) || CutHits(e, o))) continue;   // (itself; one cutting each other: neither)
             if (e.layer > o.layer) continue;   // (a cutter cuts what's on its layer and under it - not shapes laid over it)
             if (OwnerPage(o.group) != OwnerPage(e.group)) continue;   // (menus: a cutter cuts in its own menu only; HUD pieces have none)
             ImVec2 oa, ob; ElemRect(o, oa, ob);

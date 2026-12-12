@@ -681,6 +681,14 @@ static std::string IntoMenu(const std::string& g) {
 }
 // the editor: a grid's pieces are its first tile as the panel's picked tile would show it (the others are hidden); with a
 // custom menu picked in the menu bar, everything outside it is hidden
+// a grid's cutter piece whose tiles were drawn this frame or the last: its tiles' copies cut outside it instead (g_tileCuts)
+static bool GridCutterTemplate(const Elem& o) {
+    if (o.type != E_SHAPE || !o.cut || o.group.empty() || g_tileCuts.empty()) return false;
+    Widget* w = WidgetFor(o.group);
+    if (!w || !GridLike(*w) || !GridPiece(o)) return false;
+    auto it = g_tileCuts.find(w->group);
+    return it != g_tileCuts.end() && ImGui::GetFrameCount() - it->second.frame <= 1;
+}
 static bool GridPieceOff(const Elem& e) {
     if (MenuEdOff(e.group)) return true;
     if (!MenuWs() || e.group.empty()) return false;
@@ -811,7 +819,7 @@ static void DrawGrid(ImDrawList* dl, const Page* p, Widget& w, bool on, float sc
     if (preview && items.empty())   // (an empty grid: sample items to see it by)
         for (int i = 0; i < cols * rows; ++i) items.push_back({"Button " + std::to_string(i + 1), "", ""});
     int n = (int)items.size();
-    if (!n) return;
+    if (!n) { if (!preview) { TileCuts& tc = g_tileCuts[w.group]; tc.frame = ImGui::GetFrameCount(); tc.cuts.clear(); } return; }   // (no tiles: no cuts - nor its template's)
     MenuState::GridSt dummy; dummy.sel = 0;
     MenuState::GridSt& st = preview ? dummy : GridState(w, n);
     if (on && !preview && GridFocusOff(w)) on = false;
@@ -831,7 +839,7 @@ static void DrawGrid(ImDrawList* dl, const Page* p, Widget& w, bool on, float sc
       box.w = w.gw; box.h = w.gh; box.x = w.gx + ax * w.gw; box.y = w.gy + ay * w.gh + scrollDy; ElemRect(box, ga, gb); }
     float scroll = preview ? 0.f : st.scroll;
     // cutters outside the grid (they still cut its tiles' shapes)
-    std::vector<Elem> outerCut;
+    std::vector<Elem> outerCut, tileCuts;
     if (g_drawList) for (auto& o : *g_drawList) if (o.type == E_SHAPE && o.cut && o.visible && !InGroup(o.group, w.group)) outerCut.push_back(o);
     // where each tile is drawn (cells across / down from the first): a grid's visible rows; a carousel's slots
     struct At { int idx; float ox, oy, pos = 0; };
@@ -993,6 +1001,7 @@ static void DrawGrid(ImDrawList* dl, const Page* p, Widget& w, bool on, float sc
                 tileEls.push_back(e); tileSrc.push_back({i, ownTex});
             }
             std::vector<Elem> cutList = tileEls;
+            if (!preview) for (auto& t : tileEls) if (t.type == E_SHAPE && t.cut && t.visible) tileCuts.push_back(t);   // (they cut outside the grid too)
             bool anyShape = false; for (auto& t : tileEls) anyShape |= t.type == E_SHAPE;
             if (anyShape) for (auto& o : outerCut) cutList.push_back(o);
             std::vector<Elem>* was = g_drawList;
@@ -1001,6 +1010,7 @@ static void DrawGrid(ImDrawList* dl, const Page* p, Widget& w, bool on, float sc
                 const bool pressed = !preview && idx == st.pressTile && ImGui::GetTime() - st.pressAt < 0.2;
                 g_tileCtx = TileCtx{ true, cur, pressed, w.stagger * (float)idx };
             }
+            g_inTileDraw = true;
             for (size_t q = 0; q < tileEls.size(); ++q) {
                 Elem& e = cutList[q]; Elem& src = els[tileSrc[q].first];   // (in the draw list: its group's motion finds it)
                 DrawElem(dl, e, false);
@@ -1008,10 +1018,12 @@ static void DrawGrid(ImDrawList* dl, const Page* p, Widget& w, bool on, float sc
                 src.fontIdx = e.fontIdx;
                 anim::CopySave(src, idx, e);
             }
+            g_inTileDraw = false;
             g_tileCtx = TileCtx();
             g_drawList = was;
     }
     dl->PopClipRect();
+    if (!preview) { TileCuts& tc = g_tileCuts[w.group]; tc.frame = ImGui::GetFrameCount(); tc.cuts.swap(tileCuts); }
 }
 // ---- the editor's view of a grid
 // each cell the editor shows (cols x rows, short rows shifted): its box on screen, or a piece's copy in it
