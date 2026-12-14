@@ -542,6 +542,19 @@ static std::vector<int> PickedElems() {   // every element picked (on its own or
 }
 static float g_listH = 230.f;   // height of the element list and properties boxes (the bar under them)
 static bool g_hiSel = true;              // green outline around the selected element / group on screen
+static bool g_solo = false;              // the editor: only what's picked is shown (everything, while nothing is)
+static bool SoloOn() { return g_solo && (g_sel >= 0 || !g_selGroup.empty() || PickCount() > 0); }
+static bool SoloHides(int i) {   // (an element of Elems(): not picked, while "Selected only" is on)
+    if (!SoloOn() || i < 0 || i >= (int)Elems().size()) return false;
+    return !(i == g_sel || PickedOf(i) || (!g_selGroup.empty() && InGroup(Elems()[i].group, g_selGroup)));
+}
+static bool SoloHidesGroup(const std::string& g) {   // (a grid / shared group: none of it picked)
+    if (!SoloOn()) return false;
+    if (!g_selGroup.empty() && (InGroup(g, g_selGroup) || InGroup(g_selGroup, g))) return false;
+    for (auto& mg : g_multiG) if (InGroup(g, mg) || InGroup(mg, g)) return false;
+    for (int i = 0; i < (int)Elems().size(); ++i) if ((i == g_sel || PickedOf(i)) && InGroup(Elems()[i].group, g)) return false;
+    return true;
+}
 static bool g_panelOpen = false;          // the tab was drawn this frame
 static int g_dragging = -1, g_dragMode = 0; static ImVec2 g_dragStart, g_dragOrig, g_dragOrigWH; static float g_dragOrigScale = 1.f;
 
@@ -2854,12 +2867,13 @@ void DrawOverlay(int mode) {
         if (MenuWs()) GridFollow();
         g_drawList = &lay;
         if (am) anim::Ghosts(dl);   // (onion skin: under the layout)
-        for (int i : DrawOrder(lay)) if (!(MenuWs() && GridPieceOff(lay[i]))) DrawElem(dl, lay[i], editing);
+        const bool solo = panel && &lay == &Elems() && SoloOn();   // ("Selected only": just what's picked)
+        for (int i : DrawOrder(lay)) if (!(MenuWs() && GridPieceOff(lay[i])) && !(solo && SoloHides(i))) DrawElem(dl, lay[i], editing);
         if (am) anim::Canvas(dl);   // (picking on screen, the handle box, the motion path: over it, under the panels)
         // a custom menu being edited: the shared pieces it shows, as they will be over it (edited where they live)
-        if (MenuWs() && !g_menuEd.empty()) if (Page* pg = PageOf(g_menuEd)) { g_titlePage = pg; DrawShared(dl, *pg, g_menuEd); g_titlePage = nullptr; }
+        if (MenuWs() && !g_menuEd.empty() && !solo) if (Page* pg = PageOf(g_menuEd)) { g_titlePage = pg; DrawShared(dl, *pg, g_menuEd); g_titlePage = nullptr; }
         if ((editing || panel) && MenuWs())   // grids: the other cells faded, with sample items (the pieces are the first cell)
-            for (auto& w : g_widgets) if (GridLike(w) && !MenuEdOff(w.group)) {
+            for (auto& w : g_widgets) if (GridLike(w) && !MenuEdOff(w.group) && !(solo && SoloHidesGroup(w.group))) {
                 bool shown = false; for (auto& e : MenuElems()) if (InGroup(e.group, w.group) && e.visible) { shown = true; break; }
                 if (shown) DrawGrid(dl, PageOf(OwnerPage(w.group)), w, false, 0, true);
             }
@@ -2915,7 +2929,7 @@ void DrawOverlay(int mode) {
         ImVec2 a, b; ElemRect(Elems()[i], a, b);
         bool inGroup = InGroup(Elems()[i].group, g_selGroup);
         bool sel = i == g_sel || inGroup || PickedOf(i);
-        if (!sel && GridPieceOff(Elems()[i])) continue;   // (a grid's piece for other kinds of tile)
+        if (!sel && (GridPieceOff(Elems()[i]) || SoloHides(i))) continue;   // (a grid's piece for other kinds of tile; hidden by "Selected only")
         // the selected texture / text (or the selected group's members): a green outline on screen
         const ImU32 green = IM_COL32(60, 235, 90, 255);
         if (sel && g_hiSel) {
@@ -2938,7 +2952,7 @@ void DrawOverlay(int mode) {
         std::vector<int> order = DrawOrder(Elems());
         if (g_dragging < 0) for (int oi = (int)order.size() - 1; oi >= 0; --oi) {   // topmost first
             int i = order[oi];
-            if (!Elems()[i].visible || GridPieceOff(Elems()[i])) continue;
+            if (!Elems()[i].visible || GridPieceOff(Elems()[i]) || SoloHides(i)) continue;   // (hidden by "Selected only": not picked on screen)
             ImVec2 a, b; ElemRect(Elems()[i], a, b);
             if (m.x >= a.x && m.x <= b.x && m.y >= a.y && m.y <= b.y) {
                 g_dragging = i; g_dragMode = 0;
@@ -2963,7 +2977,7 @@ void DrawOverlay(int mode) {
         if (g_dragging < 0 && MenuWs() && !(io.KeyCtrl || io.KeyShift))   // nothing under the mouse: a grid's faded cells
             for (auto& w : g_widgets) {
                 ImVec2 a, b;
-                if (!GridLike(w) || MenuEdOff(w.group) || !GridBox(w, a, b) || m.x < a.x || m.x > b.x || m.y < a.y || m.y > b.y) continue;
+                if (!GridLike(w) || MenuEdOff(w.group) || SoloHidesGroup(w.group) || !GridBox(w, a, b) || m.x < a.x || m.x > b.x || m.y < a.y || m.y > b.y) continue;
                 int first = -1; for (int i = 0; i < (int)Elems().size(); ++i) if (InGroup(Elems()[i].group, w.group)) { first = i; break; }
                 if (first < 0) continue;
                 ClearMulti(); g_selGroup = w.group; g_sel = -1; g_dragging = first; g_dragMode = 2;
@@ -3500,6 +3514,9 @@ static void PanelBody() {
         ImGui::SameLine(); ImGui::Checkbox("Edit on screen", &g_edit);
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("Drag to move, green corner to resize, Shift keeps the shape.");
         ImGui::SameLine(); if (ImGui::Checkbox("Highlight selection", &g_hiSel)) g_dirty = true;
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("Green outline around the selected texture / text (and orange box around a selected group) on screen.");
+        ImGui::SameLine(); ImGui::Checkbox("Selected only", &g_solo);
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("Shows only the picked element or group on screen (everything, while nothing is picked).");
     } else {
     // ---- overlay
     ImGui::SeparatorText("Overlay");
@@ -3512,9 +3529,12 @@ static void PanelBody() {
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("Shows the layout picked below right now - in the menus or free roam too, with the menu closed -\nand, when you're not in a race, fills the race values with a sample race (you 3rd of 6, lap 2 of 3).");
         ImGui::SameLine();
     }
-    ImGui::Checkbox("Edit on screen (drag to move, green corner to resize, Shift keeps shape)", &g_edit);
+    ImGui::Checkbox("Edit on screen", &g_edit);
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("Drag to move, green corner to resize, Shift keeps the shape.");
     ImGui::SameLine(); if (ImGui::Checkbox("Highlight selection", &g_hiSel)) g_dirty = true;
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("Green outline around the selected texture / text (and orange box around a selected group) on screen.");
+    ImGui::SameLine(); ImGui::Checkbox("Selected only", &g_solo);
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("Shows only the picked element or group on screen (everything, while nothing is picked).");
     ImGui::TextDisabled("Each game mode has its own layout. Now: %s%s", g_nowMode >= 0 && g_nowMode < NumModes() ? ModeName(g_nowMode) : "not driving (menus)",
                         g_edit ? " - while editing on screen, the layout picked below is shown" : "");
     if (ImGui::BeginTabBar("##modes")) {
