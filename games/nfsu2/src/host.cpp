@@ -748,6 +748,13 @@ static bool Token(const std::string& k, std::string& out) {
         out = x.on && GetTickCount() - x.since >= 250 ? "1" : "";
         return true;
     }
+    if (k.size() == 13 && k.compare(0, 5, "lang.") == 0) {   // {lang.<8 hex>}: the game's text with that language hash, in the
+                                                              // language it's set to (LANGUAGES\<language>.bin: B58FC812 "Package Contents")
+        static wchar_t buf[0x800]; buf[0] = 0;
+        out.clear();
+        if (((bool(__cdecl*)(wchar_t*, int, uint32_t))fe::LocalizeString)(buf, 0x800, (uint32_t)strtoul(k.c_str() + 5, nullptr, 16))) out = Narrow(buf);
+        return true;
+    }
     if (k.size() == 11 && k.compare(0, 3, "fe.") == 0) {   // {fe.<8 hex>}: the game's FEng string with that name hash
         if (!FeText((uint32_t)strtoul(k.c_str() + 3, nullptr, 16), out)) out.clear();
         return true;
