@@ -16248,3 +16248,23 @@ carousel=1 0 1 0 0.85
 grid=3 1 444 62 -221.7 -179.3 126 62 1 1 0.3 -148.3 33 0 0 1
 tile=Button 1
 num=0 1 0.05 0
+
+
+[element]
+mode=menus
+type=text
+name=Slot status
+anchor=4
+x=0
+y=-144
+w=0
+h=64
+scale=0.8
+color=0.7529 0.7529 0.7529 1
+visible=1
+group=Garage/Garage Car Select/Car select
+font=conduitmditc_tt21i
+text={fe.BA5709C8}
+align=1
+colortoken=hud.text 1
+showif=!car.has
