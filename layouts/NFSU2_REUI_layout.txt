@@ -16423,30 +16423,10 @@ colortoken=hud.accent 1
 
 [element]
 mode=menus
-type=shape
-name=Select
-anchor=4
-x=-14
-y=-119
-w=544
-h=35.5
-scale=1
-color=0.8824 0.8824 0.8824 1
-visible=1
-group=Server Browser/Lobbies
-shape=10 10 10 10 2
-fill=0.172549 0.172549 0.172549 0.828729
-filltoken=scroll.3 0.828729
-selonly=1
-colortoken=hud.line 1
-strokegrad=1 0 0;0 1 1 1 0@hud.accent;0.35 1 1 1 1@hud.accent;0.65 1 1 1 1@hud.accent;1 1 1 1 0@hud.accent
-
-[element]
-mode=menus
 type=text
 name=Lobby name
 anchor=4
-x=-270
+x=-254
 y=-119
 w=0
 h=64
@@ -16477,6 +16457,7 @@ font=conduitmditc_tt21i
 text={mp.lobby.{i}.players}
 align=1
 colortoken=hud.text 1
+unselonly=1
 
 [element]
 mode=menus
@@ -16495,6 +16476,7 @@ font=conduitmditc_tt21i
 text={mp.lobby.{i}.type}
 align=1
 colortoken=hud.text 1
+unselonly=1
 
 [element]
 mode=menus
@@ -16513,6 +16495,7 @@ font=conduitmditc_tt21i
 text={mp.lobby.{i}.ping}
 align=1
 colortoken=hud.text 1
+unselonly=1
 
 [element]
 mode=menus
@@ -16631,38 +16614,77 @@ shared=Shared/Glyphs Bar
 
 [element]
 mode=menus
-type=shape
-name=Select glow (halo)
+type=image
+name=Password lock
 anchor=4
-x=-14
+x=-272
 y=-119
-w=544
-h=35.5
+w=18
+h=18
 scale=1
 color=1 1 1 1
 visible=1
 group=Server Browser/Lobbies
-shape=10 10 10 10 3
-fill=0 0 0 0
-selonly=1
-strokegrad=1 0 0;0 1 1 1 0@hud.accent;0.993333 1 1 1 0.45@hud.accent
-layer=1
+layer=2
+texture=U2_OL_LOCKICON
+pack=
+uv=0 0 1 1
+showif=mp.lobby.{i}.password
+colortoken=hud.text 1
 
 [element]
 mode=menus
-type=shape
-name=Select glow (inner)
+type=text
+name=Players selected
 anchor=4
-x=-14
+x=60
 y=-119
-w=544
-h=35.5
-scale=1
-color=1 1 1 1
+w=0
+h=64
+scale=0.7
+color=0.7922 0.9569 0.5412 1
 visible=1
 group=Server Browser/Lobbies
-shape=10 10 10 10 0
-fill=1 1 1 1
+font=conduitmditc_tt21i
+text={mp.lobby.{i}.players}
+align=1
+colortoken=hud.accent 1
 selonly=1
-fillgrad=3 0 18.4;0 1 1 1 0@hud.accent;1 1 1 1 0.2@hud.accent
-layer=1
+
+[element]
+mode=menus
+type=text
+name=Mode selected
+anchor=4
+x=150
+y=-119
+w=0
+h=64
+scale=0.7
+color=0.7922 0.9569 0.5412 1
+visible=1
+group=Server Browser/Lobbies
+font=conduitmditc_tt21i
+text={mp.lobby.{i}.type}
+align=1
+colortoken=hud.accent 1
+selonly=1
+
+[element]
+mode=menus
+type=text
+name=Ping selected
+anchor=4
+x=222
+y=-119
+w=0
+h=64
+scale=0.7
+color=0.7922 0.9569 0.5412 1
+visible=1
+group=Server Browser/Lobbies
+font=conduitmditc_tt21i
+text={mp.lobby.{i}.ping}
+align=1
+colortoken=hud.accent 1
+selonly=1

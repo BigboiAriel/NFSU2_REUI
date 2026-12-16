@@ -729,14 +729,14 @@ static bool FeText(uint32_t hash, std::string& out) {
 
 // A mock lobby list for the server browser page (live list mp.lobby) until the multiplayer mod's Steam lobbies give
 // real ones: <key>.count, .N the lobby's name, .N.players "12/48", .N.type Career / FreePlay, .N.ping (ms), .N.color its
-// ping's colour (a role "icon" piece's tint), .N.locked a full lobby (can't be joined)
+// ping's colour (a role "icon" piece's tint), .N.locked a full lobby (can't be joined), .N.password "1" when it has one
 static bool MockLobby(const std::string& k, std::string& out) {
-    struct L { const char* name; int players, max; bool career; int ping; };
+    struct L { const char* name; int players, max; bool career; int ping; bool pw = false; };
     static const L kL[] = {
-        {"Bayview Nights", 23, 48, true, 38},   {"Midnight Club Jackson", 8, 48, true, 64},  {"Drift Kings", 14, 32, false, 22},
+        {"Bayview Nights", 23, 48, true, 38},   {"Midnight Club Jackson", 8, 48, true, 64, true},  {"Drift Kings", 14, 32, false, 22},
         {"Coal Harbor Cruisers", 48, 48, true, 91}, {"Sunday Drivers", 3, 16, false, 145},  {"Beacon Hill Run", 31, 48, true, 52},
-        {"Downtown Drag Only", 6, 8, false, 77}, {"Late Night Career", 12, 48, true, 210}, {"Jackson Heights Free", 19, 48, false, 33},
-        {"Newbies Welcome", 2, 24, true, 118},
+        {"Downtown Drag Only", 6, 8, false, 77, true}, {"Late Night Career", 12, 48, true, 210}, {"Jackson Heights Free", 19, 48, false, 33},
+        {"Newbies Welcome", 2, 24, true, 118}, {"Friends Only", 4, 8, false, 41, true},
     };
     const int n = (int)(sizeof kL / sizeof kL[0]);
     if (k == "count") { out = std::to_string(n); return true; }
@@ -751,6 +751,7 @@ static bool MockLobby(const std::string& k, std::string& out) {
     else if (sub == ".ping") out = std::to_string(l.ping);
     else if (sub == ".color") out = l.ping < 60 ? "120 220 80" : l.ping < 120 ? "235 200 60" : "220 70 60";
     else if (sub == ".locked") out = l.players >= l.max ? "1" : "";
+    else if (sub == ".password") out = l.pw ? "1" : "";
     return true;
 }
 
