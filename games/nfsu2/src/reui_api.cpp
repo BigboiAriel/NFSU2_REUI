@@ -88,6 +88,7 @@ EXPORT const char* REUI_PerfPartsPage() { static std::string s; s = uied::MenuPe
 EXPORT const char* REUI_PerfUpgradePage() { static std::string s; s = uied::MenuPerfUpgradePage(); return s.c_str(); }
 EXPORT const char* REUI_RimBrandsPage() { static std::string s; s = uied::MenuRimBrandsPage(); return s.c_str(); }
 EXPORT const char* REUI_BodyPartsPage() { static std::string s; s = uied::MenuBodyPartsPage(); return s.c_str(); }
+EXPORT const char* REUI_PaintMenuPage() { static std::string s; s = uied::MenuPaintMenuPage(); return s.c_str(); }
 EXPORT const char* REUI_NeonPage() { static std::string s; s = uied::MenuNeonPage(); return s.c_str(); }
 EXPORT const char* REUI_TrackSelectPage() { static std::string s; s = uied::MenuTrackSelectPage(); return s.c_str(); }
 EXPORT const char* REUI_PaintPage() { static std::string s; s = uied::MenuPaintPage(); return s.c_str(); }
