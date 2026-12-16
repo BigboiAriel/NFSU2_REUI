@@ -947,6 +947,7 @@ static void DrawGrid(ImDrawList* dl, const Page* p, Widget& w, bool on, float sc
                     if (e.showIf.find("{tile}") != std::string::npos) put(e.showIf);
                     for (size_t k; (k = e.showIf.find("{i}")) != std::string::npos;) e.showIf.replace(k, 3, std::to_string(idx + 1));
                     if (e.text.find("{tile}") != std::string::npos) put(e.text);
+                    for (size_t k; (k = e.text.find("{i}")) != std::string::npos;) e.text.replace(k, 3, std::to_string(idx + 1));   // ({key.{i}.players})
                     if (e.tex.find("{tile}") != std::string::npos) { put(e.tex); e.texIdx = -1; }
                 }
                 bool rowP = RowPiece(src);   // (slider / picker pieces: already laid out across the row)

@@ -727,8 +727,36 @@ static bool FeText(uint32_t hash, std::string& out) {
     return true;
 }
 
+// A mock lobby list for the server browser page (live list mp.lobby) until the multiplayer mod's Steam lobbies give
+// real ones: <key>.count, .N the lobby's name, .N.players "12/48", .N.type Career / FreePlay, .N.ping (ms), .N.color its
+// ping's colour (a role "icon" piece's tint), .N.locked a full lobby (can't be joined)
+static bool MockLobby(const std::string& k, std::string& out) {
+    struct L { const char* name; int players, max; bool career; int ping; };
+    static const L kL[] = {
+        {"Bayview Nights", 23, 48, true, 38},   {"Midnight Club Jackson", 8, 48, true, 64},  {"Drift Kings", 14, 32, false, 22},
+        {"Coal Harbor Cruisers", 48, 48, true, 91}, {"Sunday Drivers", 3, 16, false, 145},  {"Beacon Hill Run", 31, 48, true, 52},
+        {"Downtown Drag Only", 6, 8, false, 77}, {"Late Night Career", 12, 48, true, 210}, {"Jackson Heights Free", 19, 48, false, 33},
+        {"Newbies Welcome", 2, 24, true, 118},
+    };
+    const int n = (int)(sizeof kL / sizeof kL[0]);
+    if (k == "count") { out = std::to_string(n); return true; }
+    char* end; long i = strtol(k.c_str(), &end, 10);
+    out.clear();
+    if (i < 1 || i > n) return true;
+    const L& l = kL[i - 1]; std::string sub = end;
+    char b[64];
+    if (sub.empty()) out = l.name;
+    else if (sub == ".players") { snprintf(b, sizeof b, "%d/%d", l.players, l.max); out = b; }
+    else if (sub == ".type") out = l.career ? "Career" : "FreePlay";
+    else if (sub == ".ping") out = std::to_string(l.ping);
+    else if (sub == ".color") out = l.ping < 60 ? "120 220 80" : l.ping < 120 ? "235 200 60" : "220 70 60";
+    else if (sub == ".locked") out = l.players >= l.max ? "1" : "";
+    return true;
+}
+
 static bool Token(const std::string& k, std::string& out) {
     char b[64];
+    if (k.compare(0, 9, "mp.lobby.") == 0) return MockLobby(k.substr(9), out);
     if (k.size() == 17 && k.compare(0, 9, "fe.ready.") == 0) {
         // fe.ready.<8 hex>: "1" once that FEng image shows its picture (loaded, not hidden) and has for the 0.25 s a
         // followed track map takes to fade in - for a stand-in under it to go when it's fully there
