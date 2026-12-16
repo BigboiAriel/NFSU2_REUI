@@ -184,6 +184,8 @@ namespace uied {
     std::string MenuPerfUpgradePage();                 // ... a performance category's upgrade menu ("" none)
     std::string MenuRimBrandsPage();                   // ... Body Parts' rim brand menu (UI_ChooseRimBrand) ("" none)
     std::string MenuPaintMenuPage();                   // ... the Graphics Shop menu (UI_ChoosePaintCategory) ("" none)
+    std::string MenuVinylLayerPage();                  // ... its Vinyls menu: the vinyl layers (UI_ChooseVinylLayer) ("" none)
+    std::string MenuDecalShopPage();                   // ... its Decals menu: the decal shop (UI_DecalMain) ("" none)
     std::string MenuNeonPage();                        // ... Specialties' Neon menu (UI_CustomNeonMain) ("" none)
     std::string MenuIcePartsPage();
     std::string MenuMemCardPage();                     // ... the memory card screen (MC_Main) ("" none)
