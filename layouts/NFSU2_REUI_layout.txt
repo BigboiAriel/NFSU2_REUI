@@ -16282,15 +16282,15 @@ y=-18
 w=598
 h=416
 scale=1
-color=0.7922 0.9569 0.5412 1
+color=0.8824 0.8824 0.8824 1
 visible=1
 group=Server Browser/Panel
 shape=7 7 7 7 2
-fill=0 0 0 0.828729
-filltoken=Menu.black.1 1.57706
-strokegrad=1 0 0;0 0.7922 0.9569 0.5412 1@hud.accent;1 0.7922 0.9569 0.5412 0@hud.accent
+fill=0 0 0 0.883978
+filltoken=hud.black 1
+strokegrad=1 0 0;0 0.8824 0.8824 0.8824 1@hud.line;1 0.8824 0.8824 0.8824 0@hud.line
 strokegradtoken=hud.glow
-colortoken=hud.accent 1
+colortoken=hud.line 1
 
 [element]
 mode=menus
@@ -16302,14 +16302,14 @@ y=-4.5
 w=580
 h=374
 scale=1
-color=0.8824 0.8824 0.8824 0
+color=0.8824 0.8824 0.8824 1
 visible=1
 group=Server Browser/Panel
-shape=7 7 7 7 2
-fill=0.396078 0.396078 0.396078 0.828729
-filltoken=Menu.grey.1 0.939226
+shape=7 7 7 7 0
+fill=0.21547 0.21547 0.21547 0.828729
+filltoken=hud.shade 1
 cut=0;
-colortoken=hud.line 0
+colortoken=hud.line 1
 
 [element]
 mode=menus
@@ -16321,14 +16321,14 @@ y=-166
 w=571
 h=39
 scale=1
-color=0.8824 0.8824 0.8824 0
+color=0.8824 0.8824 0.8824 1
 visible=1
 group=Server Browser/Panel
-shape=7 7 7 7 2
-fill=0.143646 0.143646 0.143646 0.828729
-filltoken=hud.shade2 0.918808
+shape=7 7 7 7 0
+fill=0.143646 0.143646 0.143646 0.901961
+filltoken=hud.shade2 1
 cut=0;
-colortoken=hud.line 0
+colortoken=hud.line 1
 
 [element]
 mode=menus
@@ -16340,13 +16340,13 @@ y=23
 w=0
 h=64
 scale=0.7
-color=0.7922 0.9569 0.5412 1
+color=1 1 1 1
 visible=1
 group=Server Browser
 font=conduitmditc_tt21i
 text=Server Browser
 align=0
-colortoken=hud.accent 1
+colortoken=hud.text 1
 role=title
 
 [element]
@@ -16431,14 +16431,15 @@ y=-119
 w=544
 h=35.5
 scale=1
-color=0.8824 0.8824 0.8824 0
+color=0.8824 0.8824 0.8824 1
 visible=1
 group=Server Browser/Lobbies
 shape=10 10 10 10 2
-fill=0.143646 0.143646 0.143646 0.828729
-filltoken=hud.shade2 0.918808
+fill=0.172549 0.172549 0.172549 0.828729
+filltoken=scroll.3 0.828729
 selonly=1
-colortoken=hud.line 0
+colortoken=hud.line 1
+strokegrad=1 0 0;0 1 1 1 0@hud.accent;0.35 1 1 1 1@hud.accent;0.65 1 1 1 1@hud.accent;1 1 1 1 0@hud.accent
 
 [element]
 mode=menus
@@ -16450,13 +16451,14 @@ y=-119
 w=0
 h=64
 scale=0.7
-color=0.2 0.2 0.2 1
+color=1 1 1 1
 visible=1
 group=Server Browser/Lobbies
 font=conduitmditc_tt21i
 text=Profile name
 align=0
 role=label
+colortoken=hud.text 1
 
 [element]
 mode=menus
@@ -16468,12 +16470,13 @@ y=-119
 w=0
 h=64
 scale=0.7
-color=0.2 0.2 0.2 1
+color=1 1 1 1
 visible=1
 group=Server Browser/Lobbies
 font=conduitmditc_tt21i
 text={mp.lobby.{i}.players}
 align=1
+colortoken=hud.text 1
 
 [element]
 mode=menus
@@ -16485,12 +16488,13 @@ y=-119
 w=0
 h=64
 scale=0.7
-color=0.2 0.2 0.2 1
+color=1 1 1 1
 visible=1
 group=Server Browser/Lobbies
 font=conduitmditc_tt21i
 text={mp.lobby.{i}.type}
 align=1
+colortoken=hud.text 1
 
 [element]
 mode=menus
@@ -16502,12 +16506,13 @@ y=-119
 w=0
 h=64
 scale=0.7
-color=0.2 0.2 0.2 1
+color=1 1 1 1
 visible=1
 group=Server Browser/Lobbies
 font=conduitmditc_tt21i
 text={mp.lobby.{i}.ping}
 align=1
+colortoken=hud.text 1
 
 [element]
 mode=menus
@@ -16581,10 +16586,11 @@ color=0.8824 0.8824 0.8824 1
 visible=1
 group=Server Browser/Lobbies
 shape=7 7 7 7 0
-fill=0.75 0.75 0.75 0.6
+fill=0.396078 0.396078 0.396078 0.828729
 cut=0;
 role=gtrack
 colortoken=hud.line 1
+filltoken=Menu.grey.1 0.939226
 
 [element]
 mode=menus
@@ -16622,3 +16628,41 @@ prompt=South;Join
 prompt=North;Refresh
 prompt=East;Back
 shared=Shared/Glyphs Bar
+
+[element]
+mode=menus
+type=shape
+name=Select glow (halo)
+anchor=4
+x=-14
+y=-119
+w=544
+h=35.5
+scale=1
+color=1 1 1 1
+visible=1
+group=Server Browser/Lobbies
+shape=10 10 10 10 3
+fill=0 0 0 0
+selonly=1
+strokegrad=1 0 0;0 1 1 1 0@hud.accent;0.993333 1 1 1 0.45@hud.accent
+layer=1
+
+[element]
+mode=menus
+type=shape
+name=Select glow (inner)
+anchor=4
+x=-14
+y=-119
+w=544
+h=35.5
+scale=1
+color=1 1 1 1
+visible=1
+group=Server Browser/Lobbies
+shape=10 10 10 10 0
+fill=1 1 1 1
+selonly=1
+fillgrad=3 0 18.4;0 1 1 1 0@hud.accent;1 1 1 1 0.2@hud.accent
+layer=1
