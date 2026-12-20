@@ -1,0 +1,1621 @@
+# NFSU2 overlay (UI editor): one layout per game mode
+show=1
+menufade=0
+
+[element]
+mode=menus
+type=shape
+name=Case
+anchor=4
+x=0
+y=0
+w=321
+h=428
+scale=1
+color=0.0667 0.0745 0.0667 1
+visible=1
+group=Phone/Walkie compact
+layer=-10
+shape=8 8 8 8 1
+fill=0.0667 0.0784 0.0667 1
+
+[element]
+mode=menus
+type=shape
+name=Wallpaper
+anchor=4
+x=0
+y=0
+w=315
+h=422
+scale=1
+color=0.1490 0.2118 0.1098 1
+visible=1
+group=Phone/Walkie compact
+layer=-9
+shape=5 5 5 5 0
+fill=0.1490 0.2118 0.1098 1
+
+[element]
+mode=menus
+type=shape
+name=Status bar
+anchor=4
+x=0
+y=-193.5
+w=315
+h=35
+scale=1
+color=0.0627 0.0980 0.0510 0.91
+visible=1
+group=Phone/Walkie compact
+layer=-8
+shape=5 5 0 0 0
+fill=0.0627 0.0980 0.0510 0.91
+
+[element]
+mode=menus
+type=shape
+name=Status bar line
+anchor=4
+x=0
+y=-176
+w=315
+h=1
+scale=1
+color=0.7216 0.9294 0.4471 0.35
+visible=1
+group=Phone/Walkie compact
+layer=-8
+shape=0 0 0 0 0
+fill=0.7216 0.9294 0.4471 0.35
+
+[element]
+mode=menus
+type=shape
+name=Signal 1
+anchor=4
+x=-146
+y=-189.5
+w=3
+h=4
+scale=1
+color=0.7804 0.9843 0.5255 1
+visible=1
+group=Phone/Walkie compact
+layer=-7
+shape=0 0 0 0 0
+fill=0.7804 0.9843 0.5255 1
+
+[element]
+mode=menus
+type=shape
+name=Signal 2
+anchor=4
+x=-141
+y=-190.5
+w=3
+h=6
+scale=1
+color=0.7804 0.9843 0.5255 1
+visible=1
+group=Phone/Walkie compact
+layer=-7
+shape=0 0 0 0 0
+fill=0.7804 0.9843 0.5255 1
+
+[element]
+mode=menus
+type=shape
+name=Signal 3
+anchor=4
+x=-136
+y=-192
+w=3
+h=9
+scale=1
+color=0.7804 0.9843 0.5255 1
+visible=1
+group=Phone/Walkie compact
+layer=-7
+shape=0 0 0 0 0
+fill=0.7804 0.9843 0.5255 1
+
+[element]
+mode=menus
+type=shape
+name=Signal 4
+anchor=4
+x=-131
+y=-193.5
+w=3
+h=12
+scale=1
+color=0.7804 0.9843 0.5255 1
+visible=1
+group=Phone/Walkie compact
+layer=-7
+shape=0 0 0 0 0
+fill=0.7804 0.9843 0.5255 1
+
+[element]
+mode=menus
+type=text
+name=Title
+anchor=4
+x=9
+y=-193.5
+w=0
+h=32
+scale=0.46875
+color=0.9373 1.0000 0.8588 1
+visible=1
+group=Phone/Walkie compact
+layer=-7
+font=IBMPlexMono-SemiBold
+text=Walkie Talkie
+align=1
+
+[element]
+mode=menus
+type=image
+name=Title icon
+anchor=4
+x=-52
+y=-193.5
+w=14
+h=14
+scale=1
+color=1 1 1 1
+visible=1
+group=Phone/Walkie compact
+layer=-7
+texture=vec:phone/walkie-talkie
+pack=
+uv=0 0 1 1
+
+[element]
+mode=menus
+type=shape
+name=Battery
+anchor=4
+x=139
+y=-193.5
+w=17
+h=9
+scale=1
+color=0.7922 0.9333 0.6549 1
+visible=1
+group=Phone/Walkie compact
+layer=-7
+shape=2 2 2 2 1
+fill=0.7922 0.9333 0.6549 0
+
+[element]
+mode=menus
+type=shape
+name=Battery level
+anchor=4
+x=137.5
+y=-193.5
+w=11
+h=5
+scale=1
+color=0.7922 0.9333 0.6549 1
+visible=1
+group=Phone/Walkie compact
+layer=-7
+shape=1 1 1 1 0
+fill=0.7922 0.9333 0.6549 1
+
+[element]
+mode=menus
+type=shape
+name=Battery tip
+anchor=4
+x=149
+y=-193.5
+w=2
+h=3
+scale=1
+color=0.7922 0.9333 0.6549 1
+visible=1
+group=Phone/Walkie compact
+layer=-7
+shape=0 0 0 0 0
+fill=0.7922 0.9333 0.6549 1
+
+[element]
+mode=menus
+type=shape
+name=Nav bar
+anchor=4
+x=0
+y=193.5
+w=315
+h=35
+scale=1
+color=0.0627 0.0980 0.0510 0.94
+visible=1
+group=Phone/Walkie compact
+layer=-8
+shape=0 0 5 5 0
+fill=0.0627 0.0980 0.0510 0.94
+
+[element]
+mode=menus
+type=shape
+name=Nav bar line
+anchor=4
+x=0
+y=176
+w=315
+h=1
+scale=1
+color=0.7216 0.9294 0.4471 0.35
+visible=1
+group=Phone/Walkie compact
+layer=-8
+shape=0 0 0 0 0
+fill=0.7216 0.9294 0.4471 0.35
+
+[element]
+mode=menus
+type=image
+name=LB icon
+anchor=4
+x=-141
+y=193.5
+w=19
+h=19
+scale=1
+color=1 1 1 1
+visible=1
+group=Phone/Walkie compact
+layer=-7
+texture=vec:phone/LB
+pack=
+uv=0 0 1 1
+
+[element]
+mode=menus
+type=text
+name=Select
+anchor=4
+x=-128
+y=193.5
+w=0
+h=32
+scale=0.507812
+color=0.9373 1.0000 0.8588 1
+visible=1
+group=Phone/Walkie compact
+layer=-7
+font=IBMPlexMono-SemiBold
+text=Select
+align=0
+
+[element]
+mode=menus
+type=shape
+name=Diamond
+anchor=4
+x=0
+y=193.5
+w=6
+h=6
+scale=1
+color=0.7373 0.9098 0.5373 1
+visible=1
+group=Phone/Walkie compact
+layer=-7
+shape=0 0 0 0 1
+fill=0.7373 0.9098 0.5373 0
+rot=45
+
+[element]
+mode=menus
+type=text
+name=Back
+anchor=4
+x=146
+y=193.5
+w=0
+h=32
+scale=0.507812
+color=0.9373 1.0000 0.8588 1
+visible=1
+group=Phone/Walkie compact
+layer=-7
+font=IBMPlexMono-SemiBold
+text=Close
+align=2
+
+[element]
+mode=menus
+type=image
+name=RB icon
+anchor=4
+x=93.5
+y=193.5
+w=19
+h=19
+scale=1
+color=1 1 1 1
+visible=1
+group=Phone/Walkie compact
+layer=-7
+texture=vec:phone/RB
+pack=
+uv=0 0 1 1
+
+[element]
+mode=menus
+type=shape
+name=Box
+anchor=4
+x=0
+y=-143
+w=303
+h=54
+scale=1
+color=0.4745 0.5765 0.3098 1
+visible=1
+group=Phone/Walkie compact/Channels
+shape=4 4 4 4 1
+fill=0.0824 0.1176 0.0627 1
+
+[element]
+mode=menus
+type=shape
+name=Box (selected)
+anchor=4
+x=0
+y=-143
+w=303
+h=54
+scale=1
+color=0.8745 1.0000 0.5451 1
+visible=1
+group=Phone/Walkie compact/Channels
+shape=4 4 4 4 1.5
+fill=0.2039 0.2706 0.1216 1
+selonly=1
+
+[element]
+mode=menus
+type=shape
+name=Icon square
+anchor=4
+x=-127.5
+y=-143
+w=32
+h=32
+scale=1
+color=0.0000 0.0000 0.0000 0.3
+visible=1
+group=Phone/Walkie compact/Channels
+shape=4 4 4 4 0
+fill=0.0000 0.0000 0.0000 0.3
+
+[element]
+mode=menus
+type=image
+name=Icon
+anchor=4
+x=-127.5
+y=-143
+w=20
+h=20
+scale=1
+color=1 1 1 1
+visible=1
+group=Phone/Walkie compact/Channels
+texture=vec:phone/waves
+pack=
+uv=0 0 1 1
+role=icon
+
+[element]
+mode=menus
+type=text
+name=Name
+anchor=4
+x=-103.5
+y=-150
+w=0
+h=32
+scale=0.546875
+color=0.9294 1.0000 0.8549 1
+visible=1
+group=Phone/Walkie compact/Channels
+font=SpaceGrotesk-Bold
+text={item}
+align=0
+role=label
+
+[element]
+mode=menus
+type=text
+name=Description
+anchor=4
+x=-103.5
+y=-134
+w=0
+h=32
+scale=0.390625
+color=0.7490 0.8157 0.6745 1
+visible=1
+group=Phone/Walkie compact/Channels
+font=SpaceGrotesk-Medium
+text={item.desc}
+align=0
+
+[element]
+mode=menus
+type=image
+name=Chevron
+anchor=4
+x=139.5
+y=-143
+w=12
+h=12
+scale=1
+color=1 1 1 1
+visible=1
+group=Phone/Walkie compact/Channels
+texture=vec:phone/chevron
+pack=
+uv=0 0 1 1
+
+[widget]
+group=Phone/Walkie compact/Channels
+type=grid
+bind=list:walkie.home
+grid=1 4 303 228 -151.5 -170 303 54 1 0 0 0 0 4 0 0
+num=0 1 0.05 0
+
+[element]
+mode=menus
+type=shape
+name=Hint box
+anchor=4
+x=0
+y=161
+w=112
+h=19
+scale=1
+color=0.2431 0.3137 0.1882 0.8
+visible=1
+group=Phone/Walkie compact
+layer=-6
+shape=6 6 6 6 1
+fill=0.0314 0.0627 0.0196 0.7
+
+[element]
+mode=menus
+type=text
+name=Hint hold
+anchor=4
+x=-33
+y=161
+w=0
+h=32
+scale=0.390625
+color=0.7490 0.8157 0.6745 1
+visible=1
+group=Phone/Walkie compact
+layer=-5
+font=SpaceGrotesk-Medium
+text=Hold
+align=2
+
+[element]
+mode=menus
+type=image
+name=Hint icon
+anchor=4
+x=-20
+y=161
+w=15
+h=15
+scale=1
+color=1 1 1 1
+visible=1
+group=Phone/Walkie compact
+layer=-5
+texture=vec:phone/DPadUp
+pack=
+uv=0 0 1 1
+
+[element]
+mode=menus
+type=text
+name=Hint expand
+anchor=4
+x=-10
+y=161
+w=0
+h=32
+scale=0.390625
+color=0.7490 0.8157 0.6745 1
+visible=1
+group=Phone/Walkie compact
+layer=-5
+font=SpaceGrotesk-Medium
+text=expand
+align=0
+
+[page]
+group=Phone/Walkie compact
+start=0
+selcolor=0 1 1 1 1
+dedicated=1
+title=Walkie Talkie
+frame=0 0 321 428
+frameto=-344 134.333 120 160
+frameclip=1
+frametoken=phone.compact.box
+
+[element]
+mode=menus
+type=shape
+name=Case
+anchor=4
+x=0
+y=0
+w=321
+h=428
+scale=1
+color=0.0667 0.0745 0.0667 1
+visible=1
+group=Phone/Walkie compact channel
+layer=-10
+shape=8 8 8 8 1
+fill=0.0667 0.0784 0.0667 1
+
+[element]
+mode=menus
+type=shape
+name=Wallpaper
+anchor=4
+x=0
+y=0
+w=315
+h=422
+scale=1
+color=0.1490 0.2118 0.1098 1
+visible=1
+group=Phone/Walkie compact channel
+layer=-9
+shape=5 5 5 5 0
+fill=0.1490 0.2118 0.1098 1
+
+[element]
+mode=menus
+type=shape
+name=Status bar
+anchor=4
+x=0
+y=-193.5
+w=315
+h=35
+scale=1
+color=0.0627 0.0980 0.0510 0.91
+visible=1
+group=Phone/Walkie compact channel
+layer=-8
+shape=5 5 0 0 0
+fill=0.0627 0.0980 0.0510 0.91
+
+[element]
+mode=menus
+type=shape
+name=Status bar line
+anchor=4
+x=0
+y=-176
+w=315
+h=1
+scale=1
+color=0.7216 0.9294 0.4471 0.35
+visible=1
+group=Phone/Walkie compact channel
+layer=-8
+shape=0 0 0 0 0
+fill=0.7216 0.9294 0.4471 0.35
+
+[element]
+mode=menus
+type=shape
+name=Signal 1
+anchor=4
+x=-146
+y=-189.5
+w=3
+h=4
+scale=1
+color=0.7804 0.9843 0.5255 1
+visible=1
+group=Phone/Walkie compact channel
+layer=-7
+shape=0 0 0 0 0
+fill=0.7804 0.9843 0.5255 1
+
+[element]
+mode=menus
+type=shape
+name=Signal 2
+anchor=4
+x=-141
+y=-190.5
+w=3
+h=6
+scale=1
+color=0.7804 0.9843 0.5255 1
+visible=1
+group=Phone/Walkie compact channel
+layer=-7
+shape=0 0 0 0 0
+fill=0.7804 0.9843 0.5255 1
+
+[element]
+mode=menus
+type=shape
+name=Signal 3
+anchor=4
+x=-136
+y=-192
+w=3
+h=9
+scale=1
+color=0.7804 0.9843 0.5255 1
+visible=1
+group=Phone/Walkie compact channel
+layer=-7
+shape=0 0 0 0 0
+fill=0.7804 0.9843 0.5255 1
+
+[element]
+mode=menus
+type=shape
+name=Signal 4
+anchor=4
+x=-131
+y=-193.5
+w=3
+h=12
+scale=1
+color=0.7804 0.9843 0.5255 1
+visible=1
+group=Phone/Walkie compact channel
+layer=-7
+shape=0 0 0 0 0
+fill=0.7804 0.9843 0.5255 1
+
+[element]
+mode=menus
+type=text
+name=Title
+anchor=4
+x=9
+y=-193.5
+w=0
+h=32
+scale=0.46875
+color=0.9373 1.0000 0.8588 1
+visible=1
+group=Phone/Walkie compact channel
+layer=-7
+font=IBMPlexMono-SemiBold
+text={walkie.channel}
+align=1
+
+[element]
+mode=menus
+type=image
+name=Title icon
+anchor=4
+x=-52
+y=-193.5
+w=14
+h=14
+scale=1
+color=1 1 1 1
+visible=1
+group=Phone/Walkie compact channel
+layer=-7
+texture=vec:phone/walkie-talkie
+pack=
+uv=0 0 1 1
+
+[element]
+mode=menus
+type=shape
+name=Battery
+anchor=4
+x=139
+y=-193.5
+w=17
+h=9
+scale=1
+color=0.7922 0.9333 0.6549 1
+visible=1
+group=Phone/Walkie compact channel
+layer=-7
+shape=2 2 2 2 1
+fill=0.7922 0.9333 0.6549 0
+
+[element]
+mode=menus
+type=shape
+name=Battery level
+anchor=4
+x=137.5
+y=-193.5
+w=11
+h=5
+scale=1
+color=0.7922 0.9333 0.6549 1
+visible=1
+group=Phone/Walkie compact channel
+layer=-7
+shape=1 1 1 1 0
+fill=0.7922 0.9333 0.6549 1
+
+[element]
+mode=menus
+type=shape
+name=Battery tip
+anchor=4
+x=149
+y=-193.5
+w=2
+h=3
+scale=1
+color=0.7922 0.9333 0.6549 1
+visible=1
+group=Phone/Walkie compact channel
+layer=-7
+shape=0 0 0 0 0
+fill=0.7922 0.9333 0.6549 1
+
+[element]
+mode=menus
+type=shape
+name=Nav bar
+anchor=4
+x=0
+y=193.5
+w=315
+h=35
+scale=1
+color=0.0627 0.0980 0.0510 0.94
+visible=1
+group=Phone/Walkie compact channel
+layer=-8
+shape=0 0 5 5 0
+fill=0.0627 0.0980 0.0510 0.94
+
+[element]
+mode=menus
+type=shape
+name=Nav bar line
+anchor=4
+x=0
+y=176
+w=315
+h=1
+scale=1
+color=0.7216 0.9294 0.4471 0.35
+visible=1
+group=Phone/Walkie compact channel
+layer=-8
+shape=0 0 0 0 0
+fill=0.7216 0.9294 0.4471 0.35
+
+[element]
+mode=menus
+type=image
+name=LB icon
+anchor=4
+x=-141
+y=193.5
+w=19
+h=19
+scale=1
+color=1 1 1 1
+visible=1
+group=Phone/Walkie compact channel
+layer=-7
+texture=vec:phone/LB
+pack=
+uv=0 0 1 1
+
+[element]
+mode=menus
+type=text
+name=Select
+anchor=4
+x=-128
+y=193.5
+w=0
+h=32
+scale=0.507812
+color=0.9373 1.0000 0.8588 1
+visible=1
+group=Phone/Walkie compact channel
+layer=-7
+font=IBMPlexMono-SemiBold
+text=Select
+align=0
+
+[element]
+mode=menus
+type=shape
+name=Diamond
+anchor=4
+x=0
+y=193.5
+w=6
+h=6
+scale=1
+color=0.7373 0.9098 0.5373 1
+visible=1
+group=Phone/Walkie compact channel
+layer=-7
+shape=0 0 0 0 1
+fill=0.7373 0.9098 0.5373 0
+rot=45
+
+[element]
+mode=menus
+type=text
+name=Back
+anchor=4
+x=146
+y=193.5
+w=0
+h=32
+scale=0.507812
+color=0.9373 1.0000 0.8588 1
+visible=1
+group=Phone/Walkie compact channel
+layer=-7
+font=IBMPlexMono-SemiBold
+text=Back
+align=2
+
+[element]
+mode=menus
+type=image
+name=RB icon
+anchor=4
+x=101.6
+y=193.5
+w=19
+h=19
+scale=1
+color=1 1 1 1
+visible=1
+group=Phone/Walkie compact channel
+layer=-7
+texture=vec:phone/RB
+pack=
+uv=0 0 1 1
+
+[element]
+mode=menus
+type=shape
+name=List box
+anchor=4
+x=0
+y=-63
+w=303
+h=214
+scale=1
+color=0.2431 0.3137 0.1882 0.8
+visible=1
+group=Phone/Walkie compact channel
+layer=-6
+shape=6 6 6 6 1
+fill=0.0314 0.0627 0.0196 0.7
+
+[element]
+mode=menus
+type=text
+name=Info
+anchor=4
+x=-141.5
+y=-159
+w=0
+h=32
+scale=0.390625
+color=0.7490 0.8157 0.6745 1
+visible=1
+group=Phone/Walkie compact channel
+layer=-5
+font=IBMPlexMono-SemiBold
+text={walkie.info}
+align=0
+
+[element]
+mode=menus
+type=shape
+name=Info line
+anchor=4
+x=0
+y=-148
+w=303
+h=1
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Walkie compact channel
+layer=-5
+shape=0 0 0 0 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Row (selected)
+anchor=4
+x=0
+y=-132
+w=301
+h=31
+scale=1
+color=0.8745 1.0000 0.5451 1
+visible=1
+group=Phone/Walkie compact channel/Players
+shape=0 0 0 0 1
+fill=0.2039 0.2706 0.1216 1
+selonly=1
+
+[element]
+mode=menus
+type=shape
+name=Row line
+anchor=4
+x=0
+y=-116.5
+w=301
+h=1
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Walkie compact channel/Players
+shape=0 0 0 0 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=image
+name=Mic
+anchor=4
+x=-133.5
+y=-132
+w=14
+h=14
+scale=1
+color=1 1 1 1
+visible=1
+group=Phone/Walkie compact channel/Players
+texture=vec:phone/mic
+pack=
+uv=0 0 1 1
+role=icon
+
+[element]
+mode=menus
+type=text
+name=Name
+anchor=4
+x=-117.5
+y=-132
+w=0
+h=32
+scale=0.507812
+color=0.9294 1.0000 0.8549 1
+visible=1
+group=Phone/Walkie compact channel/Players
+font=SpaceGrotesk-Bold
+text={item}
+align=0
+role=label
+
+[element]
+mode=menus
+type=text
+name=Detail
+anchor=4
+x=141.5
+y=-132
+w=0
+h=32
+scale=0.429688
+color=0.7490 0.8157 0.6745 1
+visible=1
+group=Phone/Walkie compact channel/Players
+font=IBMPlexMono-SemiBold
+text={item.detail}
+align=2
+
+[widget]
+group=Phone/Walkie compact channel/Players
+type=grid
+bind=list:walkie.players
+grid=1 6 303 192 -151.5 -148 303 32 1 0 0 0 0 0 0 0
+num=0 1 0.05 0
+
+[element]
+mode=menus
+type=shape
+name={walkie.mute} button
+anchor=4
+x=-107.5
+y=61
+w=76
+h=26
+scale=1
+color=0.4745 0.5765 0.3098 1
+visible=1
+group=Phone/Walkie compact channel
+layer=-4
+shape=4 4 4 4 1
+fill=0.0824 0.1176 0.0627 1
+
+[element]
+mode=menus
+type=text
+name={walkie.mute} text
+anchor=4
+x=-107.5
+y=61
+w=0
+h=32
+scale=0.46875
+color=0.9294 1.0000 0.8549 1
+visible=1
+group=Phone/Walkie compact channel
+layer=-3
+font=SpaceGrotesk-Bold
+text={walkie.mute}
+align=1
+
+[element]
+mode=menus
+type=shape
+name=Leave button
+anchor=4
+x=-25.5
+y=61
+w=76
+h=26
+scale=1
+color=0.6118 0.3529 0.3216 1
+visible=1
+group=Phone/Walkie compact channel
+layer=-4
+shape=4 4 4 4 1
+fill=0.1176 0.0745 0.0627 1
+
+[element]
+mode=menus
+type=text
+name=Leave text
+anchor=4
+x=-25.5
+y=61
+w=0
+h=32
+scale=0.46875
+color=1.0000 0.6667 0.6353 1
+visible=1
+group=Phone/Walkie compact channel
+layer=-3
+font=SpaceGrotesk-Bold
+text=Leave
+align=1
+
+[page]
+group=Phone/Walkie compact channel
+start=0
+selcolor=0 1 1 1 1
+dedicated=1
+title={walkie.channel}
+frame=0 0 321 428
+frameto=-344 134.333 120 160
+frameclip=1
+frametoken=phone.compact.box
+
+[element]
+mode=menus
+type=shape
+name=Case
+anchor=4
+x=0
+y=0
+w=428
+h=321
+scale=1
+color=0.0667 0.0745 0.0667 1
+visible=1
+group=Phone/Main menu
+layer=-10
+shape=8 8 8 8 1
+fill=0.0667 0.0784 0.0667 1
+
+[element]
+mode=menus
+type=shape
+name=Wallpaper
+anchor=4
+x=0
+y=0
+w=422
+h=315
+scale=1
+color=0.1490 0.2118 0.1098 1
+visible=1
+group=Phone/Main menu
+layer=-9
+shape=5 5 5 5 0
+fill=0.1490 0.2118 0.1098 1
+
+[element]
+mode=menus
+type=shape
+name=Status bar
+anchor=4
+x=0
+y=-142.5
+w=422
+h=30
+scale=1
+color=0.0627 0.0980 0.0510 0.91
+visible=1
+group=Phone/Main menu
+layer=-8
+shape=5 5 0 0 0
+fill=0.0627 0.0980 0.0510 0.91
+
+[element]
+mode=menus
+type=shape
+name=Status bar line
+anchor=4
+x=0
+y=-127.5
+w=422
+h=1
+scale=1
+color=0.7216 0.9294 0.4471 0.35
+visible=1
+group=Phone/Main menu
+layer=-8
+shape=0 0 0 0 0
+fill=0.7216 0.9294 0.4471 0.35
+
+[element]
+mode=menus
+type=shape
+name=Signal 1
+anchor=4
+x=-200
+y=-138.5
+w=3
+h=4
+scale=1
+color=0.7804 0.9843 0.5255 1
+visible=1
+group=Phone/Main menu
+layer=-7
+shape=0 0 0 0 0
+fill=0.7804 0.9843 0.5255 1
+
+[element]
+mode=menus
+type=shape
+name=Signal 2
+anchor=4
+x=-195
+y=-139.5
+w=3
+h=6
+scale=1
+color=0.7804 0.9843 0.5255 1
+visible=1
+group=Phone/Main menu
+layer=-7
+shape=0 0 0 0 0
+fill=0.7804 0.9843 0.5255 1
+
+[element]
+mode=menus
+type=shape
+name=Signal 3
+anchor=4
+x=-190
+y=-141
+w=3
+h=9
+scale=1
+color=0.7804 0.9843 0.5255 1
+visible=1
+group=Phone/Main menu
+layer=-7
+shape=0 0 0 0 0
+fill=0.7804 0.9843 0.5255 1
+
+[element]
+mode=menus
+type=shape
+name=Signal 4
+anchor=4
+x=-185
+y=-142.5
+w=3
+h=12
+scale=1
+color=0.7804 0.9843 0.5255 1
+visible=1
+group=Phone/Main menu
+layer=-7
+shape=0 0 0 0 0
+fill=0.7804 0.9843 0.5255 1
+
+[element]
+mode=menus
+type=text
+name=Carrier
+anchor=4
+x=-176
+y=-142.5
+w=0
+h=32
+scale=0.46875
+color=0.9373 1.0000 0.8588 1
+visible=1
+group=Phone/Main menu
+layer=-7
+font=IBMPlexMono-SemiBold
+text=BAYVIEW
+align=0
+
+[element]
+mode=menus
+type=image
+name=Title icon
+anchor=4
+x=-40
+y=-142.5
+w=13
+h=13
+scale=1
+color=1 1 1 1
+visible=1
+group=Phone/Main menu
+layer=-7
+texture=vec:phone/grid
+pack=
+uv=0 0 1 1
+
+[element]
+mode=menus
+type=text
+name=Title
+anchor=4
+x=-30
+y=-142.5
+w=0
+h=32
+scale=0.46875
+color=0.9373 1.0000 0.8588 1
+visible=1
+group=Phone/Main menu
+layer=-7
+font=IBMPlexMono-SemiBold
+text=Main Menu
+align=0
+
+[element]
+mode=menus
+type=shape
+name=Battery
+anchor=4
+x=192
+y=-142.5
+w=17
+h=9
+scale=1
+color=0.7922 0.9333 0.6549 1
+visible=1
+group=Phone/Main menu
+layer=-7
+shape=2 2 2 2 1
+fill=0.7922 0.9333 0.6549 0
+
+[element]
+mode=menus
+type=shape
+name=Battery level
+anchor=4
+x=190.5
+y=-142.5
+w=11
+h=5
+scale=1
+color=0.7922 0.9333 0.6549 1
+visible=1
+group=Phone/Main menu
+layer=-7
+shape=1 1 1 1 0
+fill=0.7922 0.9333 0.6549 1
+
+[element]
+mode=menus
+type=text
+name=Heading
+anchor=4
+x=-186
+y=-113.5
+w=0
+h=32
+scale=0.429688
+color=0.8471 1.0000 0.5451 1
+visible=1
+group=Phone/Main menu
+layer=-7
+font=IBMPlexMono-SemiBold
+text=MAIN MENU
+align=0
+
+[element]
+mode=menus
+type=text
+name=Page
+anchor=4
+x=186
+y=-113.5
+w=0
+h=32
+scale=0.429688
+color=0.8471 1.0000 0.5451 1
+visible=1
+group=Phone/Main menu
+layer=-7
+font=IBMPlexMono-SemiBold
+text=PAGE {phone.menu.page}
+align=2
+
+[element]
+mode=menus
+type=shape
+name=Nav bar
+anchor=4
+x=0
+y=130.5
+w=422
+h=54
+scale=1
+color=0.0627 0.0980 0.0510 0.94
+visible=1
+group=Phone/Main menu
+layer=-8
+shape=0 0 5 5 0
+fill=0.0627 0.0980 0.0510 0.94
+
+[element]
+mode=menus
+type=shape
+name=Nav bar line
+anchor=4
+x=0
+y=103.5
+w=422
+h=1
+scale=1
+color=0.7216 0.9294 0.4471 0.35
+visible=1
+group=Phone/Main menu
+layer=-8
+shape=0 0 0 0 0
+fill=0.7216 0.9294 0.4471 0.35
+
+[element]
+mode=menus
+type=image
+name=LB icon
+anchor=4
+x=-192
+y=130.5
+w=22
+h=22
+scale=1
+color=1 1 1 1
+visible=1
+group=Phone/Main menu
+layer=-7
+texture=vec:phone/LB
+pack=
+uv=0 0 1 1
+
+[element]
+mode=menus
+type=text
+name=Select
+anchor=4
+x=-176
+y=130.5
+w=0
+h=32
+scale=0.546875
+color=0.9373 1.0000 0.8588 1
+visible=1
+group=Phone/Main menu
+layer=-7
+font=IBMPlexMono-SemiBold
+text=Select
+align=0
+
+[element]
+mode=menus
+type=shape
+name=Diamond
+anchor=4
+x=0
+y=130.5
+w=7
+h=7
+scale=1
+color=0.7373 0.9098 0.5373 1
+visible=1
+group=Phone/Main menu
+layer=-7
+shape=0 0 0 0 1
+fill=0.7373 0.9098 0.5373 0
+rot=45
+
+[element]
+mode=menus
+type=text
+name=Home
+anchor=4
+x=196
+y=130.5
+w=0
+h=32
+scale=0.546875
+color=0.9373 1.0000 0.8588 1
+visible=1
+group=Phone/Main menu
+layer=-7
+font=IBMPlexMono-SemiBold
+text=Home
+align=2
+
+[element]
+mode=menus
+type=image
+name=RB icon
+anchor=4
+x=147.6
+y=130.5
+w=22
+h=22
+scale=1
+color=1 1 1 1
+visible=1
+group=Phone/Main menu
+layer=-7
+texture=vec:phone/RB
+pack=
+uv=0 0 1 1
+
+[element]
+mode=menus
+type=shape
+name=Tile
+anchor=4
+x=-128
+y=-61.5
+w=116
+h=76
+scale=1
+color=0.4745 0.5765 0.3098 1
+visible=1
+group=Phone/Main menu/Apps
+shape=4 4 4 4 1
+fill=0.0824 0.1176 0.0627 1
+
+[element]
+mode=menus
+type=shape
+name=Tile (selected)
+anchor=4
+x=-128
+y=-61.5
+w=116
+h=76
+scale=1
+color=0.8902 1.0000 0.6118 1
+visible=1
+group=Phone/Main menu/Apps
+shape=4 4 4 4 1
+fill=0.8039 0.9804 0.4510 1
+selonly=1
+
+[element]
+mode=menus
+type=image
+name=Icon
+anchor=4
+x=-128
+y=-71.5
+w=26
+h=26
+scale=1
+color=1 1 1 1
+visible=1
+group=Phone/Main menu/Apps
+texture=vec:phone/inbox
+pack=
+uv=0 0 1 1
+role=icon
+
+[element]
+mode=menus
+type=image
+name=Icon (selected)
+anchor=4
+x=-128
+y=-71.5
+w=26
+h=26
+scale=1
+color=0.1373 0.2157 0.0510 1
+visible=1
+group=Phone/Main menu/Apps
+texture=vec:phone/inbox
+pack=
+uv=0 0 1 1
+role=icon
+selonly=1
+
+[element]
+mode=menus
+type=text
+name=Name
+anchor=4
+x=-128
+y=-41.5
+w=0
+h=32
+scale=0.507812
+color=0.9294 1.0000 0.8549 1
+visible=1
+group=Phone/Main menu/Apps
+font=SpaceGrotesk-Bold
+text={item}
+align=1
+role=label
+
+[widget]
+group=Phone/Main menu/Apps
+type=grid
+bind=list:phone.apps
+grid=3 2 360 158 -186 -99.5 116 76 1 0 0 0 6 6 0 0
+num=0 1 0.05 0
+
+[page]
+group=Phone/Main menu
+start=0
+selcolor=1 0.1373 0.2157 0.0510 1
+dedicated=1
+title=Main Menu
+frame=0 0 428 321
+frameto=-324 154.333 160 120
+frameclip=1
+frametoken=phone.mini.box

@@ -159,9 +159,19 @@ static int Kern(const Font& f, const Glyph& g, uint16_t prev) {
 }
 // A vector font's ImFont, loaded into the current ImGui context's atlas the first time it's needed (ImGui 1.92 draws
 // it at any size from the file; older ImGui at the size loaded, scaled).
+// ImGui before 1.92 can't add a font between NewFrame and Render (its atlas is locked): the font is asked for then,
+// loaded at the next FrameStart (before the frame), and the backend's font texture is made again (fontsChanged).
+static std::vector<std::string> g_fontQueue;   // (vector fonts' files waiting to be loaded)
+std::function<void()> fontsChanged;
 static ImFont* VecFont(const Font& f) {
     if (f.file.empty()) return nullptr;
     Font& m = const_cast<Font&>(f);
+#if IMGUI_VERSION_NUM < 19200
+    if (!m.im && ImGui::GetIO().Fonts->Locked) {
+        if (std::find(g_fontQueue.begin(), g_fontQueue.end(), m.file) == g_fontQueue.end()) g_fontQueue.push_back(m.file);
+        return nullptr;
+    }
+#endif
     if (!m.im) {
         ImFontConfig fc; fc.OversampleH = 2;
         m.im = ImGui::GetIO().Fonts->AddFontFromFileTTF(f.file.c_str(), (float)std::max(8, f.line), &fc);
@@ -2098,6 +2108,12 @@ void Init(const std::string& gameDir, const std::string& layoutPath, void (*log)
 }
 void FrameStart() {   // the start of a frame: last frame's draw lists are rendered
     g_loadsThisFrame = 0;
+    if (!g_fontQueue.empty()) {   // vector fonts asked for last frame: loaded now (the atlas is open), the font texture made again
+        bool any = false;
+        for (auto& file : g_fontQueue) for (auto& f : g_fonts) if (f.file == file && !f.im) { VecFont(f); any |= f.im != nullptr; }
+        g_fontQueue.clear();
+        if (any && fontsChanged) fontsChanged();
+    }
     gfx::FrameStart();
     ResolveTokens();
     shapes::Trim();

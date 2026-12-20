@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:square;stroke-miterlimit:1.5;"><g transform="translate(200,200)">        <g transform="matrix(1,0,0,1,-200,-200)">
+            <g transform="matrix(16.666667,0,0,16.666667,0,0)">
+                <path d="M9,6L20,6M9,12L20,12M9,18L20,18" style="fill:none;fill-rule:nonzero;stroke:rgb(202,244,138);stroke-width:1.75px;stroke-linejoin:round;stroke-miterlimit:4;"/>
+            </g>
+            <g transform="matrix(16.666667,0,0,16.666667,0,0)">
+                <circle cx="4.5" cy="6" r="1.2" style="fill:rgb(202,244,138);stroke:rgb(202,244,138);stroke-width:1.75px;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;"/>
+            </g>
+            <g transform="matrix(16.666667,0,0,16.666667,0,0)">
+                <circle cx="4.5" cy="12" r="1.2" style="fill:rgb(202,244,138);stroke:rgb(202,244,138);stroke-width:1.75px;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;"/>
+            </g>
+            <g transform="matrix(16.666667,0,0,16.666667,0,0)">
+                <circle cx="4.5" cy="18" r="1.2" style="fill:rgb(202,244,138);stroke:rgb(202,244,138);stroke-width:1.75px;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;"/>
+            </g>
+        </g></g></svg>

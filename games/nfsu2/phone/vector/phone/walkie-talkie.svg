@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:square;stroke-miterlimit:1.5;"><g transform="translate(200,200)">        <g transform="matrix(1,0,0,1,-200,-200)">
+            <g transform="matrix(19.655565,0,0,16.666667,-35.866778,-9.308372)">
+                <rect x="7" y="7" width="10" height="14" style="fill:none;stroke:rgb(202,244,138);stroke-width:1.7px;stroke-linejoin:bevel;stroke-miterlimit:4;"/>
+            </g>
+            <g transform="matrix(1,0,0,1,1.639621,44.52026)">
+                <g transform="matrix(4.166667,0,0,4.166667,151.244089,200.346565)">
+                    <g transform="matrix(1,0,0,1,-1.803586,0)">
+                        <path d="M7,7L25,7" style="fill:none;fill-rule:nonzero;stroke:rgb(202,244,138);stroke-width:7px;stroke-linejoin:bevel;stroke-miterlimit:10;"/>
+                    </g>
+                    <g transform="matrix(0.186703,0,0,0.24,-22.202424,-62.850243)">
+                        <path d="M146.751,191.026L243.161,191.026" style="fill:none;stroke:rgb(202,244,138);stroke-width:32.56px;stroke-linejoin:bevel;"/>
+                    </g>
+                    <g transform="matrix(0,-0.109061,0.24,0,-47.827354,-18.014617)">
+                        <path d="M146.751,191.026L243.161,191.026" style="fill:none;stroke:rgb(202,244,138);stroke-width:37.55px;stroke-linejoin:bevel;"/>
+                    </g>
+                    <g transform="matrix(1,0,0,1,-1.803585,-12.012503)">
+                        <path d="M7,7L25,7" style="fill:none;fill-rule:nonzero;stroke:rgb(202,244,138);stroke-width:7px;stroke-linejoin:bevel;stroke-miterlimit:10;"/>
+                    </g>
+                </g>
+                <g transform="matrix(1,0,0,1,2.426646,-28.720597)">
+                    <circle cx="134.801" cy="158.217" r="12.243" style="fill:rgb(202,244,138);stroke:black;stroke-opacity:0;stroke-width:29.17px;stroke-linejoin:bevel;"/>
+                </g>
+            </g>
+        </g></g></svg>
