@@ -1679,352 +1679,39 @@ align=0
 [element]
 mode=menus
 type=shape
-name=Acceleration step 1 off
+name=Acceleration track
 anchor=4
-x=-52.638
+x=49.98
 y=52.5
-w=20.804
+w=226.04
 h=5
 scale=1
 color=0.1686 0.2118 0.1412 1
 visible=1
 group=Phone/Large/Players player
 layer=-6
-shape=1.5 1.5 1.5 1.5 0
+shape=2.5 2.5 2.5 2.5 0
 fill=0.1686 0.2118 0.1412 1
 
 [element]
 mode=menus
 type=shape
-name=Acceleration step 1
+name=Acceleration fill
 anchor=4
-x=-52.638
+x=49.98
 y=52.5
-w=20.804
+w=226.04
 h=5
 scale=1
 color=0.8275 1.0000 0.4039 1
 visible=1
 group=Phone/Large/Players player
 layer=-5
-shape=1.5 1.5 1.5 1.5 0
+shape=2.5 2.5 2.5 2.5 0
 fill=0.8275 1.0000 0.4039 1
-showif=players.sel.a1
-
-[element]
-mode=menus
-type=shape
-name=Acceleration step 2 off
-anchor=4
-x=-29.834
-y=52.5
-w=20.804
-h=5
-scale=1
-color=0.1686 0.2118 0.1412 1
-visible=1
-group=Phone/Large/Players player
-layer=-6
-shape=1.5 1.5 1.5 1.5 0
-fill=0.1686 0.2118 0.1412 1
-
-[element]
-mode=menus
-type=shape
-name=Acceleration step 2
-anchor=4
-x=-29.834
-y=52.5
-w=20.804
-h=5
-scale=1
-color=0.8275 1.0000 0.4039 1
-visible=1
-group=Phone/Large/Players player
-layer=-5
-shape=1.5 1.5 1.5 1.5 0
-fill=0.8275 1.0000 0.4039 1
-showif=players.sel.a2
-
-[element]
-mode=menus
-type=shape
-name=Acceleration step 3 off
-anchor=4
-x=-7.03
-y=52.5
-w=20.804
-h=5
-scale=1
-color=0.1686 0.2118 0.1412 1
-visible=1
-group=Phone/Large/Players player
-layer=-6
-shape=1.5 1.5 1.5 1.5 0
-fill=0.1686 0.2118 0.1412 1
-
-[element]
-mode=menus
-type=shape
-name=Acceleration step 3
-anchor=4
-x=-7.03
-y=52.5
-w=20.804
-h=5
-scale=1
-color=0.8275 1.0000 0.4039 1
-visible=1
-group=Phone/Large/Players player
-layer=-5
-shape=1.5 1.5 1.5 1.5 0
-fill=0.8275 1.0000 0.4039 1
-showif=players.sel.a3
-
-[element]
-mode=menus
-type=shape
-name=Acceleration step 4 off
-anchor=4
-x=15.774
-y=52.5
-w=20.804
-h=5
-scale=1
-color=0.1686 0.2118 0.1412 1
-visible=1
-group=Phone/Large/Players player
-layer=-6
-shape=1.5 1.5 1.5 1.5 0
-fill=0.1686 0.2118 0.1412 1
-
-[element]
-mode=menus
-type=shape
-name=Acceleration step 4
-anchor=4
-x=15.774
-y=52.5
-w=20.804
-h=5
-scale=1
-color=0.8275 1.0000 0.4039 1
-visible=1
-group=Phone/Large/Players player
-layer=-5
-shape=1.5 1.5 1.5 1.5 0
-fill=0.8275 1.0000 0.4039 1
-showif=players.sel.a4
-
-[element]
-mode=menus
-type=shape
-name=Acceleration step 5 off
-anchor=4
-x=38.578
-y=52.5
-w=20.804
-h=5
-scale=1
-color=0.1686 0.2118 0.1412 1
-visible=1
-group=Phone/Large/Players player
-layer=-6
-shape=1.5 1.5 1.5 1.5 0
-fill=0.1686 0.2118 0.1412 1
-
-[element]
-mode=menus
-type=shape
-name=Acceleration step 5
-anchor=4
-x=38.578
-y=52.5
-w=20.804
-h=5
-scale=1
-color=0.8275 1.0000 0.4039 1
-visible=1
-group=Phone/Large/Players player
-layer=-5
-shape=1.5 1.5 1.5 1.5 0
-fill=0.8275 1.0000 0.4039 1
-showif=players.sel.a5
-
-[element]
-mode=menus
-type=shape
-name=Acceleration step 6 off
-anchor=4
-x=61.382
-y=52.5
-w=20.804
-h=5
-scale=1
-color=0.1686 0.2118 0.1412 1
-visible=1
-group=Phone/Large/Players player
-layer=-6
-shape=1.5 1.5 1.5 1.5 0
-fill=0.1686 0.2118 0.1412 1
-
-[element]
-mode=menus
-type=shape
-name=Acceleration step 6
-anchor=4
-x=61.382
-y=52.5
-w=20.804
-h=5
-scale=1
-color=0.8275 1.0000 0.4039 1
-visible=1
-group=Phone/Large/Players player
-layer=-5
-shape=1.5 1.5 1.5 1.5 0
-fill=0.8275 1.0000 0.4039 1
-showif=players.sel.a6
-
-[element]
-mode=menus
-type=shape
-name=Acceleration step 7 off
-anchor=4
-x=84.186
-y=52.5
-w=20.804
-h=5
-scale=1
-color=0.1686 0.2118 0.1412 1
-visible=1
-group=Phone/Large/Players player
-layer=-6
-shape=1.5 1.5 1.5 1.5 0
-fill=0.1686 0.2118 0.1412 1
-
-[element]
-mode=menus
-type=shape
-name=Acceleration step 7
-anchor=4
-x=84.186
-y=52.5
-w=20.804
-h=5
-scale=1
-color=0.8275 1.0000 0.4039 1
-visible=1
-group=Phone/Large/Players player
-layer=-5
-shape=1.5 1.5 1.5 1.5 0
-fill=0.8275 1.0000 0.4039 1
-showif=players.sel.a7
-
-[element]
-mode=menus
-type=shape
-name=Acceleration step 8 off
-anchor=4
-x=106.99
-y=52.5
-w=20.804
-h=5
-scale=1
-color=0.1686 0.2118 0.1412 1
-visible=1
-group=Phone/Large/Players player
-layer=-6
-shape=1.5 1.5 1.5 1.5 0
-fill=0.1686 0.2118 0.1412 1
-
-[element]
-mode=menus
-type=shape
-name=Acceleration step 8
-anchor=4
-x=106.99
-y=52.5
-w=20.804
-h=5
-scale=1
-color=0.8275 1.0000 0.4039 1
-visible=1
-group=Phone/Large/Players player
-layer=-5
-shape=1.5 1.5 1.5 1.5 0
-fill=0.8275 1.0000 0.4039 1
-showif=players.sel.a8
-
-[element]
-mode=menus
-type=shape
-name=Acceleration step 9 off
-anchor=4
-x=129.794
-y=52.5
-w=20.804
-h=5
-scale=1
-color=0.1686 0.2118 0.1412 1
-visible=1
-group=Phone/Large/Players player
-layer=-6
-shape=1.5 1.5 1.5 1.5 0
-fill=0.1686 0.2118 0.1412 1
-
-[element]
-mode=menus
-type=shape
-name=Acceleration step 9
-anchor=4
-x=129.794
-y=52.5
-w=20.804
-h=5
-scale=1
-color=0.8275 1.0000 0.4039 1
-visible=1
-group=Phone/Large/Players player
-layer=-5
-shape=1.5 1.5 1.5 1.5 0
-fill=0.8275 1.0000 0.4039 1
-showif=players.sel.a9
-
-[element]
-mode=menus
-type=shape
-name=Acceleration step 10 off
-anchor=4
-x=152.598
-y=52.5
-w=20.804
-h=5
-scale=1
-color=0.1686 0.2118 0.1412 1
-visible=1
-group=Phone/Large/Players player
-layer=-6
-shape=1.5 1.5 1.5 1.5 0
-fill=0.1686 0.2118 0.1412 1
-
-[element]
-mode=menus
-type=shape
-name=Acceleration step 10
-anchor=4
-x=152.598
-y=52.5
-w=20.804
-h=5
-scale=1
-color=0.8275 1.0000 0.4039 1
-visible=1
-group=Phone/Large/Players player
-layer=-5
-shape=1.5 1.5 1.5 1.5 0
-fill=0.8275 1.0000 0.4039 1
-showif=players.sel.a10
+bind=players.sel.filla
+bindkind=1
+bindrange=0 10
 
 [element]
 mode=menus
@@ -2065,352 +1752,39 @@ align=0
 [element]
 mode=menus
 type=shape
-name=Top Speed step 1 off
+name=Top Speed track
 anchor=4
-x=-52.638
+x=49.98
 y=65.5
-w=20.804
+w=226.04
 h=5
 scale=1
 color=0.1686 0.2118 0.1412 1
 visible=1
 group=Phone/Large/Players player
 layer=-6
-shape=1.5 1.5 1.5 1.5 0
+shape=2.5 2.5 2.5 2.5 0
 fill=0.1686 0.2118 0.1412 1
 
 [element]
 mode=menus
 type=shape
-name=Top Speed step 1
+name=Top Speed fill
 anchor=4
-x=-52.638
+x=49.98
 y=65.5
-w=20.804
+w=226.04
 h=5
 scale=1
 color=0.8275 1.0000 0.4039 1
 visible=1
 group=Phone/Large/Players player
 layer=-5
-shape=1.5 1.5 1.5 1.5 0
+shape=2.5 2.5 2.5 2.5 0
 fill=0.8275 1.0000 0.4039 1
-showif=players.sel.t1
-
-[element]
-mode=menus
-type=shape
-name=Top Speed step 2 off
-anchor=4
-x=-29.834
-y=65.5
-w=20.804
-h=5
-scale=1
-color=0.1686 0.2118 0.1412 1
-visible=1
-group=Phone/Large/Players player
-layer=-6
-shape=1.5 1.5 1.5 1.5 0
-fill=0.1686 0.2118 0.1412 1
-
-[element]
-mode=menus
-type=shape
-name=Top Speed step 2
-anchor=4
-x=-29.834
-y=65.5
-w=20.804
-h=5
-scale=1
-color=0.8275 1.0000 0.4039 1
-visible=1
-group=Phone/Large/Players player
-layer=-5
-shape=1.5 1.5 1.5 1.5 0
-fill=0.8275 1.0000 0.4039 1
-showif=players.sel.t2
-
-[element]
-mode=menus
-type=shape
-name=Top Speed step 3 off
-anchor=4
-x=-7.03
-y=65.5
-w=20.804
-h=5
-scale=1
-color=0.1686 0.2118 0.1412 1
-visible=1
-group=Phone/Large/Players player
-layer=-6
-shape=1.5 1.5 1.5 1.5 0
-fill=0.1686 0.2118 0.1412 1
-
-[element]
-mode=menus
-type=shape
-name=Top Speed step 3
-anchor=4
-x=-7.03
-y=65.5
-w=20.804
-h=5
-scale=1
-color=0.8275 1.0000 0.4039 1
-visible=1
-group=Phone/Large/Players player
-layer=-5
-shape=1.5 1.5 1.5 1.5 0
-fill=0.8275 1.0000 0.4039 1
-showif=players.sel.t3
-
-[element]
-mode=menus
-type=shape
-name=Top Speed step 4 off
-anchor=4
-x=15.774
-y=65.5
-w=20.804
-h=5
-scale=1
-color=0.1686 0.2118 0.1412 1
-visible=1
-group=Phone/Large/Players player
-layer=-6
-shape=1.5 1.5 1.5 1.5 0
-fill=0.1686 0.2118 0.1412 1
-
-[element]
-mode=menus
-type=shape
-name=Top Speed step 4
-anchor=4
-x=15.774
-y=65.5
-w=20.804
-h=5
-scale=1
-color=0.8275 1.0000 0.4039 1
-visible=1
-group=Phone/Large/Players player
-layer=-5
-shape=1.5 1.5 1.5 1.5 0
-fill=0.8275 1.0000 0.4039 1
-showif=players.sel.t4
-
-[element]
-mode=menus
-type=shape
-name=Top Speed step 5 off
-anchor=4
-x=38.578
-y=65.5
-w=20.804
-h=5
-scale=1
-color=0.1686 0.2118 0.1412 1
-visible=1
-group=Phone/Large/Players player
-layer=-6
-shape=1.5 1.5 1.5 1.5 0
-fill=0.1686 0.2118 0.1412 1
-
-[element]
-mode=menus
-type=shape
-name=Top Speed step 5
-anchor=4
-x=38.578
-y=65.5
-w=20.804
-h=5
-scale=1
-color=0.8275 1.0000 0.4039 1
-visible=1
-group=Phone/Large/Players player
-layer=-5
-shape=1.5 1.5 1.5 1.5 0
-fill=0.8275 1.0000 0.4039 1
-showif=players.sel.t5
-
-[element]
-mode=menus
-type=shape
-name=Top Speed step 6 off
-anchor=4
-x=61.382
-y=65.5
-w=20.804
-h=5
-scale=1
-color=0.1686 0.2118 0.1412 1
-visible=1
-group=Phone/Large/Players player
-layer=-6
-shape=1.5 1.5 1.5 1.5 0
-fill=0.1686 0.2118 0.1412 1
-
-[element]
-mode=menus
-type=shape
-name=Top Speed step 6
-anchor=4
-x=61.382
-y=65.5
-w=20.804
-h=5
-scale=1
-color=0.8275 1.0000 0.4039 1
-visible=1
-group=Phone/Large/Players player
-layer=-5
-shape=1.5 1.5 1.5 1.5 0
-fill=0.8275 1.0000 0.4039 1
-showif=players.sel.t6
-
-[element]
-mode=menus
-type=shape
-name=Top Speed step 7 off
-anchor=4
-x=84.186
-y=65.5
-w=20.804
-h=5
-scale=1
-color=0.1686 0.2118 0.1412 1
-visible=1
-group=Phone/Large/Players player
-layer=-6
-shape=1.5 1.5 1.5 1.5 0
-fill=0.1686 0.2118 0.1412 1
-
-[element]
-mode=menus
-type=shape
-name=Top Speed step 7
-anchor=4
-x=84.186
-y=65.5
-w=20.804
-h=5
-scale=1
-color=0.8275 1.0000 0.4039 1
-visible=1
-group=Phone/Large/Players player
-layer=-5
-shape=1.5 1.5 1.5 1.5 0
-fill=0.8275 1.0000 0.4039 1
-showif=players.sel.t7
-
-[element]
-mode=menus
-type=shape
-name=Top Speed step 8 off
-anchor=4
-x=106.99
-y=65.5
-w=20.804
-h=5
-scale=1
-color=0.1686 0.2118 0.1412 1
-visible=1
-group=Phone/Large/Players player
-layer=-6
-shape=1.5 1.5 1.5 1.5 0
-fill=0.1686 0.2118 0.1412 1
-
-[element]
-mode=menus
-type=shape
-name=Top Speed step 8
-anchor=4
-x=106.99
-y=65.5
-w=20.804
-h=5
-scale=1
-color=0.8275 1.0000 0.4039 1
-visible=1
-group=Phone/Large/Players player
-layer=-5
-shape=1.5 1.5 1.5 1.5 0
-fill=0.8275 1.0000 0.4039 1
-showif=players.sel.t8
-
-[element]
-mode=menus
-type=shape
-name=Top Speed step 9 off
-anchor=4
-x=129.794
-y=65.5
-w=20.804
-h=5
-scale=1
-color=0.1686 0.2118 0.1412 1
-visible=1
-group=Phone/Large/Players player
-layer=-6
-shape=1.5 1.5 1.5 1.5 0
-fill=0.1686 0.2118 0.1412 1
-
-[element]
-mode=menus
-type=shape
-name=Top Speed step 9
-anchor=4
-x=129.794
-y=65.5
-w=20.804
-h=5
-scale=1
-color=0.8275 1.0000 0.4039 1
-visible=1
-group=Phone/Large/Players player
-layer=-5
-shape=1.5 1.5 1.5 1.5 0
-fill=0.8275 1.0000 0.4039 1
-showif=players.sel.t9
-
-[element]
-mode=menus
-type=shape
-name=Top Speed step 10 off
-anchor=4
-x=152.598
-y=65.5
-w=20.804
-h=5
-scale=1
-color=0.1686 0.2118 0.1412 1
-visible=1
-group=Phone/Large/Players player
-layer=-6
-shape=1.5 1.5 1.5 1.5 0
-fill=0.1686 0.2118 0.1412 1
-
-[element]
-mode=menus
-type=shape
-name=Top Speed step 10
-anchor=4
-x=152.598
-y=65.5
-w=20.804
-h=5
-scale=1
-color=0.8275 1.0000 0.4039 1
-visible=1
-group=Phone/Large/Players player
-layer=-5
-shape=1.5 1.5 1.5 1.5 0
-fill=0.8275 1.0000 0.4039 1
-showif=players.sel.t10
+bind=players.sel.fillt
+bindkind=1
+bindrange=0 10
 
 [element]
 mode=menus
@@ -2451,352 +1825,39 @@ align=0
 [element]
 mode=menus
 type=shape
-name=Handling step 1 off
+name=Handling track
 anchor=4
-x=-52.638
+x=49.98
 y=78.5
-w=20.804
+w=226.04
 h=5
 scale=1
 color=0.1686 0.2118 0.1412 1
 visible=1
 group=Phone/Large/Players player
 layer=-6
-shape=1.5 1.5 1.5 1.5 0
+shape=2.5 2.5 2.5 2.5 0
 fill=0.1686 0.2118 0.1412 1
 
 [element]
 mode=menus
 type=shape
-name=Handling step 1
+name=Handling fill
 anchor=4
-x=-52.638
+x=49.98
 y=78.5
-w=20.804
+w=226.04
 h=5
 scale=1
 color=0.8275 1.0000 0.4039 1
 visible=1
 group=Phone/Large/Players player
 layer=-5
-shape=1.5 1.5 1.5 1.5 0
+shape=2.5 2.5 2.5 2.5 0
 fill=0.8275 1.0000 0.4039 1
-showif=players.sel.h1
-
-[element]
-mode=menus
-type=shape
-name=Handling step 2 off
-anchor=4
-x=-29.834
-y=78.5
-w=20.804
-h=5
-scale=1
-color=0.1686 0.2118 0.1412 1
-visible=1
-group=Phone/Large/Players player
-layer=-6
-shape=1.5 1.5 1.5 1.5 0
-fill=0.1686 0.2118 0.1412 1
-
-[element]
-mode=menus
-type=shape
-name=Handling step 2
-anchor=4
-x=-29.834
-y=78.5
-w=20.804
-h=5
-scale=1
-color=0.8275 1.0000 0.4039 1
-visible=1
-group=Phone/Large/Players player
-layer=-5
-shape=1.5 1.5 1.5 1.5 0
-fill=0.8275 1.0000 0.4039 1
-showif=players.sel.h2
-
-[element]
-mode=menus
-type=shape
-name=Handling step 3 off
-anchor=4
-x=-7.03
-y=78.5
-w=20.804
-h=5
-scale=1
-color=0.1686 0.2118 0.1412 1
-visible=1
-group=Phone/Large/Players player
-layer=-6
-shape=1.5 1.5 1.5 1.5 0
-fill=0.1686 0.2118 0.1412 1
-
-[element]
-mode=menus
-type=shape
-name=Handling step 3
-anchor=4
-x=-7.03
-y=78.5
-w=20.804
-h=5
-scale=1
-color=0.8275 1.0000 0.4039 1
-visible=1
-group=Phone/Large/Players player
-layer=-5
-shape=1.5 1.5 1.5 1.5 0
-fill=0.8275 1.0000 0.4039 1
-showif=players.sel.h3
-
-[element]
-mode=menus
-type=shape
-name=Handling step 4 off
-anchor=4
-x=15.774
-y=78.5
-w=20.804
-h=5
-scale=1
-color=0.1686 0.2118 0.1412 1
-visible=1
-group=Phone/Large/Players player
-layer=-6
-shape=1.5 1.5 1.5 1.5 0
-fill=0.1686 0.2118 0.1412 1
-
-[element]
-mode=menus
-type=shape
-name=Handling step 4
-anchor=4
-x=15.774
-y=78.5
-w=20.804
-h=5
-scale=1
-color=0.8275 1.0000 0.4039 1
-visible=1
-group=Phone/Large/Players player
-layer=-5
-shape=1.5 1.5 1.5 1.5 0
-fill=0.8275 1.0000 0.4039 1
-showif=players.sel.h4
-
-[element]
-mode=menus
-type=shape
-name=Handling step 5 off
-anchor=4
-x=38.578
-y=78.5
-w=20.804
-h=5
-scale=1
-color=0.1686 0.2118 0.1412 1
-visible=1
-group=Phone/Large/Players player
-layer=-6
-shape=1.5 1.5 1.5 1.5 0
-fill=0.1686 0.2118 0.1412 1
-
-[element]
-mode=menus
-type=shape
-name=Handling step 5
-anchor=4
-x=38.578
-y=78.5
-w=20.804
-h=5
-scale=1
-color=0.8275 1.0000 0.4039 1
-visible=1
-group=Phone/Large/Players player
-layer=-5
-shape=1.5 1.5 1.5 1.5 0
-fill=0.8275 1.0000 0.4039 1
-showif=players.sel.h5
-
-[element]
-mode=menus
-type=shape
-name=Handling step 6 off
-anchor=4
-x=61.382
-y=78.5
-w=20.804
-h=5
-scale=1
-color=0.1686 0.2118 0.1412 1
-visible=1
-group=Phone/Large/Players player
-layer=-6
-shape=1.5 1.5 1.5 1.5 0
-fill=0.1686 0.2118 0.1412 1
-
-[element]
-mode=menus
-type=shape
-name=Handling step 6
-anchor=4
-x=61.382
-y=78.5
-w=20.804
-h=5
-scale=1
-color=0.8275 1.0000 0.4039 1
-visible=1
-group=Phone/Large/Players player
-layer=-5
-shape=1.5 1.5 1.5 1.5 0
-fill=0.8275 1.0000 0.4039 1
-showif=players.sel.h6
-
-[element]
-mode=menus
-type=shape
-name=Handling step 7 off
-anchor=4
-x=84.186
-y=78.5
-w=20.804
-h=5
-scale=1
-color=0.1686 0.2118 0.1412 1
-visible=1
-group=Phone/Large/Players player
-layer=-6
-shape=1.5 1.5 1.5 1.5 0
-fill=0.1686 0.2118 0.1412 1
-
-[element]
-mode=menus
-type=shape
-name=Handling step 7
-anchor=4
-x=84.186
-y=78.5
-w=20.804
-h=5
-scale=1
-color=0.8275 1.0000 0.4039 1
-visible=1
-group=Phone/Large/Players player
-layer=-5
-shape=1.5 1.5 1.5 1.5 0
-fill=0.8275 1.0000 0.4039 1
-showif=players.sel.h7
-
-[element]
-mode=menus
-type=shape
-name=Handling step 8 off
-anchor=4
-x=106.99
-y=78.5
-w=20.804
-h=5
-scale=1
-color=0.1686 0.2118 0.1412 1
-visible=1
-group=Phone/Large/Players player
-layer=-6
-shape=1.5 1.5 1.5 1.5 0
-fill=0.1686 0.2118 0.1412 1
-
-[element]
-mode=menus
-type=shape
-name=Handling step 8
-anchor=4
-x=106.99
-y=78.5
-w=20.804
-h=5
-scale=1
-color=0.8275 1.0000 0.4039 1
-visible=1
-group=Phone/Large/Players player
-layer=-5
-shape=1.5 1.5 1.5 1.5 0
-fill=0.8275 1.0000 0.4039 1
-showif=players.sel.h8
-
-[element]
-mode=menus
-type=shape
-name=Handling step 9 off
-anchor=4
-x=129.794
-y=78.5
-w=20.804
-h=5
-scale=1
-color=0.1686 0.2118 0.1412 1
-visible=1
-group=Phone/Large/Players player
-layer=-6
-shape=1.5 1.5 1.5 1.5 0
-fill=0.1686 0.2118 0.1412 1
-
-[element]
-mode=menus
-type=shape
-name=Handling step 9
-anchor=4
-x=129.794
-y=78.5
-w=20.804
-h=5
-scale=1
-color=0.8275 1.0000 0.4039 1
-visible=1
-group=Phone/Large/Players player
-layer=-5
-shape=1.5 1.5 1.5 1.5 0
-fill=0.8275 1.0000 0.4039 1
-showif=players.sel.h9
-
-[element]
-mode=menus
-type=shape
-name=Handling step 10 off
-anchor=4
-x=152.598
-y=78.5
-w=20.804
-h=5
-scale=1
-color=0.1686 0.2118 0.1412 1
-visible=1
-group=Phone/Large/Players player
-layer=-6
-shape=1.5 1.5 1.5 1.5 0
-fill=0.1686 0.2118 0.1412 1
-
-[element]
-mode=menus
-type=shape
-name=Handling step 10
-anchor=4
-x=152.598
-y=78.5
-w=20.804
-h=5
-scale=1
-color=0.8275 1.0000 0.4039 1
-visible=1
-group=Phone/Large/Players player
-layer=-5
-shape=1.5 1.5 1.5 1.5 0
-fill=0.8275 1.0000 0.4039 1
-showif=players.sel.h10
+bind=players.sel.fillh
+bindkind=1
+bindrange=0 10
 
 [element]
 mode=menus

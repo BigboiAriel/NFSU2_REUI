@@ -630,7 +630,13 @@ def player_large():
     for i, (lab, k) in enumerate((("ACCELERATION", "a"), ("TOP SPEED", "t"), ("HANDLING", "h"), ("VISUAL RATING", "v"))):
         y = LY(213 + i * 13)
         text(g, f"{lab.title()} label", x0 + 2, y, lab, SANS_M, 8.8, SUB, layer=-5)
-        sw = (tw - 9 * 2) / 10
+        if k != "v":   # performance: one solid bar, filled to its value (0..10) - user, 2026-12-20
+            shape(g, f"{lab.title()} track", tx + tw / 2, y, tw, 5, hexc("#2b3624"), r=(2.5, 2.5, 2.5, 2.5), layer=-6)
+            shape(g, f"{lab.title()} fill", tx + tw / 2, y, tw, 5, hexc("#d3ff67"), r=(2.5, 2.5, 2.5, 2.5), layer=-5,
+                  bind=f"players.sel.fill{k}", bindkind=1, bindrange="0 10")
+            text(g, f"{lab.title()} value", x0 + w - 2, y, "{players.sel.stat" + k + "}", MONO, 9.6, hexc("#d8ff8b"), align=2, layer=-5)
+            continue
+        sw = (tw - 9 * 2) / 10   # the visual rating: 10 steps (as the game's 10 stars)
         for s_ in range(10):
             sx = tx + s_ * (sw + 2) + sw / 2
             shape(g, f"{lab.title()} step {s_ + 1} off", sx, y, sw, 5, hexc("#2b3624"), r=(1.5, 1.5, 1.5, 1.5), layer=-6)
