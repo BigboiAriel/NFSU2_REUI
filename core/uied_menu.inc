@@ -97,6 +97,12 @@ struct Page {
     std::string title;                   // header text: what "page: header text" pieces and {page.title} show on it
     std::vector<std::string> shared;     // shared pieces (groups: the glyph bar, the performance bar...) drawn over this menu
                                          // and its sub menus, with what its parent menus show
+    // Frame (2026-12-20, the phone): the page is laid out in a box of its own (frame: centre x, y and size in layout
+    // units from the screen centre) and drawn moved and scaled into another box - frameTo, or the value of the token
+    // frameTok ("cx cy w h", so a mod switches it live: the phone's mini / large / compact spots). Uniform scale
+    // (fits the box); frameClip: nothing of it drawn outside the box.
+    bool framed = false; float frame[4] = {0, 0, 320, 240}; float frameTo[4] = {0, 0, 320, 240};
+    std::string frameTok; bool frameClip = true;
 };
 static std::vector<Widget> g_widgets;
 static std::vector<Page> g_pages;
@@ -301,7 +307,8 @@ static void FadeOutNow() {
 // (a live list's item: <key>.N.color "r g b" tints its icon piece, <key>.N.on "1" / "0" shows its "item on" / "item
 // off" pieces - neither when it has none)
 static const float kOffAlpha = 60 / 255.f;   // an "off" live list item's icon and label (the game's World Map legend: 0x496920)
-struct GItem { std::string label, icon, action; int tile = -1; float tint[3] = {1, 1, 1}; bool hasTint = false; int on = -1; };
+struct GItem { std::string label, icon, action, key; int tile = -1;   // key: a live list item's value name (<list>.N; its fields <list>.N.<field>)
+    float tint[3] = {1, 1, 1}; bool hasTint = false; int on = -1; };
 // a piece only for slider / picker tiles: laid out across the grid's whole row (those tiles take a row of their own), so
 // changing the columns doesn't squeeze it
 static bool RowPiece(const Elem& e) { return e.tileKinds && !(e.tileKinds & ~6); }
@@ -332,7 +339,7 @@ static std::vector<GItem> GridItemsAll(const Widget& w) {
         std::string key = w.bind.substr(5), s;
         int n = tokens && tokens(key + ".count", s) ? atoi(s.c_str()) : 0;
         for (int i = 1; i <= std::min(n, 1000); ++i) {
-            GItem it; std::string k = key + "." + std::to_string(i);
+            GItem it; std::string k = key + "." + std::to_string(i); it.key = k;
             if (tokens) {
                 tokens(k, it.label); tokens(k + ".icon", it.icon);
                 std::string c, o; int r, g, b;
@@ -808,6 +815,12 @@ static void DrawGrid(ImDrawList* dl, const Page* p, Widget& w, bool on, float sc
                     auto put = [&](const char* tok, const std::string& v) { for (size_t k; (k = e.text.find(tok)) != std::string::npos;) e.text.replace(k, strlen(tok), v); };
                     if (e.role == "label" && e.text.find('{') == std::string::npos) e.text = it.label;
                     if (e.role == "value" && kind >= 0 && e.text.find('{') == std::string::npos) e.text = val;
+                    // a live list item's own fields (2026-12-20, the phone's lobby rows): {item.<field>} = <list>.N.<field>
+                    if (!it.key.empty()) for (size_t k0; (k0 = e.text.find("{item.")) != std::string::npos;) {
+                        size_t k1 = e.text.find('}', k0); if (k1 == std::string::npos) break;
+                        std::string fv; if (tokens) tokens(it.key + e.text.substr(k0 + 5, k1 - k0 - 5), fv);
+                        e.text.replace(k0, k1 - k0 + 1, fv);
+                    }
                     put("{item}", it.label); put("{value}", val); put("{i}", std::to_string(idx + 1)); put("{count}", std::to_string(n));
                     if (bs) { put("{binding}", bs->label); put("{input}", waiting ? std::string("???") : bs->current ? bs->current() : std::string()); }
                     if (cur && p && p->useSel && (e.role == "label" || e.role == "value")) memcpy(e.col, p->selCol, sizeof e.col);
@@ -826,6 +839,9 @@ static void DrawGrid(ImDrawList* dl, const Page* p, Widget& w, bool on, float sc
                 if (preview) e.col[3] *= 0.45f;
                 if (!ownTex) e.texIdx = src.texIdx;
                 e.fontIdx = src.fontIdx;
+                // show-if on the item's own field: item.<field> / !item.<field> -> <list>.N.<field> (a HOST / PARTY tag per row)
+                if (!it.key.empty()) { size_t q = e.showIf.compare(0, 5, "item.") == 0 ? 0 : e.showIf.compare(0, 6, "!item.") == 0 ? 1 : std::string::npos;
+                    if (q != std::string::npos) e.showIf = e.showIf.substr(0, q) + it.key + e.showIf.substr(q + 4); }
                 tileEls.push_back(e); tileSrc.push_back({i, ownTex});
             }
             std::vector<Elem> cutList = tileEls;
@@ -1169,12 +1185,43 @@ static void DrawShared(ImDrawList* dl, const Page& p, const std::string& skipIn 
         src.texIdx = e.texIdx; src.fontIdx = e.fontIdx; src.shownSince = e.shownSince; src.playWas = e.playWas;
     }
 }
+// A framed page's box on screen now (pixels): where its own box goes. false: not framed (or a bad box).
+static bool PageFrameTo(const Page& p, float out[4]) {
+    if (!p.framed || p.frame[2] <= 0.f || p.frame[3] <= 0.f) return false;
+    float d[4] = {p.frameTo[0], p.frameTo[1], p.frameTo[2], p.frameTo[3]};
+    std::string v;
+    if (!p.frameTok.empty() && tokens && tokens(p.frameTok, v) && !v.empty()) sscanf(v.c_str(), "%f %f %f %f", &d[0], &d[1], &d[2], &d[3]);
+    if (d[2] <= 0.f || d[3] <= 0.f) return false;
+    memcpy(out, d, sizeof d); return true;
+}
+// Moves / scales what a framed page drew (vertices from v0, draw commands from c0) from its own box into its frame box,
+// and clips it to that box.
+static void ApplyPageFrame(ImDrawList* dl, const Page& p, int v0, int c0) {
+    float d[4]; if (!PageFrameTo(p, d)) return;
+    ImVec2 ds = ImGui::GetIO().DisplaySize; float k = Unit();
+    float s = std::min(d[2] / p.frame[2], d[3] / p.frame[3]);
+    ImVec2 from(ds.x * 0.5f + p.frame[0] * k, ds.y * 0.5f + p.frame[1] * k), to(ds.x * 0.5f + d[0] * k, ds.y * 0.5f + d[1] * k);
+    auto xf = [&](ImVec2 q) { return ImVec2(to.x + (q.x - from.x) * s, to.y + (q.y - from.y) * s); };
+    for (int i = v0; i < dl->VtxBuffer.Size; ++i) dl->VtxBuffer[i].pos = xf(dl->VtxBuffer[i].pos);
+    ImVec2 ba(to.x - p.frame[2] * 0.5f * k * s, to.y - p.frame[3] * 0.5f * k * s), bb(to.x + p.frame[2] * 0.5f * k * s, to.y + p.frame[3] * 0.5f * k * s);
+    for (int i = std::max(0, c0); i < dl->CmdBuffer.Size; ++i) {
+        ImDrawCmd& c = dl->CmdBuffer[i];
+        ImVec2 a = xf(ImVec2(c.ClipRect.x, c.ClipRect.y)), b = xf(ImVec2(c.ClipRect.z, c.ClipRect.w));
+        if (p.frameClip) { a.x = std::max(a.x, ba.x); a.y = std::max(a.y, ba.y); b.x = std::min(b.x, bb.x); b.y = std::min(b.y, bb.y); }
+        c.ClipRect = ImVec4(a.x, a.y, std::max(a.x, b.x), std::max(a.y, b.y));
+    }
+    // later draws (the next page, the rest of the frame) start from a fresh command with the list's own clip rect
+    dl->AddDrawCmd();
+}
 // while the menu is open it's all that's drawn (a page fading out after it closed is drawn under the rest)
 static bool DrawMenu(ImDrawList* dl) {
     double now = ImGui::GetTime(); float F = std::max(0.001f, menuFade);
     auto drawA = [&](const Page& p, int sel, float a, bool bar) {   // (bar: with its shared pieces)   // the page at an opacity: its vertices' alpha scaled
         if (a <= 0.003f) return;
         int v0 = dl->VtxBuffer.Size;
+        float fr[4]; bool framed = PageFrameTo(p, fr);
+        if (framed) dl->AddDrawCmd();   // (its own commands, so their clip rects can be moved with it)
+        int c0 = dl->CmdBuffer.Size - 1;
         static std::vector<std::pair<std::string, std::string>> sw;   // (out of the world: its colour swaps, its shared pieces too)
         sw = OutOfWorld() ? PageSwaps(p.group) : std::vector<std::pair<std::string, std::string>>();
         g_tokSwap = sw.empty() ? nullptr : &sw;
@@ -1183,6 +1230,7 @@ static bool DrawMenu(ImDrawList* dl) {
         if (bar) DrawShared(dl, p);   // (the page on top: its shared pieces)
         g_titlePage = nullptr;
         g_tokSwap = nullptr;
+        if (framed) ApplyPageFrame(dl, p, v0, c0);
         if (a < 0.999f) for (int i = v0; i < dl->VtxBuffer.Size; ++i) {
             ImU32& c = dl->VtxBuffer[i].col;
             c = (c & ~IM_COL32_A_MASK) | ((ImU32)(((c >> IM_COL32_A_SHIFT) & 0xFF) * a) << IM_COL32_A_SHIFT);
@@ -1617,6 +1665,17 @@ static void PagePanel(Page& p) {
     ImGui::SameLine();
     if (ImGui::Button(g_menu.open ? "Close the menu" : "Try it")) { if (g_menu.open) MenuClose(); else MenuOpen(p.group); }
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("Opens this page as the real menu: pad / arrow keys, Enter, Esc.");
+    if (ImGui::Checkbox("frame", &p.framed)) g_dirty = true;
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("Laid out in its own box and drawn moved / scaled into another (the phone's mini, large and\ncompact spots). Boxes: centre x, y and width, height in layout units from the screen centre.");
+    if (p.framed) {
+        ImGui::SameLine(); if (ImGui::Checkbox("clip to it", &p.frameClip)) g_dirty = true;
+        ImGui::SetNextItemWidth(260); if (ImGui::DragFloat4("laid out in", p.frame, 0.5f)) g_dirty = true;
+        ImGui::SetNextItemWidth(260); if (ImGui::DragFloat4("drawn in", p.frameTo, 0.5f)) g_dirty = true;
+        static char tb[96]; static const Page* tbFor = nullptr;
+        if (tbFor != &p) { snprintf(tb, sizeof tb, "%s", p.frameTok.c_str()); tbFor = &p; }
+        ImGui::SetNextItemWidth(160); if (ImGui::InputTextWithHint("box from a value", "e.g. phone.box", tb, sizeof tb)) { p.frameTok = tb; g_dirty = true; }
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("A value (\"cx cy w h\") that, when a mod gives it, overrides \"drawn in\" - the multiplayer mod moves\nthe phone between its mini, large and compact spots this way.");
+    }
 }
 // A menu's shared pieces (its right-click menu): tick the groups shown over it and its sub menus. The "Shared" menu's
 // groups first (where shared pieces live), any other group under "Other groups".
@@ -1932,6 +1991,11 @@ static void SaveMenus(FILE* f) {
         if (!p.title.empty()) fprintf(f, "title=%s\n", Esc(p.title).c_str());
         for (auto& x : p.shared) fprintf(f, "shared=%s\n", Esc(x).c_str());
         for (auto& x : p.feSwaps) fprintf(f, "feswap=%s %s\n", x.first.c_str(), x.second.c_str());
+        if (p.framed) {
+            fprintf(f, "frame=%g %g %g %g\nframeto=%g %g %g %g\nframeclip=%d\n", p.frame[0], p.frame[1], p.frame[2], p.frame[3],
+                    p.frameTo[0], p.frameTo[1], p.frameTo[2], p.frameTo[3], p.frameClip ? 1 : 0);
+            if (!p.frameTok.empty()) fprintf(f, "frametoken=%s\n", p.frameTok.c_str());
+        }
     }
     for (auto& w : g_widgets) { fprintf(f, "\n[widget]\ngroup=%s\n", Esc(w.group).c_str()); SaveWidgetProps(f, w); }
 }
@@ -1980,6 +2044,10 @@ static bool LoadMenuKey(int sect, const std::string& k, const std::string& v) {
         else if (k == "garagemenu") p.garage = atoi(v.c_str()) != 0;
         else if (k == "carselect") p.carSelect = atoi(v.c_str()) != 0;
         else if (k == "title") p.title = Unesc(v);
+        else if (k == "frame") { p.framed = sscanf(v.c_str(), "%f %f %f %f", &p.frame[0], &p.frame[1], &p.frame[2], &p.frame[3]) == 4; }
+        else if (k == "frameto") sscanf(v.c_str(), "%f %f %f %f", &p.frameTo[0], &p.frameTo[1], &p.frameTo[2], &p.frameTo[3]);
+        else if (k == "frametoken") p.frameTok = v;
+        else if (k == "frameclip") p.frameClip = atoi(v.c_str()) != 0;
         else if (k == "shared" || k == "glyphbar") p.shared.push_back(Unesc(v));   // (glyphbar: the first builds)
         else if (k == "feswap") { char a[96] = {}, b[96] = {}; if (sscanf(v.c_str(), "%95s %95s", a, b) == 2) p.feSwaps.push_back({a, b}); }
         else if (k == "selcolor") { int u = 1; sscanf(v.c_str(), "%d %f %f %f %f", &u, &p.selCol[0], &p.selCol[1], &p.selCol[2], &p.selCol[3]); p.useSel = u != 0; }

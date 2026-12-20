@@ -371,6 +371,18 @@ messages; new GitHub repo (user creates it; sessions can't create repos). Rename
   border of the target's - the cutter's own border outlines it. An empty cut: the cutter's fill and stroke opacity 0.
   (`cutshow=` in old layouts is ignored.)
   *Later:* smooth (rounded) joins where a cut meets the edge; ellipses / other shapes.
+- **Page frames (2026-12-20, for the Bayview Mobile phone).** A page can be laid out in a box of its own and drawn
+  moved and scaled (uniformly, to fit) into another box, clipped to it: `frame=cx cy w h` (its own box, layout units
+  from the screen centre), `frameto=cx cy w h` (where it's drawn), `frametoken=<key>` (a value "cx cy w h" a mod gives
+  that overrides frameto - the multiplayer mod moves the phone between its mini / large / compact spots), `frameclip=1`.
+  Editor: the page panel's "frame" box. Done on the page's vertices and clip rects after it's drawn (as the fade does
+  with alpha), so grids, scrolling, shapes and text all follow.
+- **Live list item fields (2026-12-20).** In a grid bound to `list:<key>`, `{item.<field>}` in a piece's text is
+  `<key>.N.<field>` (the phone lobby's car, class, rating...), and a piece's show-if `item.<field>` / `!item.<field>`
+  reads the item's own field (a HOST / PARTY tag only on that row).
+- **Screenshot harness (2026-12-20).** tools/harness: `reui_shot` builds core/ for Linux with a software renderer and
+  draws a layout's menu page / HUD mode to a PNG (tokens from a file, menu input, TrueType fonts) - pages checked in a
+  loop without the game. No game textures / FEng fonts there yet.
 - **P5 distribution (later, once REUI is ready).** Light builds of REUI ship with the other mods: a renderer
   without the editor or HUD replacement, which carries the pages built in REUI (decided 2026-10-26).
   - **UniPad:** renders and drives the UniPad pause-menu pages. Option to look at: bake the pages into
