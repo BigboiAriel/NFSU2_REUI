@@ -421,7 +421,91 @@ def quick_gps():
     grid(gg, "list:gps.rows", 1, rows, w, rows * ch, x0, top, w, ch)
     page(g, (321, 428), SPOT_COMPACT, "phone.compact.box", "Quick GPS")
 
+def mini_chrome(g, title, title_icon, left_label, right_label):
+    """The mini phone's frame (428 x 321): case, wallpaper, status bar (BAYVIEW, icon + title, battery), LB / RB nav bar."""
+    W, H = 428, 321
+    shape(g, "Case", 0, 0, W, H, hexc("#111411"), hexc("#111311"), 1, (8, 8, 8, 8), layer=-10)
+    shape(g, "Wallpaper", 0, 0, W - 6, H - 6, hexc("#26361c"), r=(5, 5, 5, 5), layer=-9)
+    top, bot = -H / 2 + 3, H / 2 - 3
+    shape(g, "Status bar", 0, top + 15, W - 6, 30, hexc("#10190d", 0.91), r=(5, 5, 0, 0), layer=-8)
+    shape(g, "Status bar line", 0, top + 30, W - 6, 1, c((184, 237, 114), 0.35), layer=-8)
+    for i, hgt in enumerate((4, 6, 9, 12)):
+        shape(g, f"Signal {i + 1}", -200 + i * 5, top + 21 - hgt / 2, 3, hgt, c((199, 251, 134)), layer=-7)
+    text(g, "Carrier", -176, top + 15, "BAYVIEW", MONO, 12, hexc("#efffdb"), layer=-7)
+    icon(g, "Title icon", -30, top + 15, 13, title_icon, layer=-7)
+    text(g, "Title", -20, top + 15, title, MONO, 12, hexc("#efffdb"), layer=-7)
+    shape(g, "Battery", 192, top + 15, 17, 9, hexc("#caeea7", 0), hexc("#caeea7"), 1, (2, 2, 2, 2), layer=-7)
+    shape(g, "Battery level", 190.5, top + 15, 11, 5, hexc("#caeea7"), r=(1, 1, 1, 1), layer=-7)
+    nb = 54
+    shape(g, "Nav bar", 0, bot - nb / 2, W - 6, nb, hexc("#10190d", 0.94), r=(0, 0, 5, 5), layer=-8)
+    shape(g, "Nav bar line", 0, bot - nb, W - 6, 1, c((184, 237, 114), 0.35), layer=-8)
+    icon(g, "LB icon", -192, bot - nb / 2, 22, "LB", layer=-7)
+    text(g, "Left", -176, bot - nb / 2, left_label, MONO, 14, hexc("#efffdb"), layer=-7)
+    shape(g, "Diamond", 0, bot - nb / 2, 7, 7, hexc("#bce889", 0), hexc("#bce889"), 1, rot=45, layer=-7)
+    text(g, "Right", 196, bot - nb / 2, right_label, MONO, 14, hexc("#efffdb"), align=2, layer=-7)
+    icon(g, "RB icon", 196 - len(right_label) * 8.6 - 14, bot - nb / 2, 22, "RB", layer=-7)
+    return top + 30, bot - nb
+
+def inbox_mini():
+    """The Inbox (mini): a folder bar (Left / Right: the folder; unread count), the folder's messages as rows (the game's
+    own texts: UniPad's list inbox.rows - title, .icon mail / mail open, .color the folder's tone, .unread); LB opens one
+    (the large message page), RB back."""
+    g = "Phone/Mini/Inbox"
+    y0, y1 = mini_chrome(g, "Inbox", "inbox", "Open", "Back")
+    x0, w = -214 + 3 + 17, 428 - 6 - 34   # px 4%
+    fy = y0 + 6 + 16
+    shape(g, "Folder bar", 0, fy, w, 32, hexc("#1b2614"), hexc("#627b45"), 1, (4, 4, 4, 4), layer=-6)
+    icon(g, "Folder prev", x0 + 18, fy, 13, "chevron-left", hexc("#c4f677"), layer=-5)
+    icon(g, "Folder next", x0 + w - 18, fy, 13, "chevron", hexc("#c4f677"), layer=-5)
+    text(g, "Folder", 0, fy, "{inbox.folder}", SANS_B, 14, hexc("#d8ff8b"), align=1, layer=-5)
+    shape(g, "Unread pill", x0 + w - 36 - 38, fy, 76, 20, hexc("#27371d"), hexc("#627b45"), 1, (4, 4, 4, 4), layer=-5, showif="inbox.unread.any")
+    shape(g, "Unread pill dim", x0 + w - 36 - 38, fy, 76, 20, hexc("#27371d", 0), hexc("#3e5030"), 1, (4, 4, 4, 4), layer=-5, showif="!inbox.unread.any")
+    text(g, "Unread", x0 + w - 36 - 6, fy, "{inbox.unread}", MONO, 12, hexc("#e6facb"), align=2, layer=-4)
+    text(g, "Empty", x0, fy + 30, "{inbox.empty}", SANS_M, 13, SUB, layer=-4)
+    gg = g + "/Messages"
+    top = y0 + 6 + 32 + 6
+    rh, gap = 34, 6
+    cy = top + rh / 2
+    shape(gg, "Row", 0, cy, w, rh, hexc("#151e10"), hexc("#79934f"), 1, (4, 4, 4, 4))
+    shape(gg, "Row (selected)", 0, cy, w, rh, hexc("#34451f"), hexc("#dfff8b"), 1.5, (4, 4, 4, 4), selonly=1)
+    icon(gg, "Icon", x0 + 16, cy, 16, "mail", "1 1 1 1", role="icon")
+    text(gg, "Subject", x0 + 32, cy, "{item}", SANS_B, 14, TXT, role="label", showif="item.unread")
+    text(gg, "Subject read", x0 + 32, cy, "{item}", SANS_M, 14, TXT, showif="item.read")
+    icon(gg, "Chevron", x0 + w - 12, cy, 13, "chevron", hexc("#c4f677"))
+    rows = int((y1 - 6 - top + gap) // (rh + gap))
+    grid(gg, "list:inbox.rows", 1, rows, w, rows * rh + (rows - 1) * gap, x0, top, w, rh, spy=gap)
+    page(g, (428, 321), SPOT_MINI, "phone.mini.box", "Inbox")
+
+def inbox_message_large():
+    """An open message (large): the header (Inbox / Message), From, the title, the body - the game's own texts (UniPad:
+    inbox.msg.from / .subject / .body); B back to the list."""
+    g = "Phone/Large/Inbox message"
+    large_chrome(g, "Inbox", "inbox", "Back", hint=False, nav=False)
+    W = 428
+    shape(g, "Header", 0, LY(59.3), W, 27.8, hexc("#10190d"), layer=-6)
+    shape(g, "Header line", 0, LY(73.2), W, 1, hexc("#789251"), layer=-5)
+    text(g, "Heading", LX(6.4), LY(59.3), "Inbox", SANS_B, 13.9, hexc("#d8ff8b"), layer=-5)
+    text(g, "What", LX(297.5), LY(59.3), "Message", SANS_B, 12.8, TXT, align=1, layer=-5)
+    shape(g, "Body back", 0, LY((73.7 + 297) / 2), W, 297 - 73.7, hexc("#191f16"), layer=-6)
+    em = 10.7
+    x = LX(9.6)
+    text(g, "From label", x, LY(73.7 + 7.5 + 7), "From:", SANS_M, em, hexc("#d8efbb"), layer=-4)
+    text(g, "From", x + 32, LY(73.7 + 7.5 + 7), "{inbox.msg.from}", SANS_B, em, hexc("#e1ffa4"), layer=-4)
+    # (top-anchored, so a long title / body grows downwards: anchor 1 measures y from the screen's top, 240 above the centre)
+    elem(g, "text", "Subject", 0, 240 + LY(73.7 + 26), W - 19.2, 32, hexc("#edf4e2"), ["font=" + SANS_B, "text={inbox.msg.subject}", "align=0", "wrap=1"], scale=12.3 * EM / 32, layer=-4, anchor=1)
+    shape(g, "Subject line", 0, LY(73.7 + 50), W - 19.2, 1.3, hexc("#465638"), layer=-4)
+    elem(g, "text", "Body", 0, 240 + LY(73.7 + 58), W - 19.2, 32, hexc("#edf4e2"), ["font=" + SANS_M, "text={inbox.msg.body}", "align=0", "wrap=1"], scale=em * EM / 32, layer=-4, anchor=1)
+    y = LY(309)
+    shape(g, "Nav bar", 0, y, W, 24, hexc("#111a0d"), r=(0, 0, 4, 4), layer=-8)
+    shape(g, "Nav bar line", 0, LY(297), W, 1, c((184, 237, 114), 0.35), layer=-8)
+    shape(g, "Diamond", 0, y, 6, 6, hexc("#bce889", 0), hexc("#bce889"), 1, rot=45, layer=-7)
+    text(g, "Back", LX(414), y, "Back", MONO, 11.8, hexc("#efffdb"), align=2, layer=-7)
+    icon(g, "B icon", LX(414) - 4 * 7.1 - 12, y, 18, "B", layer=-7)
+    page(g, (428, 321), SPOT_LARGE, "phone.large.box", "Inbox")
+
 walkie_compact_home()
+inbox_mini()
+inbox_message_large()
 world_map_large()
 prompt_large()
 quick_gps()
