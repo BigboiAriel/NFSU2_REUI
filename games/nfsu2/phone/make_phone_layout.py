@@ -503,7 +503,55 @@ def inbox_message_large():
     icon(g, "B icon", LX(414) - 4 * 7.1 - 12, y, 18, "B", layer=-7)
     page(g, (428, 321), SPOT_LARGE, "phone.large.box", "Inbox")
 
+def career_large():
+    """Career (large): the game's Career Status (UniPad's list career.rows: headers, label / value rows with a bar where
+    the game has one, DVD covers), a page bar (Left / Right: Overall / the stage / DVD Unlocks); B back."""
+    g = "Phone/Large/Career"
+    large_chrome(g, "Career", "career", "Back", hint=False, nav=False)
+    W = 428
+    shape(g, "Back", 0, LY((45.9 + 297) / 2), W, 297 - 45.9, hexc("#141e0f", 0.85), layer=-8)
+    x0, w = LX(17), W - 34
+    py = 45.4 + 6.4
+    by = LY(py + 12.8)
+    shape(g, "Page bar", 0, by, w, 25.6, hexc("#1b2614"), hexc("#627b45"), 1, (4, 4, 4, 4), layer=-6)
+    icon(g, "Page prev", x0 + 14, by, 11, "chevron-left", hexc("#c4f677"), layer=-5, showif="career.prev")
+    icon(g, "Page next", x0 + w - 14, by, 11, "chevron", hexc("#c4f677"), layer=-5, showif="career.next")
+    text(g, "Page", 0, by, "{career.page}", SANS_B, 11.2, hexc("#d8ff8b"), align=1, layer=-5)
+    text(g, "Empty", 0, LY(170), "{career.empty}", SANS_B, 11.2, TXT, align=1, layer=-5)
+    gg = g + "/Rows"
+    top = LY(py + 25.6 + 4.8)
+    rh, gap = 25.6, 3.2
+    cy = top + rh / 2
+    # a header row; a label / value row (bar optional); a DVD cover (icon, title, how to get it)
+    shape(gg, "Head", 0, cy, w, rh, hexc("#0f160b"), r=(4, 4, 4, 4), showif="item.head")
+    text(gg, "Head text", x0 + 6.4, cy, "{item}", SANS_B, 11.2, hexc("#d8ff8b"), showif="item.head")
+    shape(gg, "Row", 0, cy, w, rh, hexc("#151e10"), hexc("#3e5030"), 1, (4, 4, 4, 4), showif="!item.head")
+    shape(gg, "Row (selected)", 0, cy, w, rh, hexc("#151e10", 0), hexc("#dfff8b"), 1, (4, 4, 4, 4), selonly=1, layer=1)
+    text(gg, "Label", x0 + 12.8, cy, "{item}", SANS_M, 11.2, hexc("#edf4e2"), role="label", showif="item.row")
+    text(gg, "Value", x0 + w - 6.4, cy, "{item.value}", SANS_B, 11.2, hexc("#d8ff8b"), align=2, showif="item.row")
+    bw = w * 0.28
+    bx = x0 + w - 6.4 - 38 - bw
+    shape(gg, "Bar track", bx + bw / 2, cy, bw, 4.8, hexc("#0b1208"), r=(2.4, 2.4, 2.4, 2.4), showif="item.bar")
+    for k in range(1, 11):
+        fw = max(bw * 0.04, bw * k / 10)
+        shape(gg, f"Bar {k}", bx + fw / 2, cy, fw, 4.8, hexc("#d3ff67"), r=(2.4, 2.4, 2.4, 2.4), showif=f"item.bar{k}")
+    shape(gg, "DVD icon back", x0 + 16, cy, 18, 18, c((0, 0, 0), 0.3), r=(3, 3, 3, 3), showif="item.dvd")
+    icon(gg, "DVD icon", x0 + 16, cy, 11, "lock", "1 1 1 1", role="icon", showif="item.dvd")
+    text(gg, "DVD title", x0 + 30, cy - 5, "{item}", SANS_B, 10, hexc("#d8ff8b"), showif="item.dvd")
+    text(gg, "DVD how", x0 + 30, cy + 6, "{item.sub}", SANS_M, 9, hexc("#edf4e2"), showif="item.dvd")
+    rows = int((LY(290.6) - top + gap) // (rh + gap))
+    grid(gg, "list:career.rows", 1, rows, w, rows * rh + (rows - 1) * gap, x0, top, w, rh, spy=gap)
+    y = LY(309)
+    shape(g, "Nav bar", 0, y, W, 24, hexc("#111a0d"), r=(0, 0, 4, 4), layer=-8)
+    shape(g, "Nav bar line", 0, LY(297), W, 1, c((184, 237, 114), 0.35), layer=-8)
+    text(g, "Pages", LX(21), y, "< > Page", MONO, 11.8, hexc("#efffdb"), layer=-7)
+    shape(g, "Diamond", 0, y, 6, 6, hexc("#bce889", 0), hexc("#bce889"), 1, rot=45, layer=-7)
+    text(g, "Back", LX(414), y, "Back", MONO, 11.8, hexc("#efffdb"), align=2, layer=-7)
+    icon(g, "B icon", LX(414) - 4 * 7.1 - 12, y, 18, "B", layer=-7)
+    page(g, (428, 321), SPOT_LARGE, "phone.large.box", "Career")
+
 walkie_compact_home()
+career_large()
 inbox_mini()
 inbox_message_large()
 world_map_large()
