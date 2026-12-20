@@ -346,8 +346,49 @@ def world_map_large():
     icon(g, "B icon", LX(414) - 4 * 7.1 - 12, y, 18, "B", layer=-7)
     page(g, (428, 321), SPOT_LARGE, "phone.large.box", "World Map")
 
+def prompt_large():
+    """The phone's prompt (large): a box over the page under it (opened over it), in the prototype's prompt style - a
+    small header, a title, the question, the options as rows; A select, B back. Stands in for the game's Yes / No dialogs
+    while a phone page is up (UniPad): the question {dialog.text}, the options Yes / No (dialog.yes / dialog.no). Other
+    prompts can fill {prompt.header} / {prompt.title}."""
+    g = "Phone/Large/Prompt"
+    W = 428
+    top, bot = 45.9, 297
+    shape(g, "Dim", 0, LY((top + bot) / 2), W, bot - top, hexc("#050803", 0.77), layer=-9)
+    bw, bh = 402, 136
+    cy = LY((top + bot) / 2)
+    y0 = cy - bh / 2
+    shape(g, "Box", 0, cy, bw, bh, hexc("#121b0e"), hexc("#a9d267"), 1, (4, 4, 4, 4), layer=-8)
+    x0 = -bw / 2 + 16
+    text(g, "Header", x0, y0 + 13, "{prompt.header}", MONO, 9, hexc("#9fbd73"), layer=-7)
+    text(g, "Title", x0, y0 + 30, "{prompt.title}", SANS_B, 14, hexc("#e1ffa4"), layer=-7)
+    elem(g, "text", "Question", 0, y0 + 56, bw - 32, 32, TXT, ["font=" + SANS_M, "text={dialog.text}", "align=0", "wrap=1"], scale=11.5 * EM / 32, layer=-7)
+    # the options: rows (tiles bound to the dialog's answers)
+    gg = g + "/Options"
+    rw, rh, gap = bw - 32, 24, 3
+    rt = y0 + bh - 8 - 2 * rh - gap
+    ry = rt + rh / 2
+    shape(gg, "Row line", 0, ry + rh / 2 - 0.5, rw, 1, hexc("#2b3624"))
+    shape(gg, "Row (selected)", 0, ry, rw, rh, hexc("#34451f"), hexc("#dfff8b"), 1, selonly=1)
+    text(gg, "Label", x0 + 8, ry, "{item}", SANS_M, 11.5, TXT, role="label")
+    text(gg, "Label (selected)", x0 + 8, ry, "{item}", SANS_B, 11.5, hexc("#e1ffa4"), selonly=1, layer=1)
+    OUT.append("\n".join(["", "[widget]", f"group={gg}", "type=grid",
+                          f"grid=1 2 {rw:g} {2 * rh + gap:g} {x0:g} {rt:g} {rw:g} {rh:g} 1 0 0 0 0 {gap:g} 0 0",
+                          "tile=Yes", "tbind=dialog.yes", "tile=No", "tbind=dialog.no", "num=0 1 0.05 0"]))
+    # its own nav bar over the page's: (A) Select  ◇  (B) Back
+    y = LY(309)
+    shape(g, "Nav bar", 0, y, W, 24, hexc("#111a0d"), r=(0, 0, 4, 4), layer=-6)
+    shape(g, "Nav bar line", 0, LY(297), W, 1, c((184, 237, 114), 0.35), layer=-6)
+    icon(g, "A icon", LX(21.3), y, 18, "A", layer=-5)
+    text(g, "Select", LX(35), y, "Select", MONO, 11.8, hexc("#efffdb"), layer=-5)
+    shape(g, "Diamond", 0, y, 6, 6, hexc("#bce889", 0), hexc("#bce889"), 1, rot=45, layer=-5)
+    text(g, "Back", LX(414), y, "Back", MONO, 11.8, hexc("#efffdb"), align=2, layer=-5)
+    icon(g, "B icon", LX(414) - 4 * 7.1 - 12, y, 18, "B", layer=-5)
+    page(g, (428, 321), SPOT_LARGE, "phone.large.box", "{prompt.title}")
+
 walkie_compact_home()
 world_map_large()
+prompt_large()
 walkie_large_home()
 walkie_large_channel()
 walkie_compact_channel()

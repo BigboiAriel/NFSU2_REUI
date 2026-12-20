@@ -1349,6 +1349,310 @@ frametoken=phone.large.box
 [element]
 mode=menus
 type=shape
+name=Dim
+anchor=4
+x=0
+y=10.95
+w=428
+h=251.1
+scale=1
+color=0.0196 0.0314 0.0118 0.77
+visible=1
+group=Phone/Large/Prompt
+layer=-9
+shape=0 0 0 0 0
+fill=0.0196 0.0314 0.0118 0.77
+
+[element]
+mode=menus
+type=shape
+name=Box
+anchor=4
+x=0
+y=10.95
+w=402
+h=136
+scale=1
+color=0.6627 0.8235 0.4039 1
+visible=1
+group=Phone/Large/Prompt
+layer=-8
+shape=4 4 4 4 1
+fill=0.0706 0.1059 0.0549 1
+
+[element]
+mode=menus
+type=text
+name=Header
+anchor=4
+x=-185
+y=-44.05
+w=0
+h=32
+scale=0.351562
+color=0.6235 0.7412 0.4510 1
+visible=1
+group=Phone/Large/Prompt
+layer=-7
+font=IBMPlexMono-SemiBold
+text={prompt.header}
+align=0
+
+[element]
+mode=menus
+type=text
+name=Title
+anchor=4
+x=-185
+y=-27.05
+w=0
+h=32
+scale=0.546875
+color=0.8824 1.0000 0.6431 1
+visible=1
+group=Phone/Large/Prompt
+layer=-7
+font=SpaceGrotesk-Bold
+text={prompt.title}
+align=0
+
+[element]
+mode=menus
+type=text
+name=Question
+anchor=4
+x=0
+y=-1.05
+w=370
+h=32
+scale=0.449219
+color=0.9294 1.0000 0.8549 1
+visible=1
+group=Phone/Large/Prompt
+layer=-7
+font=SpaceGrotesk-Medium
+text={dialog.text}
+align=0
+wrap=1
+
+[element]
+mode=menus
+type=shape
+name=Row line
+anchor=4
+x=0
+y=43.45
+w=370
+h=1
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Prompt/Options
+shape=0 0 0 0 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Row (selected)
+anchor=4
+x=0
+y=31.95
+w=370
+h=24
+scale=1
+color=0.8745 1.0000 0.5451 1
+visible=1
+group=Phone/Large/Prompt/Options
+shape=0 0 0 0 1
+fill=0.2039 0.2706 0.1216 1
+selonly=1
+
+[element]
+mode=menus
+type=text
+name=Label
+anchor=4
+x=-177
+y=31.95
+w=0
+h=32
+scale=0.449219
+color=0.9294 1.0000 0.8549 1
+visible=1
+group=Phone/Large/Prompt/Options
+font=SpaceGrotesk-Medium
+text={item}
+align=0
+role=label
+
+[element]
+mode=menus
+type=text
+name=Label (selected)
+anchor=4
+x=-177
+y=31.95
+w=0
+h=32
+scale=0.449219
+color=0.8824 1.0000 0.6431 1
+visible=1
+group=Phone/Large/Prompt/Options
+layer=1
+font=SpaceGrotesk-Bold
+text={item}
+align=0
+selonly=1
+
+[widget]
+group=Phone/Large/Prompt/Options
+type=grid
+grid=1 2 370 51 -185 19.95 370 24 1 0 0 0 0 3 0 0
+tile=Yes
+tbind=dialog.yes
+tile=No
+tbind=dialog.no
+num=0 1 0.05 0
+
+[element]
+mode=menus
+type=shape
+name=Nav bar
+anchor=4
+x=0
+y=148.5
+w=428
+h=24
+scale=1
+color=0.0667 0.1020 0.0510 1
+visible=1
+group=Phone/Large/Prompt
+layer=-6
+shape=0 0 4 4 0
+fill=0.0667 0.1020 0.0510 1
+
+[element]
+mode=menus
+type=shape
+name=Nav bar line
+anchor=4
+x=0
+y=136.5
+w=428
+h=1
+scale=1
+color=0.7216 0.9294 0.4471 0.35
+visible=1
+group=Phone/Large/Prompt
+layer=-6
+shape=0 0 0 0 0
+fill=0.7216 0.9294 0.4471 0.35
+
+[element]
+mode=menus
+type=image
+name=A icon
+anchor=4
+x=-192.7
+y=148.5
+w=18
+h=18
+scale=1
+color=1 1 1 1
+visible=1
+group=Phone/Large/Prompt
+layer=-5
+texture=vec:phone/A
+pack=
+uv=0 0 1 1
+
+[element]
+mode=menus
+type=text
+name=Select
+anchor=4
+x=-179
+y=148.5
+w=0
+h=32
+scale=0.460938
+color=0.9373 1.0000 0.8588 1
+visible=1
+group=Phone/Large/Prompt
+layer=-5
+font=IBMPlexMono-SemiBold
+text=Select
+align=0
+
+[element]
+mode=menus
+type=shape
+name=Diamond
+anchor=4
+x=0
+y=148.5
+w=6
+h=6
+scale=1
+color=0.7373 0.9098 0.5373 1
+visible=1
+group=Phone/Large/Prompt
+layer=-5
+shape=0 0 0 0 1
+fill=0.7373 0.9098 0.5373 0
+rot=45
+
+[element]
+mode=menus
+type=text
+name=Back
+anchor=4
+x=200
+y=148.5
+w=0
+h=32
+scale=0.460938
+color=0.9373 1.0000 0.8588 1
+visible=1
+group=Phone/Large/Prompt
+layer=-5
+font=IBMPlexMono-SemiBold
+text=Back
+align=2
+
+[element]
+mode=menus
+type=image
+name=B icon
+anchor=4
+x=159.6
+y=148.5
+w=18
+h=18
+scale=1
+color=1 1 1 1
+visible=1
+group=Phone/Large/Prompt
+layer=-5
+texture=vec:phone/B
+pack=
+uv=0 0 1 1
+
+[page]
+group=Phone/Large/Prompt
+start=0
+selcolor=0 1 1 1 1
+dedicated=1
+title={prompt.title}
+frame=0 0 428 321
+frameto=0 0 533.333 400
+frameclip=1
+frametoken=phone.large.box
+
+[element]
+mode=menus
+type=shape
 name=Case
 anchor=4
 x=0

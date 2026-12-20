@@ -94,3 +94,6 @@ map.legend.12=Car Specialties
 map.legend.12.on=1
 map.legend.13=Special Event
 map.legend.13.on=1
+prompt.header=World Map
+prompt.title=Set GPS
+dialog.text=Are you sure you want to engage the GPS system?
