@@ -568,12 +568,17 @@ def players_large():
     W = 428
     shape(g, "Back", 0, LY((45.9 + 297) / 2), W, 297 - 45.9, hexc("#141e0f", 0.85), layer=-8)
     x0, w = LX(17), W - 34
-    by = LY(51.8 + 12.8)
-    shape(g, "Title bar", 0, by, w, 25.6, hexc("#1b2614"), hexc("#627b45"), 1, (4, 4, 4, 4), layer=-6)
-    text(g, "Title", 0, by, "{players.title}", SANS_B, 11.2, hexc("#d8ff8b"), align=1, layer=-5)
-    text(g, "Empty", 0, LY(170), "{players.empty}", SANS_M, 11.2, SUB, align=1, layer=-5)
+    # header (as the prototype): the server's name (servers have none yet: a sample) with the player count / 48 on its
+    # right, and what the list is
+    bh = 36
+    by = LY(51.8 + bh / 2)
+    shape(g, "Title bar", 0, by, w, bh, hexc("#1b2614"), hexc("#627b45"), 1, (4, 4, 4, 4), layer=-6)
+    text(g, "Server", x0 + 8, by - 7, "{players.server}", SANS_B, 11.2, hexc("#d8ff8b"), layer=-5)
+    text(g, "Count", x0 + w - 8, by - 7, "{players.count}", MONO, 11.2, hexc("#d8ff8b"), align=2, layer=-5)
+    text(g, "Subtitle", x0 + 8, by + 8, "{players.title}", SANS_M, 9.6, SUB, layer=-5)
+    text(g, "Empty", 0, LY(200), "{players.empty}", SANS_M, 11.2, SUB, align=1, layer=-5)
     gg = g + "/List"
-    top = LY(51.8 + 25.6 + 4.8)
+    top = LY(51.8 + bh + 4.8)
     rh, gap = 25.6, 3.2
     cy = top + rh / 2
     shape(gg, "Row", 0, cy, w, rh, hexc("#151e10"), hexc("#3e5030"), 1, (4, 4, 4, 4))
