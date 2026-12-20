@@ -128,11 +128,18 @@ def walkie_compact_channel():
     text(gg, "Name", x0 + 34, cy, "{item}", SANS_B, 13, TXT, role="label")
     text(gg, "Detail", x0 + w - 10, cy, "{item.detail}", MONO, 11, SUB, align=2)
     grid(gg, "list:walkie.players", 1, rows, w, rows * rh, x0, top, w, rh)
+    # Mute / Leave: a grid of the mod's list walkie.buttons (label, .red; its pick and .action do the rest), reached by
+    # going down from the last player
     by = y0 + 6 + box_h + 4 + 13
-    for i, (lab, red) in enumerate((("{walkie.mute}", False), ("Leave", True))):
-        x = x0 + 6 + 38 + i * 82
-        shape(g, f"{lab} button", x, by, 76, 26, hexc("#1e1310" if red else "#151e10"), hexc("#9c5a52" if red else "#79934f"), 1, (4, 4, 4, 4), layer=-4)
-        text(g, f"{lab} text", x, by, lab, SANS_B, 12, hexc("#ffaaa2") if red else TXT, align=1, layer=-3)
+    gb = g + "/Buttons"
+    bx = x0 + 6 + 38
+    shape(gb, "Button", bx, by, 76, 26, hexc("#151e10"), hexc("#79934f"), 1, (4, 4, 4, 4), showif="!item.red")
+    shape(gb, "Button red", bx, by, 76, 26, hexc("#1e1310"), hexc("#9c5a52"), 1, (4, 4, 4, 4), showif="item.red")
+    shape(gb, "Button (selected)", bx, by, 76, 26, hexc("#34451f"), hexc("#dfff8b"), 1.5, (4, 4, 4, 4), selonly=1, showif="!item.red")
+    shape(gb, "Button red (selected)", bx, by, 76, 26, hexc("#4a1f1a"), hexc("#ff8a80"), 1.5, (4, 4, 4, 4), selonly=1, showif="item.red")
+    text(gb, "Label", bx, by, "{item}", SANS_B, 12, TXT, align=1, role="label", showif="!item.red")
+    text(gb, "Label red", bx, by, "{item}", SANS_B, 12, hexc("#ffaaa2"), align=1, showif="item.red")
+    grid(gb, "list:walkie.buttons", 2, 1, 164, 30, x0 + 6, by - 15, 82, 30)
     page(g, (321, 428), SPOT_COMPACT, "phone.compact.box", "{walkie.channel}")
 
 def mini_main_menu():

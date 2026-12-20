@@ -640,7 +640,8 @@ static void GridAccept(Widget& w) {
         if (!(s && s->set) && w.bind.compare(0, 5, "list:") == 0) s = SettingOf(w.bind.substr(5) + ".pick");   // (gm.items.pick: the game menu's item)
         if (s && s->set) {
             s->set((float)st.sel); if (menuChanged) menuChanged();
-            if (it.action.compare(0, 5, "page:") != 0 || !PageOf(it.action.substr(5))) { Snd(SND_ACCEPT); return; }
+            bool more = (it.action.compare(0, 5, "page:") == 0 && PageOf(it.action.substr(5))) || it.action == "back" || it.action == "close";
+            if (!more) { Snd(SND_ACCEPT); return; }   // (the phone's Leave: the mod leaves the channel, then back)
         }
     }
     if (it.action.compare(0, 5, "page:") == 0 && PageOf(it.action.substr(5))) { Snd(SND_ACCEPT); MenuGo(it.action.substr(5)); return; }
@@ -1355,6 +1356,7 @@ void MenuFrame(const MenuInput& in, double dt) {
     auto usable = [&](int i) {
         if (i < 0 || i >= n || GridFocusOff(*rows[i].w)) return false;
         std::string tv; const Widget& w = *rows[i].w;
+        if (w.bind.compare(0, 5, "list:") == 0 && GridLike(w) && GridItems(w).empty()) return false;   // (an empty live list: the phone's channel with nobody in it)
         return !(w.bind.compare(0, 5, "list:") == 0 && tokens && tokens(w.bind.substr(5) + ".take", tv) && tv == "0");
     };
     if (n && !usable(g_menu.sel)) for (int i = 0; i < n; ++i) if (usable(i)) { g_menu.sel = i; break; }
