@@ -633,9 +633,16 @@ static void GridAccept(Widget& w) {
             if (s->run) { Snd(SND_ACCEPT); s->run(); return; }
         }
     }
-    if (Setting* s = SettingOf(w.bind)) { if (s->set) { s->set((float)st.sel); if (menuChanged) menuChanged(); Snd(SND_ACCEPT); return; } }
-    if (w.bind.compare(0, 5, "list:") == 0)   // a live list whose pick another mod takes: its setting <key>.pick (gm.items.pick: the game menu's item)
-        if (Setting* s = SettingOf(w.bind.substr(5) + ".pick")) if (s->set) { Snd(SND_ACCEPT); s->set((float)st.sel); return; }
+    // a choice setting bound to the grid gets the item picked (a live list: the setting "list:<key>", or <key>.pick); an item
+    // that also opens a page (its .action) opens it after (the phone: the mod learns which channel, then the channel page opens)
+    {
+        Setting* s = SettingOf(w.bind);
+        if (!(s && s->set) && w.bind.compare(0, 5, "list:") == 0) s = SettingOf(w.bind.substr(5) + ".pick");   // (gm.items.pick: the game menu's item)
+        if (s && s->set) {
+            s->set((float)st.sel); if (menuChanged) menuChanged();
+            if (it.action.compare(0, 5, "page:") != 0 || !PageOf(it.action.substr(5))) { Snd(SND_ACCEPT); return; }
+        }
+    }
     if (it.action.compare(0, 5, "page:") == 0 && PageOf(it.action.substr(5))) { Snd(SND_ACCEPT); MenuGo(it.action.substr(5)); return; }
     if (it.action == "back") { MenuBack(); return; }
     if (it.action == "close") { Snd(SND_BACK); MenuClose(); return; }
