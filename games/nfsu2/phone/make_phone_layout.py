@@ -58,7 +58,7 @@ SPOT_LARGE = (0.0, 0.0, 533.333, 400.0)
 SANS_B, SANS_M, MONO = "SpaceGrotesk-Bold", "SpaceGrotesk-Medium", "IBMPlexMono-SemiBold"
 TXT, SUB = hexc("#edffda"), hexc("#bfd0ac")
 
-def compact_chrome(g, title, title_icon, right_label):
+def compact_chrome(g, title, title_icon, right_label, left_label="Select", icon_color="1 1 1 1"):
     """The compact panel's frame, wallpaper, status bar and nav bar (321 x 428, centred)."""
     W, H = 321, 428
     shape(g, "Case", 0, 0, W, H, hexc("#111411"), hexc("#111311"), 1, (8, 8, 8, 8), layer=-10)
@@ -70,7 +70,7 @@ def compact_chrome(g, title, title_icon, right_label):
     for i, hgt in enumerate((4, 6, 9, 12)):
         shape(g, f"Signal {i + 1}", -146 + i * 5, top + 23.5 - hgt / 2, 3, hgt, c((199, 251, 134)), layer=-7)
     text(g, "Title", 9, top + 17.5, title, MONO, 12, hexc("#efffdb"), align=1, layer=-7)
-    icon(g, "Title icon", -52, top + 17.5, 14, title_icon, layer=-7)
+    icon(g, "Title icon", -52, top + 17.5, 14, title_icon, icon_color, layer=-7)
     shape(g, "Battery", 139, top + 17.5, 17, 9, hexc("#caeea7", 0), hexc("#caeea7"), 1, (2, 2, 2, 2), layer=-7)
     shape(g, "Battery level", 137.5, top + 17.5, 11, 5, hexc("#caeea7"), r=(1, 1, 1, 1), layer=-7)
     shape(g, "Battery tip", 149, top + 17.5, 2, 3, hexc("#caeea7"), layer=-7)
@@ -78,7 +78,7 @@ def compact_chrome(g, title, title_icon, right_label):
     shape(g, "Nav bar", 0, bot - 17.5, W - 6, 35, hexc("#10190d", 0.94), r=(0, 0, 5, 5), layer=-8)
     shape(g, "Nav bar line", 0, bot - 35, W - 6, 1, c((184, 237, 114), 0.35), layer=-8)
     icon(g, "LB icon", -141, bot - 17.5, 19, "LB", layer=-7)
-    text(g, "Select", -128, bot - 17.5, "Select", MONO, 13, hexc("#efffdb"), layer=-7)
+    text(g, "Select", -128, bot - 17.5, left_label, MONO, 13, hexc("#efffdb"), layer=-7)
     shape(g, "Diamond", 0, bot - 17.5, 6, 6, hexc("#bce889", 0), hexc("#bce889"), 1, rot=45, layer=-7)
     text(g, "Back", 146, bot - 17.5, right_label, MONO, 13, hexc("#efffdb"), align=2, layer=-7)
     icon(g, "RB icon", 146 - len(right_label) * 8.1 - 12, bot - 17.5, 19, "RB", layer=-7)
@@ -386,9 +386,45 @@ def prompt_large():
     icon(g, "B icon", LX(414) - 4 * 7.1 - 12, y, 18, "B", layer=-5)
     page(g, (428, 321), SPOT_LARGE, "phone.large.box", "{prompt.title}")
 
+def quick_gps():
+    """Quick GPS (compact, hold D-pad Down): the route line, then the destinations as rows (UniPad's list gps.rows: a
+    group header, the current option's name, where it is, its distance, dots for the options); Left / Right change a
+    row's option, LB sets the GPS (or clears it), RB closes. UniPad drives it; you keep driving."""
+    g = "Phone/Compact/Quick GPS"
+    y0, y1 = compact_chrome(g, "Quick GPS", "pin", "Close", left_label="{gps.pick}", icon_color=hexc("#5ad8e6"))
+    x0, w = -151.5, 303
+    text(g, "Route", x0 + 10, y0 + 6 + 11, "{gps.route}", MONO, 10, SUB, layer=-5)
+    shape(g, "Route line", 0, y0 + 6 + 22, w, 1, hexc("#2b3624"), layer=-5)
+    gg = g + "/Rows"
+    top = y0 + 6 + 26
+    ch, bh = 61, 44
+    by = top + 15 + bh / 2   # the box's centre in the first cell
+    text(gg, "Group", x0 + 4, top + 8, "{item.group}", MONO, 9, hexc("#8fa37a"))
+    shape(gg, "Box", 0, by, w, bh, hexc("#151e10"), hexc("#3e5030"), 1, (4, 4, 4, 4))
+    shape(gg, "Box (selected)", 0, by, w, bh, hexc("#34451f"), hexc("#dfff8b"), 1.5, (4, 4, 4, 4), selonly=1)
+    icon(gg, "Prev", x0 + 10, by, 12, "chevron-left", hexc("#c4f677"), showif="item.multi")
+    icon(gg, "Next", x0 + w - 10, by, 12, "chevron", hexc("#c4f677"), showif="item.multi")
+    icon(gg, "Icon", x0 + 12, by, 15, "pin", hexc("#d3ff67"), role="icon", showif="!item.multi")
+    tx = x0 + 23
+    # names: a row with options (name, where, dots), one without (name, where), Clear GPS (red)
+    text(gg, "Name", tx, by - 11, "{item}", SANS_B, 13, TXT, role="label", showif="item.multi")
+    text(gg, "Where", tx, by + 2.5, "{item.sub}", SANS_M, 10, SUB, showif="item.multi")
+    text(gg, "Name (one)", tx, by - 7, "{item}", SANS_B, 13, TXT, showif="item.single")
+    text(gg, "Name (clear)", tx, by - 7, "{item}", SANS_B, 13, hexc("#ffaaa2"), showif="item.clear")
+    text(gg, "Where (one)", tx, by + 6.5, "{item.sub}", SANS_M, 10, SUB, showif="!item.multi")
+    text(gg, "Distance", x0 + w - 22, by - 9, "{item.dist}", MONO, 11, SUB, align=2)
+    text(gg, "On", x0 + w - 70, by - 9, "ON", MONO, 9, hexc("#5ad8e6"), align=2, showif="item.set")
+    for k in range(1, 9):
+        shape(gg, f"Dot {k}", tx + 2 + (k - 1) * 7, by + 13, 4, 4, hexc("#4a5c38"), r=(2, 2, 2, 2), showif=f"item.dot{k}")
+        shape(gg, f"Dot {k} lit", tx + 2 + (k - 1) * 7, by + 13, 4, 4, hexc("#d3ff67"), r=(2, 2, 2, 2), showif=f"item.lit{k}", layer=1)
+    rows = int((y1 - top) // ch)
+    grid(gg, "list:gps.rows", 1, rows, w, rows * ch, x0, top, w, ch)
+    page(g, (321, 428), SPOT_COMPACT, "phone.compact.box", "Quick GPS")
+
 walkie_compact_home()
 world_map_large()
 prompt_large()
+quick_gps()
 walkie_large_home()
 walkie_large_channel()
 walkie_compact_channel()

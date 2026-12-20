@@ -1657,6 +1657,917 @@ name=Case
 anchor=4
 x=0
 y=0
+w=321
+h=428
+scale=1
+color=0.0667 0.0745 0.0667 1
+visible=1
+group=Phone/Compact/Quick GPS
+layer=-10
+shape=8 8 8 8 1
+fill=0.0667 0.0784 0.0667 1
+
+[element]
+mode=menus
+type=shape
+name=Wallpaper
+anchor=4
+x=0
+y=0
+w=315
+h=422
+scale=1
+color=0.1490 0.2118 0.1098 1
+visible=1
+group=Phone/Compact/Quick GPS
+layer=-9
+shape=5 5 5 5 0
+fill=0.1490 0.2118 0.1098 1
+
+[element]
+mode=menus
+type=shape
+name=Status bar
+anchor=4
+x=0
+y=-193.5
+w=315
+h=35
+scale=1
+color=0.0627 0.0980 0.0510 0.91
+visible=1
+group=Phone/Compact/Quick GPS
+layer=-8
+shape=5 5 0 0 0
+fill=0.0627 0.0980 0.0510 0.91
+
+[element]
+mode=menus
+type=shape
+name=Status bar line
+anchor=4
+x=0
+y=-176
+w=315
+h=1
+scale=1
+color=0.7216 0.9294 0.4471 0.35
+visible=1
+group=Phone/Compact/Quick GPS
+layer=-8
+shape=0 0 0 0 0
+fill=0.7216 0.9294 0.4471 0.35
+
+[element]
+mode=menus
+type=shape
+name=Signal 1
+anchor=4
+x=-146
+y=-189.5
+w=3
+h=4
+scale=1
+color=0.7804 0.9843 0.5255 1
+visible=1
+group=Phone/Compact/Quick GPS
+layer=-7
+shape=0 0 0 0 0
+fill=0.7804 0.9843 0.5255 1
+
+[element]
+mode=menus
+type=shape
+name=Signal 2
+anchor=4
+x=-141
+y=-190.5
+w=3
+h=6
+scale=1
+color=0.7804 0.9843 0.5255 1
+visible=1
+group=Phone/Compact/Quick GPS
+layer=-7
+shape=0 0 0 0 0
+fill=0.7804 0.9843 0.5255 1
+
+[element]
+mode=menus
+type=shape
+name=Signal 3
+anchor=4
+x=-136
+y=-192
+w=3
+h=9
+scale=1
+color=0.7804 0.9843 0.5255 1
+visible=1
+group=Phone/Compact/Quick GPS
+layer=-7
+shape=0 0 0 0 0
+fill=0.7804 0.9843 0.5255 1
+
+[element]
+mode=menus
+type=shape
+name=Signal 4
+anchor=4
+x=-131
+y=-193.5
+w=3
+h=12
+scale=1
+color=0.7804 0.9843 0.5255 1
+visible=1
+group=Phone/Compact/Quick GPS
+layer=-7
+shape=0 0 0 0 0
+fill=0.7804 0.9843 0.5255 1
+
+[element]
+mode=menus
+type=text
+name=Title
+anchor=4
+x=9
+y=-193.5
+w=0
+h=32
+scale=0.46875
+color=0.9373 1.0000 0.8588 1
+visible=1
+group=Phone/Compact/Quick GPS
+layer=-7
+font=IBMPlexMono-SemiBold
+text=Quick GPS
+align=1
+
+[element]
+mode=menus
+type=image
+name=Title icon
+anchor=4
+x=-52
+y=-193.5
+w=14
+h=14
+scale=1
+color=0.3529 0.8471 0.9020 1
+visible=1
+group=Phone/Compact/Quick GPS
+layer=-7
+texture=vec:phone/pin
+pack=
+uv=0 0 1 1
+
+[element]
+mode=menus
+type=shape
+name=Battery
+anchor=4
+x=139
+y=-193.5
+w=17
+h=9
+scale=1
+color=0.7922 0.9333 0.6549 1
+visible=1
+group=Phone/Compact/Quick GPS
+layer=-7
+shape=2 2 2 2 1
+fill=0.7922 0.9333 0.6549 0
+
+[element]
+mode=menus
+type=shape
+name=Battery level
+anchor=4
+x=137.5
+y=-193.5
+w=11
+h=5
+scale=1
+color=0.7922 0.9333 0.6549 1
+visible=1
+group=Phone/Compact/Quick GPS
+layer=-7
+shape=1 1 1 1 0
+fill=0.7922 0.9333 0.6549 1
+
+[element]
+mode=menus
+type=shape
+name=Battery tip
+anchor=4
+x=149
+y=-193.5
+w=2
+h=3
+scale=1
+color=0.7922 0.9333 0.6549 1
+visible=1
+group=Phone/Compact/Quick GPS
+layer=-7
+shape=0 0 0 0 0
+fill=0.7922 0.9333 0.6549 1
+
+[element]
+mode=menus
+type=shape
+name=Nav bar
+anchor=4
+x=0
+y=193.5
+w=315
+h=35
+scale=1
+color=0.0627 0.0980 0.0510 0.94
+visible=1
+group=Phone/Compact/Quick GPS
+layer=-8
+shape=0 0 5 5 0
+fill=0.0627 0.0980 0.0510 0.94
+
+[element]
+mode=menus
+type=shape
+name=Nav bar line
+anchor=4
+x=0
+y=176
+w=315
+h=1
+scale=1
+color=0.7216 0.9294 0.4471 0.35
+visible=1
+group=Phone/Compact/Quick GPS
+layer=-8
+shape=0 0 0 0 0
+fill=0.7216 0.9294 0.4471 0.35
+
+[element]
+mode=menus
+type=image
+name=LB icon
+anchor=4
+x=-141
+y=193.5
+w=19
+h=19
+scale=1
+color=1 1 1 1
+visible=1
+group=Phone/Compact/Quick GPS
+layer=-7
+texture=vec:phone/LB
+pack=
+uv=0 0 1 1
+
+[element]
+mode=menus
+type=text
+name=Select
+anchor=4
+x=-128
+y=193.5
+w=0
+h=32
+scale=0.507812
+color=0.9373 1.0000 0.8588 1
+visible=1
+group=Phone/Compact/Quick GPS
+layer=-7
+font=IBMPlexMono-SemiBold
+text={gps.pick}
+align=0
+
+[element]
+mode=menus
+type=shape
+name=Diamond
+anchor=4
+x=0
+y=193.5
+w=6
+h=6
+scale=1
+color=0.7373 0.9098 0.5373 1
+visible=1
+group=Phone/Compact/Quick GPS
+layer=-7
+shape=0 0 0 0 1
+fill=0.7373 0.9098 0.5373 0
+rot=45
+
+[element]
+mode=menus
+type=text
+name=Back
+anchor=4
+x=146
+y=193.5
+w=0
+h=32
+scale=0.507812
+color=0.9373 1.0000 0.8588 1
+visible=1
+group=Phone/Compact/Quick GPS
+layer=-7
+font=IBMPlexMono-SemiBold
+text=Close
+align=2
+
+[element]
+mode=menus
+type=image
+name=RB icon
+anchor=4
+x=93.5
+y=193.5
+w=19
+h=19
+scale=1
+color=1 1 1 1
+visible=1
+group=Phone/Compact/Quick GPS
+layer=-7
+texture=vec:phone/RB
+pack=
+uv=0 0 1 1
+
+[element]
+mode=menus
+type=text
+name=Route
+anchor=4
+x=-141.5
+y=-159
+w=0
+h=32
+scale=0.390625
+color=0.7490 0.8157 0.6745 1
+visible=1
+group=Phone/Compact/Quick GPS
+layer=-5
+font=IBMPlexMono-SemiBold
+text={gps.route}
+align=0
+
+[element]
+mode=menus
+type=shape
+name=Route line
+anchor=4
+x=0
+y=-148
+w=303
+h=1
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Compact/Quick GPS
+layer=-5
+shape=0 0 0 0 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=text
+name=Group
+anchor=4
+x=-147.5
+y=-136
+w=0
+h=32
+scale=0.351562
+color=0.5608 0.6392 0.4784 1
+visible=1
+group=Phone/Compact/Quick GPS/Rows
+font=IBMPlexMono-SemiBold
+text={item.group}
+align=0
+
+[element]
+mode=menus
+type=shape
+name=Box
+anchor=4
+x=0
+y=-107
+w=303
+h=44
+scale=1
+color=0.2431 0.3137 0.1882 1
+visible=1
+group=Phone/Compact/Quick GPS/Rows
+shape=4 4 4 4 1
+fill=0.0824 0.1176 0.0627 1
+
+[element]
+mode=menus
+type=shape
+name=Box (selected)
+anchor=4
+x=0
+y=-107
+w=303
+h=44
+scale=1
+color=0.8745 1.0000 0.5451 1
+visible=1
+group=Phone/Compact/Quick GPS/Rows
+shape=4 4 4 4 1.5
+fill=0.2039 0.2706 0.1216 1
+selonly=1
+
+[element]
+mode=menus
+type=image
+name=Prev
+anchor=4
+x=-141.5
+y=-107
+w=12
+h=12
+scale=1
+color=0.7686 0.9647 0.4667 1
+visible=1
+group=Phone/Compact/Quick GPS/Rows
+texture=vec:phone/chevron-left
+pack=
+uv=0 0 1 1
+showif=item.multi
+
+[element]
+mode=menus
+type=image
+name=Next
+anchor=4
+x=141.5
+y=-107
+w=12
+h=12
+scale=1
+color=0.7686 0.9647 0.4667 1
+visible=1
+group=Phone/Compact/Quick GPS/Rows
+texture=vec:phone/chevron
+pack=
+uv=0 0 1 1
+showif=item.multi
+
+[element]
+mode=menus
+type=image
+name=Icon
+anchor=4
+x=-139.5
+y=-107
+w=15
+h=15
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Compact/Quick GPS/Rows
+texture=vec:phone/pin
+pack=
+uv=0 0 1 1
+role=icon
+showif=!item.multi
+
+[element]
+mode=menus
+type=text
+name=Name
+anchor=4
+x=-128.5
+y=-118
+w=0
+h=32
+scale=0.507812
+color=0.9294 1.0000 0.8549 1
+visible=1
+group=Phone/Compact/Quick GPS/Rows
+font=SpaceGrotesk-Bold
+text={item}
+align=0
+role=label
+showif=item.multi
+
+[element]
+mode=menus
+type=text
+name=Where
+anchor=4
+x=-128.5
+y=-104.5
+w=0
+h=32
+scale=0.390625
+color=0.7490 0.8157 0.6745 1
+visible=1
+group=Phone/Compact/Quick GPS/Rows
+font=SpaceGrotesk-Medium
+text={item.sub}
+align=0
+showif=item.multi
+
+[element]
+mode=menus
+type=text
+name=Name (one)
+anchor=4
+x=-128.5
+y=-114
+w=0
+h=32
+scale=0.507812
+color=0.9294 1.0000 0.8549 1
+visible=1
+group=Phone/Compact/Quick GPS/Rows
+font=SpaceGrotesk-Bold
+text={item}
+align=0
+showif=item.single
+
+[element]
+mode=menus
+type=text
+name=Name (clear)
+anchor=4
+x=-128.5
+y=-114
+w=0
+h=32
+scale=0.507812
+color=1.0000 0.6667 0.6353 1
+visible=1
+group=Phone/Compact/Quick GPS/Rows
+font=SpaceGrotesk-Bold
+text={item}
+align=0
+showif=item.clear
+
+[element]
+mode=menus
+type=text
+name=Where (one)
+anchor=4
+x=-128.5
+y=-100.5
+w=0
+h=32
+scale=0.390625
+color=0.7490 0.8157 0.6745 1
+visible=1
+group=Phone/Compact/Quick GPS/Rows
+font=SpaceGrotesk-Medium
+text={item.sub}
+align=0
+showif=!item.multi
+
+[element]
+mode=menus
+type=text
+name=Distance
+anchor=4
+x=129.5
+y=-116
+w=0
+h=32
+scale=0.429688
+color=0.7490 0.8157 0.6745 1
+visible=1
+group=Phone/Compact/Quick GPS/Rows
+font=IBMPlexMono-SemiBold
+text={item.dist}
+align=2
+
+[element]
+mode=menus
+type=text
+name=On
+anchor=4
+x=81.5
+y=-116
+w=0
+h=32
+scale=0.351562
+color=0.3529 0.8471 0.9020 1
+visible=1
+group=Phone/Compact/Quick GPS/Rows
+font=IBMPlexMono-SemiBold
+text=ON
+align=2
+showif=item.set
+
+[element]
+mode=menus
+type=shape
+name=Dot 1
+anchor=4
+x=-126.5
+y=-94
+w=4
+h=4
+scale=1
+color=0.2902 0.3608 0.2196 1
+visible=1
+group=Phone/Compact/Quick GPS/Rows
+shape=2 2 2 2 0
+fill=0.2902 0.3608 0.2196 1
+showif=item.dot1
+
+[element]
+mode=menus
+type=shape
+name=Dot 1 lit
+anchor=4
+x=-126.5
+y=-94
+w=4
+h=4
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Compact/Quick GPS/Rows
+layer=1
+shape=2 2 2 2 0
+fill=0.8275 1.0000 0.4039 1
+showif=item.lit1
+
+[element]
+mode=menus
+type=shape
+name=Dot 2
+anchor=4
+x=-119.5
+y=-94
+w=4
+h=4
+scale=1
+color=0.2902 0.3608 0.2196 1
+visible=1
+group=Phone/Compact/Quick GPS/Rows
+shape=2 2 2 2 0
+fill=0.2902 0.3608 0.2196 1
+showif=item.dot2
+
+[element]
+mode=menus
+type=shape
+name=Dot 2 lit
+anchor=4
+x=-119.5
+y=-94
+w=4
+h=4
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Compact/Quick GPS/Rows
+layer=1
+shape=2 2 2 2 0
+fill=0.8275 1.0000 0.4039 1
+showif=item.lit2
+
+[element]
+mode=menus
+type=shape
+name=Dot 3
+anchor=4
+x=-112.5
+y=-94
+w=4
+h=4
+scale=1
+color=0.2902 0.3608 0.2196 1
+visible=1
+group=Phone/Compact/Quick GPS/Rows
+shape=2 2 2 2 0
+fill=0.2902 0.3608 0.2196 1
+showif=item.dot3
+
+[element]
+mode=menus
+type=shape
+name=Dot 3 lit
+anchor=4
+x=-112.5
+y=-94
+w=4
+h=4
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Compact/Quick GPS/Rows
+layer=1
+shape=2 2 2 2 0
+fill=0.8275 1.0000 0.4039 1
+showif=item.lit3
+
+[element]
+mode=menus
+type=shape
+name=Dot 4
+anchor=4
+x=-105.5
+y=-94
+w=4
+h=4
+scale=1
+color=0.2902 0.3608 0.2196 1
+visible=1
+group=Phone/Compact/Quick GPS/Rows
+shape=2 2 2 2 0
+fill=0.2902 0.3608 0.2196 1
+showif=item.dot4
+
+[element]
+mode=menus
+type=shape
+name=Dot 4 lit
+anchor=4
+x=-105.5
+y=-94
+w=4
+h=4
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Compact/Quick GPS/Rows
+layer=1
+shape=2 2 2 2 0
+fill=0.8275 1.0000 0.4039 1
+showif=item.lit4
+
+[element]
+mode=menus
+type=shape
+name=Dot 5
+anchor=4
+x=-98.5
+y=-94
+w=4
+h=4
+scale=1
+color=0.2902 0.3608 0.2196 1
+visible=1
+group=Phone/Compact/Quick GPS/Rows
+shape=2 2 2 2 0
+fill=0.2902 0.3608 0.2196 1
+showif=item.dot5
+
+[element]
+mode=menus
+type=shape
+name=Dot 5 lit
+anchor=4
+x=-98.5
+y=-94
+w=4
+h=4
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Compact/Quick GPS/Rows
+layer=1
+shape=2 2 2 2 0
+fill=0.8275 1.0000 0.4039 1
+showif=item.lit5
+
+[element]
+mode=menus
+type=shape
+name=Dot 6
+anchor=4
+x=-91.5
+y=-94
+w=4
+h=4
+scale=1
+color=0.2902 0.3608 0.2196 1
+visible=1
+group=Phone/Compact/Quick GPS/Rows
+shape=2 2 2 2 0
+fill=0.2902 0.3608 0.2196 1
+showif=item.dot6
+
+[element]
+mode=menus
+type=shape
+name=Dot 6 lit
+anchor=4
+x=-91.5
+y=-94
+w=4
+h=4
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Compact/Quick GPS/Rows
+layer=1
+shape=2 2 2 2 0
+fill=0.8275 1.0000 0.4039 1
+showif=item.lit6
+
+[element]
+mode=menus
+type=shape
+name=Dot 7
+anchor=4
+x=-84.5
+y=-94
+w=4
+h=4
+scale=1
+color=0.2902 0.3608 0.2196 1
+visible=1
+group=Phone/Compact/Quick GPS/Rows
+shape=2 2 2 2 0
+fill=0.2902 0.3608 0.2196 1
+showif=item.dot7
+
+[element]
+mode=menus
+type=shape
+name=Dot 7 lit
+anchor=4
+x=-84.5
+y=-94
+w=4
+h=4
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Compact/Quick GPS/Rows
+layer=1
+shape=2 2 2 2 0
+fill=0.8275 1.0000 0.4039 1
+showif=item.lit7
+
+[element]
+mode=menus
+type=shape
+name=Dot 8
+anchor=4
+x=-77.5
+y=-94
+w=4
+h=4
+scale=1
+color=0.2902 0.3608 0.2196 1
+visible=1
+group=Phone/Compact/Quick GPS/Rows
+shape=2 2 2 2 0
+fill=0.2902 0.3608 0.2196 1
+showif=item.dot8
+
+[element]
+mode=menus
+type=shape
+name=Dot 8 lit
+anchor=4
+x=-77.5
+y=-94
+w=4
+h=4
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Compact/Quick GPS/Rows
+layer=1
+shape=2 2 2 2 0
+fill=0.8275 1.0000 0.4039 1
+showif=item.lit8
+
+[widget]
+group=Phone/Compact/Quick GPS/Rows
+type=grid
+bind=list:gps.rows
+grid=1 5 303 305 -151.5 -144 303 61 1 0 0 0 0 0 0 0
+num=0 1 0.05 0
+
+[page]
+group=Phone/Compact/Quick GPS
+start=0
+selcolor=0 1 1 1 1
+dedicated=1
+title=Quick GPS
+frame=0 0 321 428
+frameto=-344 134.333 120 160
+frameclip=1
+frametoken=phone.compact.box
+
+[element]
+mode=menus
+type=shape
+name=Case
+anchor=4
+x=0
+y=0
 w=434
 h=327
 scale=1
