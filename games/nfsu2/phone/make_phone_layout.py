@@ -588,7 +588,7 @@ def players_large():
     page(g, (428, 321), SPOT_LARGE, "phone.large.box", "Players")
 
 def player_large():
-    """A player's page (large): name, what they're doing, where; Teleport, Spectate / Stop watching; the last result."""
+    """A player's page (large): name, what they're doing, where; Set GPS / Clear GPS, Invite to party; the last result."""
     g = "Phone/Large/Players player"
     large_chrome(g, "Players", "players", "Back", hint=False, nav=False)
     W = 428
