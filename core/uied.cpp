@@ -449,6 +449,11 @@ int menusMode = MENUS;
 bool nfsu2Tools = true;
 static std::vector<Elem> g_layout[kMaxModes];   // one overlay per game mode
 static int g_editMode = 0, g_nowMode = -1;
+// The Bayview Phone workspace (2026-12-20): the menu pages under Phone/ (the phone's mini / compact / large pages) get
+// their own tab beside Outrun. It is the Menus workspace's own layout and pages, shown filtered: Phone pages there,
+// everything else in Menus. Nothing about the saved layout changes.
+static bool g_phoneWs = false;
+static bool PhonePage(const std::string& g) { return g == "Phone" || (g.size() > 6 && g.compare(0, 6, "Phone/") == 0); }
 static int NumModes() { return std::max(1, std::min((int)modes.size(), kMaxModes)); }
 static const char* ModeKey(int m) { return m >= 0 && m < (int)modes.size() ? modes[m].key.c_str() : "mode"; }
 static const char* ModeName(int m) { return m >= 0 && m < (int)modes.size() ? modes[m].name.c_str() : "?"; }
@@ -3587,9 +3592,22 @@ static void PanelBody() {
                         g_edit ? " - while editing on screen, the layout picked below is shown" : "");
     if (ImGui::BeginTabBar("##modes")) {
         if (g_editMode >= NumModes()) { g_editMode = 0; g_sel = -1; }
+        bool phoneTab = nfsu2Tools && !menuMode && menusMode >= 0 && menusMode < NumModes();
+        int nPhone = 0; if (phoneTab) for (auto& e : g_layout[menusMode]) nPhone += PhonePage(e.group);
+        auto toWs = [&](int m, bool phone) {
+            if (g_editMode == m && g_phoneWs == phone) return;
+            g_editMode = m; g_phoneWs = phone; g_sel = -1; g_dragging = -1;
+            if (!g_menuEd.empty() && PhonePage(g_menuEd) != phone) { g_menuEd.clear(); g_menuRoot.clear(); g_selGroup.clear(); }
+        };
         for (int m = 0; m < NumModes(); ++m) {
-            char lb[96]; snprintf(lb, sizeof lb, "%s (%d)###mode%d", ModeName(m), (int)g_layout[m].size(), m);
-            if (ImGui::BeginTabItem(lb)) { if (g_editMode != m) { g_editMode = m; g_sel = -1; g_dragging = -1; } ImGui::EndTabItem(); }
+            bool menus = phoneTab && m == menusMode;
+            char lb[96]; snprintf(lb, sizeof lb, "%s (%d)###mode%d", ModeName(m), (int)g_layout[m].size() - (menus ? nPhone : 0), m);
+            if (ImGui::BeginTabItem(lb)) { toWs(m, false); ImGui::EndTabItem(); }
+            if (phoneTab && m < (int)modes.size() && modes[m].key == "outrun") {   // (right of Outrun: the phone's own tab)
+                snprintf(lb, sizeof lb, "Bayview Phone (%d)###modephone", nPhone);
+                if (ImGui::BeginTabItem(lb)) { toWs(menusMode, true); ImGui::EndTabItem(); }
+                if (ImGui::IsItemHovered()) ImGui::SetTooltip("The Bayview Mobile phone's pages (Phone/Mini, Phone/Compact, Phone/Large).\nThey're kept with the menus; this tab shows them on their own.");
+            }
         }
         ImGui::EndTabBar();
     }

@@ -2403,7 +2403,7 @@ static void MenuBar() {
                 std::string cur = ParentMenu(g);
                 int n = 0;
                 for (auto& p : g_pages) {
-                    if (!p.dedicated || p.group == cur || InGroup(p.group, g)) continue;   // (not where it is, not itself / its own sub menus)
+                    if (!p.dedicated || p.group == cur || InGroup(p.group, g) || PhonePage(p.group) != g_phoneWs) continue;   // (not where it is, not itself / its own sub menus)
                     ++n; if (ImGui::MenuItem(p.group.c_str())) { moveMenu(g, p.group); moved = true; }
                 }
                 if (!n) ImGui::TextDisabled("(no other menu)");
@@ -2421,10 +2421,39 @@ static void MenuBar() {
         }
         if (hit && !moved) click();
     };
+    // The Bayview Phone tab: row 1 the phone's sizes, row 2 that size's pages (Phone/<size>/<page>)
+    if (g_phoneWs) {
+        static const char* kSizes[] = { "Mini", "Compact", "Large" };
+        static std::string size = "Mini";
+        if (!g_menuEd.empty() && PhonePage(g_menuEd)) { std::string r = g_menuEd.substr(6); size_t k = r.find('/'); if (k != std::string::npos) size = r.substr(0, k); }
+        for (int i = 0; i < 3; ++i) {
+            if (i) ImGui::SameLine();
+            bool on = size == kSizes[i];
+            if (on) ImGui::PushStyleColor(ImGuiCol_Button, ImGui::GetStyleColorVec4(ImGuiCol_ButtonActive));
+            if (ImGui::Button((std::string(kSizes[i]) + " >##phonesize").c_str())) { size = kSizes[i]; if (!g_menuEd.empty() && !InGroup(g_menuEd, "Phone/" + size)) pick(""); }
+            if (on) ImGui::PopStyleColor();
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip(i == 0 ? "The mini phone's pages (480 x 360, you keep driving)." : i == 1 ? "The compact pages (the small panels over the minimap)." : "The large pages (centre of the screen, the car stops).");
+        }
+        std::string in = "Phone/" + size;
+        ImGui::TextDisabled("%s >", size.c_str()); ImGui::SameLine();
+        for (auto& pg : std::vector<Page>(g_pages)) {
+            if (!pg.dedicated || !ParentMenu(pg.group).empty() || !InGroup(pg.group, in)) continue;
+            std::string g = pg.group;
+            button(g, !g_menuEd.empty() && InGroup(g_menuEd, g), 2, [&] { pick(g == g_menuEd ? std::string() : g); });
+            if (moved) return;
+            ImGui::SameLine();
+        }
+        if (ImGui::Button("+##phoneadd")) { newMenu(in); return; }
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("Add a page to the %s phone.", size.c_str());
+        Page* p = g_menuEd.empty() ? nullptr : PageOf(g_menuEd);
+        if (p) PagePanel(*p);
+        return;
+    }
     // row 1: the menus at this level; the one holding the menu being edited is lit
     std::string lead;   // (the row-1 menu picked, or holding the one picked)
     {
         auto row = SubMenus(g_menuRoot);
+        if (g_menuRoot.empty()) row.erase(std::remove_if(row.begin(), row.end(), [](const std::string& g) { return PhonePage(g); }), row.end());   // (the phone's: its own tab)
         for (auto& g : row) if (!g_menuEd.empty() && InGroup(g_menuEd, g)) lead = g;
         for (size_t i = 0; i < row.size() && !moved; ++i) {
             if (i) ImGui::SameLine();
