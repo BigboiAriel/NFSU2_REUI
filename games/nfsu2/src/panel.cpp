@@ -36,6 +36,7 @@ void PanelInit(HWND hwnd, IDirect3DDevice9* device) {
     ImGui::StyleColorsDark();
     ImGui_ImplWin32_Init(hwnd);
     ImGui_ImplDX9_Init(device);
+    uied::fontsChanged = [] { ImGui_ImplDX9_InvalidateDeviceObjects(); };   // (made again by the next NewFrame)
     g_origWndProc = (WNDPROC)SetWindowLongPtrA(hwnd, GWLP_WNDPROC, (LONG_PTR)WndProc);
     g_dev = device;
     g_ready = true;

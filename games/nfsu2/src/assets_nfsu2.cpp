@@ -202,6 +202,21 @@ void Scan(assets::Index& out) {
                 rel.compare(0, 7, "TRACKS\\") == 0;   // (the track maps: the minimap's)
         out.tex.push_back(a);
     }
+    // REUI's own vector fonts (2026-12-20): <game>\REUI\fonts\*.ttf / *.otf, named by the file (the phone's Space
+    // Grotesk / IBM Plex Mono), drawn by ImGui at their size on screen
+    std::string vf = g_dir + "\\REUI\\fonts\\";
+    CreateDirectoryA(vf.c_str(), nullptr);
+    for (const char* pat : {"*.ttf", "*.otf"}) {
+        WIN32_FIND_DATAA fd; HANDLE h = FindFirstFileA((vf + pat).c_str(), &fd);
+        if (h == INVALID_HANDLE_VALUE) continue;
+        do {
+            std::string n = fd.cFileName; assets::Font f;
+            f.name = n.substr(0, n.rfind('.')); f.file = vf + n; f.source = "REUI\\fonts"; f.line = 32;
+            bool dup = false; for (auto& o : fonts) dup |= o.name == f.name;
+            if (!dup) fonts.push_back(f);
+        } while (FindNextFileA(h, &fd));
+        FindClose(h);
+    }
     out.fonts.swap(fonts);
 }
 

@@ -52,8 +52,7 @@ int main(int argc, char** argv) {
     unsigned char* fp; int fw, fh; io.Fonts->GetTexDataAsRGBA32(&fp, &fw, &fh);
     io.Fonts->SetTexID(gfx::Id(gfx::soft::FromRGBA(fw, fh, fp)));
 
-    // vector fonts: loaded into the atlas here, before any frame (ImGui 1.90 can't add fonts mid-frame), and handed to the
-    // core's index already loaded (Font::im)
+    // vector fonts: listed as the NFSU2 build lists REUI\fonts (loaded by the core when first drawn, at the next FrameStart)
     static std::vector<assets::Font> vfonts;
     if (!fonts.empty()) if (DIR* d = opendir(fonts.c_str())) {
         while (dirent* e = readdir(d)) {
@@ -61,15 +60,12 @@ int main(int argc, char** argv) {
             std::string ext = n.substr(n.size() - 4); for (auto& c : ext) c = (char)tolower((unsigned char)c);
             if (ext != ".ttf" && ext != ".otf") continue;
             assets::Font f; f.name = n.substr(0, n.size() - 4); f.source = fonts + "/" + n; f.file = f.source; f.line = 32;
-            ImFontConfig fc; fc.OversampleH = 2;
-            f.im = io.Fonts->AddFontFromFileTTF(f.file.c_str(), (float)f.line, &fc);
-            if (f.im) vfonts.push_back(f);
+            vfonts.push_back(f);
         }
         closedir(d);
-        io.Fonts->GetTexDataAsRGBA32(&fp, &fw, &fh);
-        io.Fonts->SetTexID(gfx::Id(gfx::soft::FromRGBA(fw, fh, fp)));
     }
     assets::source.scan = [](assets::Index& idx) { idx.fonts = vfonts; };
+    uied::fontsChanged = [] {};   // (the loop below makes the atlas texture again when it isn't built)
     uied::dataDir = data; uied::prefabDir = prefabs;
     CreateDirectoryA(data.c_str(), nullptr); CreateDirectoryA(prefabs.c_str(), nullptr);
     uied::tokens = [](const std::string& k, std::string& o) { auto it = g_tokens.find(k); if (it == g_tokens.end()) return false; o = it->second; return true; };

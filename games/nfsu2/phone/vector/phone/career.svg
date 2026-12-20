@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:square;stroke-miterlimit:1.5;"><g transform="translate(200,200)">        <g transform="matrix(1,0,0,1,-200,-200)">
+            <g transform="matrix(0.845534,0,0,0.847811,29.641835,34.225717)">
+                <g transform="matrix(1.205919,0,0,1.205919,-41.183774,-44.624278)">
+                    <path d="M103.715,169.022L103.715,90.35L296.285,90.35L296.285,169.022C296.285,222.163 253.141,265.307 200,265.307C146.859,265.307 103.715,222.163 103.715,169.022Z" style="fill:rgb(202,244,138);stroke:rgb(202,244,138);stroke-width:0.98px;"/>
+                </g>
+                <g transform="matrix(1,0,0,1,0,16.402595)">
+                    <path d="M86.848,185.344C57.024,185.07 32.897,160.773 32.897,130.886L32.897,86.387L83.888,86.387" style="fill:rgb(202,244,138);fill-opacity:0;stroke:rgb(202,244,138);stroke-width:34.45px;"/>
+                </g>
+                <g transform="matrix(-1,0,0,1,402.959892,16.402595)">
+                    <path d="M86.848,185.344C57.024,185.07 32.897,160.773 32.897,130.886L32.897,86.387L83.888,86.387" style="fill:rgb(202,244,138);fill-opacity:0;stroke:rgb(202,244,138);stroke-width:34.45px;"/>
+                </g>
+                <g transform="matrix(1,0,0,1,0,-40.683492)">
+                    <path d="M200,275.315L200,340.843" style="fill:none;stroke:rgb(202,244,138);stroke-width:59.05px;stroke-linejoin:round;"/>
+                </g>
+                <g transform="matrix(1.414862,0,0,1.414862,-146.420467,-155.51224)">
+                    <path d="M200,340.843L291.78,340.843" style="fill:none;stroke:rgb(202,244,138);stroke-width:24.35px;stroke-linecap:round;"/>
+                </g>
+            </g>
+        </g></g></svg>

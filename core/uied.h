@@ -14,6 +14,8 @@ namespace uied {
     // <game>\scripts\NFSU2_REUI_prefabs\ and <game>\REUI\ - vector art in its vector\)
     extern std::string prefabDir, dataDir;
     void FrameStart();                       // every frame, before the ImGui frame is built (after the backend has the device)
+    // vector fonts were added to ImGui's atlas (at FrameStart, before the frame): the backend makes its font texture again
+    extern std::function<void()> fontsChanged;
     bool WantsFrames();                      // UniPad: something to draw even with the panel closed
     void Panel();                            // the "UI editor" tab
     bool AnimModeOn();                       // animation mode (uied_anim.inc): its own panels over the game; the editor greyed out
