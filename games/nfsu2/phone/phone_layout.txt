@@ -1445,12 +1445,12 @@ align=1
 [element]
 mode=menus
 type=shape
-name=Status row
+name=Card
 anchor=4
 x=0
-y=-64.3
+y=-68.5
 w=394
-h=25.6
+h=22
 scale=1
 color=0.2431 0.3137 0.1882 1
 visible=1
@@ -1462,91 +1462,20 @@ fill=0.0824 0.1176 0.0627 1
 [element]
 mode=menus
 type=text
-name=Status label
+name=Card text
 anchor=4
-x=-184.2
-y=-64.3
+x=-187
+y=-68.5
 w=0
 h=32
-scale=0.4375
+scale=0.40625
 color=0.9294 0.9569 0.8863 1
 visible=1
 group=Phone/Large/Players player
 layer=-5
 font=SpaceGrotesk-Medium
-text=Status:
+text={players.sel.card}
 align=0
-
-[element]
-mode=menus
-type=text
-name=Status value
-anchor=4
-x=190.6
-y=-64.3
-w=0
-h=32
-scale=0.4375
-color=0.8471 1.0000 0.5451 1
-visible=1
-group=Phone/Large/Players player
-layer=-5
-font=SpaceGrotesk-Bold
-text={players.sel.status}
-align=2
-
-[element]
-mode=menus
-type=shape
-name=Where row
-anchor=4
-x=0
-y=-35.5
-w=394
-h=25.6
-scale=1
-color=0.2431 0.3137 0.1882 1
-visible=1
-group=Phone/Large/Players player
-layer=-6
-shape=4 4 4 4 1
-fill=0.0824 0.1176 0.0627 1
-
-[element]
-mode=menus
-type=text
-name=Where label
-anchor=4
-x=-184.2
-y=-35.5
-w=0
-h=32
-scale=0.4375
-color=0.9294 0.9569 0.8863 1
-visible=1
-group=Phone/Large/Players player
-layer=-5
-font=SpaceGrotesk-Medium
-text=Where:
-align=0
-
-[element]
-mode=menus
-type=text
-name=Where value
-anchor=4
-x=190.6
-y=-35.5
-w=0
-h=32
-scale=0.4375
-color=0.8471 1.0000 0.5451 1
-visible=1
-group=Phone/Large/Players player
-layer=-5
-font=SpaceGrotesk-Bold
-text={players.sel.where}
-align=2
 
 [element]
 mode=menus
@@ -1554,9 +1483,9 @@ type=shape
 name=Box
 anchor=4
 x=0
-y=5.5
+y=-41.5
 w=394
-h=34
+h=24
 scale=1
 color=0.4745 0.5765 0.3098 1
 visible=1
@@ -1570,9 +1499,9 @@ type=shape
 name=Box (selected)
 anchor=4
 x=0
-y=5.5
+y=-41.5
 w=394
-h=34
+h=24
 scale=1
 color=0.8745 1.0000 0.5451 1
 visible=1
@@ -1587,10 +1516,10 @@ type=text
 name=Action
 anchor=4
 x=-185
-y=-0.5
+y=-41.5
 w=0
 h=32
-scale=0.46875
+scale=0.4375
 color=0.9294 1.0000 0.8549 1
 visible=1
 group=Phone/Large/Players player/Actions
@@ -1604,27 +1533,27 @@ mode=menus
 type=text
 name=What
 anchor=4
-x=-185
-y=12.5
+x=173
+y=-41.5
 w=0
 h=32
-scale=0.375
+scale=0.359375
 color=0.7490 0.8157 0.6745 1
 visible=1
 group=Phone/Large/Players player/Actions
 font=SpaceGrotesk-Medium
 text={item.desc}
-align=0
+align=2
 
 [element]
 mode=menus
 type=image
 name=Chevron
 anchor=4
-x=185
-y=5.5
-w=12
-h=12
+x=186
+y=-41.5
+w=10
+h=10
 scale=1
 color=0.7686 0.9647 0.4667 1
 visible=1
@@ -1637,8 +1566,1641 @@ uv=0 0 1 1
 group=Phone/Large/Players player/Actions
 type=grid
 bind=list:players.actions
-grid=1 2 394 74 -197 -11.5 394 34 1 0 0 0 0 6 0 0
+grid=1 2 394 52 -197 -53.5 394 24 1 0 0 0 0 4 0 0
 num=0 1 0.05 0
+
+[element]
+mode=menus
+type=text
+name=Career
+anchor=4
+x=-195
+y=7.5
+w=0
+h=32
+scale=0.375
+color=0.7490 0.8157 0.6745 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+font=SpaceGrotesk-Medium
+text={players.sel.career}
+align=0
+
+[element]
+mode=menus
+type=shape
+name=Car divider
+anchor=4
+x=0
+y=15.5
+w=394
+h=1
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=0 0 0 0 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=text
+name=Car
+anchor=4
+x=-195
+y=25.5
+w=0
+h=32
+scale=0.4375
+color=0.9294 1.0000 0.8549 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+font=SpaceGrotesk-Bold
+text={players.sel.car}
+align=0
+
+[element]
+mode=menus
+type=text
+name=Car class
+anchor=4
+x=195
+y=25.5
+w=0
+h=32
+scale=0.40625
+color=0.8471 1.0000 0.5451 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+font=IBMPlexMono-SemiBold
+text={players.sel.carclass}
+align=2
+
+[element]
+mode=menus
+type=text
+name=Class line
+anchor=4
+x=-195
+y=38.5
+w=0
+h=32
+scale=0.34375
+color=0.7490 0.8157 0.6745 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+font=SpaceGrotesk-Medium
+text={players.sel.classline}
+align=0
+
+[element]
+mode=menus
+type=text
+name=Acceleration label
+anchor=4
+x=-195
+y=52.5
+w=0
+h=32
+scale=0.34375
+color=0.7490 0.8157 0.6745 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+font=SpaceGrotesk-Medium
+text=ACCELERATION
+align=0
+
+[element]
+mode=menus
+type=shape
+name=Acceleration step 1 off
+anchor=4
+x=-52.638
+y=52.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Acceleration step 1
+anchor=4
+x=-52.638
+y=52.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.a1
+
+[element]
+mode=menus
+type=shape
+name=Acceleration step 2 off
+anchor=4
+x=-29.834
+y=52.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Acceleration step 2
+anchor=4
+x=-29.834
+y=52.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.a2
+
+[element]
+mode=menus
+type=shape
+name=Acceleration step 3 off
+anchor=4
+x=-7.03
+y=52.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Acceleration step 3
+anchor=4
+x=-7.03
+y=52.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.a3
+
+[element]
+mode=menus
+type=shape
+name=Acceleration step 4 off
+anchor=4
+x=15.774
+y=52.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Acceleration step 4
+anchor=4
+x=15.774
+y=52.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.a4
+
+[element]
+mode=menus
+type=shape
+name=Acceleration step 5 off
+anchor=4
+x=38.578
+y=52.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Acceleration step 5
+anchor=4
+x=38.578
+y=52.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.a5
+
+[element]
+mode=menus
+type=shape
+name=Acceleration step 6 off
+anchor=4
+x=61.382
+y=52.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Acceleration step 6
+anchor=4
+x=61.382
+y=52.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.a6
+
+[element]
+mode=menus
+type=shape
+name=Acceleration step 7 off
+anchor=4
+x=84.186
+y=52.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Acceleration step 7
+anchor=4
+x=84.186
+y=52.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.a7
+
+[element]
+mode=menus
+type=shape
+name=Acceleration step 8 off
+anchor=4
+x=106.99
+y=52.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Acceleration step 8
+anchor=4
+x=106.99
+y=52.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.a8
+
+[element]
+mode=menus
+type=shape
+name=Acceleration step 9 off
+anchor=4
+x=129.794
+y=52.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Acceleration step 9
+anchor=4
+x=129.794
+y=52.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.a9
+
+[element]
+mode=menus
+type=shape
+name=Acceleration step 10 off
+anchor=4
+x=152.598
+y=52.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Acceleration step 10
+anchor=4
+x=152.598
+y=52.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.a10
+
+[element]
+mode=menus
+type=text
+name=Acceleration value
+anchor=4
+x=195
+y=52.5
+w=0
+h=32
+scale=0.375
+color=0.8471 1.0000 0.5451 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+font=IBMPlexMono-SemiBold
+text={players.sel.stata}
+align=2
+
+[element]
+mode=menus
+type=text
+name=Top Speed label
+anchor=4
+x=-195
+y=65.5
+w=0
+h=32
+scale=0.34375
+color=0.7490 0.8157 0.6745 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+font=SpaceGrotesk-Medium
+text=TOP SPEED
+align=0
+
+[element]
+mode=menus
+type=shape
+name=Top Speed step 1 off
+anchor=4
+x=-52.638
+y=65.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Top Speed step 1
+anchor=4
+x=-52.638
+y=65.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.t1
+
+[element]
+mode=menus
+type=shape
+name=Top Speed step 2 off
+anchor=4
+x=-29.834
+y=65.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Top Speed step 2
+anchor=4
+x=-29.834
+y=65.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.t2
+
+[element]
+mode=menus
+type=shape
+name=Top Speed step 3 off
+anchor=4
+x=-7.03
+y=65.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Top Speed step 3
+anchor=4
+x=-7.03
+y=65.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.t3
+
+[element]
+mode=menus
+type=shape
+name=Top Speed step 4 off
+anchor=4
+x=15.774
+y=65.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Top Speed step 4
+anchor=4
+x=15.774
+y=65.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.t4
+
+[element]
+mode=menus
+type=shape
+name=Top Speed step 5 off
+anchor=4
+x=38.578
+y=65.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Top Speed step 5
+anchor=4
+x=38.578
+y=65.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.t5
+
+[element]
+mode=menus
+type=shape
+name=Top Speed step 6 off
+anchor=4
+x=61.382
+y=65.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Top Speed step 6
+anchor=4
+x=61.382
+y=65.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.t6
+
+[element]
+mode=menus
+type=shape
+name=Top Speed step 7 off
+anchor=4
+x=84.186
+y=65.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Top Speed step 7
+anchor=4
+x=84.186
+y=65.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.t7
+
+[element]
+mode=menus
+type=shape
+name=Top Speed step 8 off
+anchor=4
+x=106.99
+y=65.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Top Speed step 8
+anchor=4
+x=106.99
+y=65.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.t8
+
+[element]
+mode=menus
+type=shape
+name=Top Speed step 9 off
+anchor=4
+x=129.794
+y=65.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Top Speed step 9
+anchor=4
+x=129.794
+y=65.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.t9
+
+[element]
+mode=menus
+type=shape
+name=Top Speed step 10 off
+anchor=4
+x=152.598
+y=65.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Top Speed step 10
+anchor=4
+x=152.598
+y=65.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.t10
+
+[element]
+mode=menus
+type=text
+name=Top Speed value
+anchor=4
+x=195
+y=65.5
+w=0
+h=32
+scale=0.375
+color=0.8471 1.0000 0.5451 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+font=IBMPlexMono-SemiBold
+text={players.sel.statt}
+align=2
+
+[element]
+mode=menus
+type=text
+name=Handling label
+anchor=4
+x=-195
+y=78.5
+w=0
+h=32
+scale=0.34375
+color=0.7490 0.8157 0.6745 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+font=SpaceGrotesk-Medium
+text=HANDLING
+align=0
+
+[element]
+mode=menus
+type=shape
+name=Handling step 1 off
+anchor=4
+x=-52.638
+y=78.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Handling step 1
+anchor=4
+x=-52.638
+y=78.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.h1
+
+[element]
+mode=menus
+type=shape
+name=Handling step 2 off
+anchor=4
+x=-29.834
+y=78.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Handling step 2
+anchor=4
+x=-29.834
+y=78.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.h2
+
+[element]
+mode=menus
+type=shape
+name=Handling step 3 off
+anchor=4
+x=-7.03
+y=78.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Handling step 3
+anchor=4
+x=-7.03
+y=78.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.h3
+
+[element]
+mode=menus
+type=shape
+name=Handling step 4 off
+anchor=4
+x=15.774
+y=78.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Handling step 4
+anchor=4
+x=15.774
+y=78.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.h4
+
+[element]
+mode=menus
+type=shape
+name=Handling step 5 off
+anchor=4
+x=38.578
+y=78.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Handling step 5
+anchor=4
+x=38.578
+y=78.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.h5
+
+[element]
+mode=menus
+type=shape
+name=Handling step 6 off
+anchor=4
+x=61.382
+y=78.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Handling step 6
+anchor=4
+x=61.382
+y=78.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.h6
+
+[element]
+mode=menus
+type=shape
+name=Handling step 7 off
+anchor=4
+x=84.186
+y=78.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Handling step 7
+anchor=4
+x=84.186
+y=78.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.h7
+
+[element]
+mode=menus
+type=shape
+name=Handling step 8 off
+anchor=4
+x=106.99
+y=78.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Handling step 8
+anchor=4
+x=106.99
+y=78.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.h8
+
+[element]
+mode=menus
+type=shape
+name=Handling step 9 off
+anchor=4
+x=129.794
+y=78.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Handling step 9
+anchor=4
+x=129.794
+y=78.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.h9
+
+[element]
+mode=menus
+type=shape
+name=Handling step 10 off
+anchor=4
+x=152.598
+y=78.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Handling step 10
+anchor=4
+x=152.598
+y=78.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.h10
+
+[element]
+mode=menus
+type=text
+name=Handling value
+anchor=4
+x=195
+y=78.5
+w=0
+h=32
+scale=0.375
+color=0.8471 1.0000 0.5451 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+font=IBMPlexMono-SemiBold
+text={players.sel.stath}
+align=2
+
+[element]
+mode=menus
+type=text
+name=Visual Rating label
+anchor=4
+x=-195
+y=91.5
+w=0
+h=32
+scale=0.34375
+color=0.7490 0.8157 0.6745 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+font=SpaceGrotesk-Medium
+text=VISUAL RATING
+align=0
+
+[element]
+mode=menus
+type=shape
+name=Visual Rating step 1 off
+anchor=4
+x=-52.638
+y=91.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Visual Rating step 1
+anchor=4
+x=-52.638
+y=91.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.v1
+
+[element]
+mode=menus
+type=shape
+name=Visual Rating step 2 off
+anchor=4
+x=-29.834
+y=91.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Visual Rating step 2
+anchor=4
+x=-29.834
+y=91.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.v2
+
+[element]
+mode=menus
+type=shape
+name=Visual Rating step 3 off
+anchor=4
+x=-7.03
+y=91.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Visual Rating step 3
+anchor=4
+x=-7.03
+y=91.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.v3
+
+[element]
+mode=menus
+type=shape
+name=Visual Rating step 4 off
+anchor=4
+x=15.774
+y=91.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Visual Rating step 4
+anchor=4
+x=15.774
+y=91.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.v4
+
+[element]
+mode=menus
+type=shape
+name=Visual Rating step 5 off
+anchor=4
+x=38.578
+y=91.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Visual Rating step 5
+anchor=4
+x=38.578
+y=91.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.v5
+
+[element]
+mode=menus
+type=shape
+name=Visual Rating step 6 off
+anchor=4
+x=61.382
+y=91.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Visual Rating step 6
+anchor=4
+x=61.382
+y=91.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.v6
+
+[element]
+mode=menus
+type=shape
+name=Visual Rating step 7 off
+anchor=4
+x=84.186
+y=91.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Visual Rating step 7
+anchor=4
+x=84.186
+y=91.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.v7
+
+[element]
+mode=menus
+type=shape
+name=Visual Rating step 8 off
+anchor=4
+x=106.99
+y=91.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Visual Rating step 8
+anchor=4
+x=106.99
+y=91.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.v8
+
+[element]
+mode=menus
+type=shape
+name=Visual Rating step 9 off
+anchor=4
+x=129.794
+y=91.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Visual Rating step 9
+anchor=4
+x=129.794
+y=91.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.v9
+
+[element]
+mode=menus
+type=shape
+name=Visual Rating step 10 off
+anchor=4
+x=152.598
+y=91.5
+w=20.804
+h=5
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Players player
+layer=-6
+shape=1.5 1.5 1.5 1.5 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Visual Rating step 10
+anchor=4
+x=152.598
+y=91.5
+w=20.804
+h=5
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+shape=1.5 1.5 1.5 1.5 0
+fill=0.8275 1.0000 0.4039 1
+showif=players.sel.v10
+
+[element]
+mode=menus
+type=text
+name=Visual Rating value
+anchor=4
+x=195
+y=91.5
+w=0
+h=32
+scale=0.375
+color=0.8471 1.0000 0.5451 1
+visible=1
+group=Phone/Large/Players player
+layer=-5
+font=IBMPlexMono-SemiBold
+text={players.sel.statv}
+align=2
 
 [element]
 mode=menus
@@ -1646,7 +3208,7 @@ type=text
 name=Note
 anchor=4
 x=-197
-y=121.5
+y=124.5
 w=0
 h=32
 scale=0.375

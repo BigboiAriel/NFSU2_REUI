@@ -593,7 +593,9 @@ def players_large():
     page(g, (428, 321), SPOT_LARGE, "phone.large.box", "Players")
 
 def player_large():
-    """A player's page (large): name, what they're doing, where; Set GPS / Clear GPS, Invite to party; the last result."""
+    """A player's page (large): name; what they're doing and where; Set GPS, Invite to party; their car as the lobby's
+    player card shows it (Career Stage, car + class, the class line, Acceleration / Top Speed / Handling / Visual
+    rating in 10 steps - the Living mod's carinfo.cpp); the last result."""
     g = "Phone/Large/Players player"
     large_chrome(g, "Players", "players", "Back", hint=False, nav=False)
     W = 428
@@ -602,22 +604,39 @@ def player_large():
     by = LY(51.8 + 12.8)
     shape(g, "Title bar", 0, by, w, 25.6, hexc("#1b2614"), hexc("#627b45"), 1, (4, 4, 4, 4), layer=-6)
     text(g, "Name", 0, by, "{players.sel.name}", SANS_B, 12.8, hexc("#e1ffa4"), align=1, layer=-5)
-    for i, (lab, tok) in enumerate((("Status", "{players.sel.status}"), ("Where", "{players.sel.where}"))):
-        y = LY(51.8 + 25.6 + 6 + 12.8 + i * 28.8)
-        shape(g, f"{lab} row", 0, y, w, 25.6, hexc("#151e10"), hexc("#3e5030"), 1, (4, 4, 4, 4), layer=-6)
-        text(g, f"{lab} label", x0 + 12.8, y, lab + ":", SANS_M, 11.2, hexc("#edf4e2"), layer=-5)
-        text(g, f"{lab} value", x0 + w - 6.4, y, tok, SANS_B, 11.2, hexc("#d8ff8b"), align=2, layer=-5)
+    cy = LY(81 + 11)
+    shape(g, "Card", 0, cy, w, 22, hexc("#151e10"), hexc("#3e5030"), 1, (4, 4, 4, 4), layer=-6)
+    text(g, "Card text", x0 + 10, cy, "{players.sel.card}", SANS_M, 10.4, hexc("#edf4e2"), layer=-5)
+    # Set GPS / Invite to party: label left, what it does on the right
     gg = g + "/Actions"
-    top = LY(51.8 + 25.6 + 6 + 2 * 28.8 + 8)
-    bh, gap = 34, 6
-    cy = top + bh / 2
-    shape(gg, "Box", 0, cy, w, bh, hexc("#151e10"), hexc("#79934f"), 1, (4, 4, 4, 4))
-    shape(gg, "Box (selected)", 0, cy, w, bh, hexc("#34451f"), hexc("#dfff8b"), 1.5, (4, 4, 4, 4), selonly=1)
-    text(gg, "Action", x0 + 12, cy - 6, "{item}", SANS_B, 12, TXT, role="label")
-    text(gg, "What", x0 + 12, cy + 7, "{item.desc}", SANS_M, 9.6, SUB)
-    icon(gg, "Chevron", x0 + w - 12, cy, 12, "chevron", hexc("#c4f677"))
+    top = LY(107)
+    bh, gap = 24, 4
+    ay = top + bh / 2
+    shape(gg, "Box", 0, ay, w, bh, hexc("#151e10"), hexc("#79934f"), 1, (4, 4, 4, 4))
+    shape(gg, "Box (selected)", 0, ay, w, bh, hexc("#34451f"), hexc("#dfff8b"), 1.5, (4, 4, 4, 4), selonly=1)
+    text(gg, "Action", x0 + 12, ay, "{item}", SANS_B, 11.2, TXT, role="label")
+    text(gg, "What", x0 + w - 24, ay, "{item.desc}", SANS_M, 9.2, SUB, align=2)
+    icon(gg, "Chevron", x0 + w - 11, ay, 10, "chevron", hexc("#c4f677"))
     grid(gg, "list:players.actions", 1, 2, w, 2 * bh + gap, x0, top, w, bh, spy=gap)
-    text(g, "Note", x0, LY(282), "{players.sel.note}", MONO, 9.6, SUB, layer=-5)
+    # their car
+    y = LY(168)
+    text(g, "Career", x0 + 2, y, "{players.sel.career}", SANS_M, 9.6, SUB, layer=-5)
+    shape(g, "Car divider", 0, LY(176), w, 1, hexc("#2b3624"), layer=-6)
+    y = LY(186)
+    text(g, "Car", x0 + 2, y, "{players.sel.car}", SANS_B, 11.2, TXT, layer=-5)
+    text(g, "Car class", x0 + w - 2, y, "{players.sel.carclass}", MONO, 10.4, hexc("#d8ff8b"), align=2, layer=-5)
+    text(g, "Class line", x0 + 2, LY(199), "{players.sel.classline}", SANS_M, 8.8, SUB, layer=-5)
+    tx, tw = x0 + w * 0.34, w * 0.66 - 34
+    for i, (lab, k) in enumerate((("ACCELERATION", "a"), ("TOP SPEED", "t"), ("HANDLING", "h"), ("VISUAL RATING", "v"))):
+        y = LY(213 + i * 13)
+        text(g, f"{lab.title()} label", x0 + 2, y, lab, SANS_M, 8.8, SUB, layer=-5)
+        sw = (tw - 9 * 2) / 10
+        for s_ in range(10):
+            sx = tx + s_ * (sw + 2) + sw / 2
+            shape(g, f"{lab.title()} step {s_ + 1} off", sx, y, sw, 5, hexc("#2b3624"), r=(1.5, 1.5, 1.5, 1.5), layer=-6)
+            shape(g, f"{lab.title()} step {s_ + 1}", sx, y, sw, 5, hexc("#d3ff67"), r=(1.5, 1.5, 1.5, 1.5), layer=-5, showif=f"players.sel.{k}{s_ + 1}")
+        text(g, f"{lab.title()} value", x0 + w - 2, y, "{players.sel.stat" + k + "}", MONO, 9.6, hexc("#d8ff8b"), align=2, layer=-5)
+    text(g, "Note", x0, LY(285), "{players.sel.note}", MONO, 9.6, SUB, layer=-5)
     large_nav_ab(g)
     page(g, (428, 321), SPOT_LARGE, "phone.large.box", "{players.sel.name}")
 
