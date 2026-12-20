@@ -2607,6 +2607,8 @@ static void AddPrefab(const std::string& name) {
     g_prefabMsg = "added \"" + name + "\" as " + top + (menus ? " (with " + std::to_string(menus) + " grid / page settings)" : "");
 }
 
+static bool ImportPages(const std::string& path, int* pages = nullptr);
+static bool HasPagesUnder(const std::string& g);
 void Init(const std::string& gameDir, const std::string& layoutPath, void (*log)(const char*)) {
     g_dir = gameDir; g_layoutPath = layoutPath; g_log = log;
     std::string data = dataDir.empty() ? g_dir + "\\REUI\\" : dataDir;   // REUI's own folder (NFSU2: in the game's root)
@@ -2626,6 +2628,12 @@ void Init(const std::string& gameDir, const std::string& layoutPath, void (*log)
         std::string p = g_dir + "\\scripts\\NFSU2Multiplayer_overlay.txt";
         if (GetFileAttributesA(p.c_str()) != INVALID_FILE_ATTRIBUTES && LoadFile(p, -1, true))
             Log("ui editor: no HUD layouts here yet - using %s (Save to keep them in this workspace)", p.c_str());
+    }
+    // no phone pages yet: REUI\phone_layout.txt (the Bayview Mobile pages, games/nfsu2/phone) comes in the same way
+    if (!menuMode && !HasPagesUnder("Phone")) {
+        std::string p = data + "phone_layout.txt"; int n = 0;
+        if (GetFileAttributesA(p.c_str()) != INVALID_FILE_ATTRIBUTES && ImportPages(p, &n))
+            Log("ui editor: no phone pages here yet - added %d from %s (Save to keep them in this workspace)", n, p.c_str());
     }
     // the overlay needs the index to draw: scan in the background if there's anything to show
     bool any = false; for (auto& l : g_layout) any |= !l.empty();
@@ -2672,6 +2680,30 @@ static void Undo(); static void Redo(); static void UndoCommit(bool evenIfBusy);
 static size_t UndoCount(); static size_t RedoCount();
 #include "uied_pui.inc"
 #include "uied_menu.inc"
+
+// ---- importing pages from another layout file (2026-12-20): its [page]s, their elements and widgets come in, and any
+// pages of the same names here (with everything in them) go first, so importing a newer file updates them
+static bool HasPagesUnder(const std::string& g) { for (auto& p : g_pages) if (InGroup(p.group, g)) return true; return false; }
+static bool ImportPages(const std::string& path, int* pages) {
+    FILE* f = fopen(path.c_str(), "r"); if (!f) return false;
+    std::vector<std::string> groups; char line[2048]; bool inPage = false;
+    while (fgets(line, sizeof line, f)) {
+        std::string s = line; while (!s.empty() && (s.back() == '\n' || s.back() == '\r')) s.pop_back();
+        if (!s.empty() && s[0] == '[') { inPage = s == "[page]"; continue; }
+        if (inPage && s.compare(0, 6, "group=") == 0) groups.push_back(Unesc(s.substr(6)));
+    }
+    fclose(f);
+    if (groups.empty()) return false;   // no pages in it: not a pages file
+    for (auto& g : groups) {
+        auto& l = MenuElems();
+        l.erase(std::remove_if(l.begin(), l.end(), [&](const Elem& e) { return InGroup(e.group, g); }), l.end());
+        MenuForget(g);
+    }
+    if (!LoadFile(path, -1, true)) return false;
+    if (pages) *pages = (int)groups.size();
+    return true;
+}
+int ImportPagesFile(const std::string& path) { int n = 0; return ImportPages(path, &n) ? n : -1; }
 #include "uied_links.inc"
 #include "uied_anim.inc"
 
@@ -3573,6 +3605,18 @@ static void PanelBody() {
         if (g_nowMode >= 0 && g_nowMode < NumModes() && g_nowMode != g_editMode) { ImGui::SameLine(); if (ImGui::SmallButton("edit the current mode's layout")) { g_editMode = g_nowMode; g_sel = -1; } }
     }
     // (Menus: "Import UniPad's menus file" and the old "menu page" hint are gone - menus live in REUI now)
+    if (IsMenus(g_editMode)) {
+        static char importPath[260] = "phone_layout.txt";
+        if (ImGui::Button("Import pages")) {
+            std::string p = importPath;
+            if (p.find(':') == std::string::npos && (p.empty() || (p[0] != '\\' && p[0] != '/'))) p = (dataDir.empty() ? g_dir + "\\REUI\\" : dataDir) + p;   // (plain names: in REUI\\)
+            int n = 0;
+            if (ImportPages(p, &n)) { g_dirty = true; Log("ui editor: imported %d pages from %s", n, p.c_str()); g_prefabMsg = "imported " + std::to_string(n) + " pages (Save to keep them)"; }
+            else { Log("ui editor: couldn't import pages from %s", p.c_str()); g_prefabMsg = "couldn't import pages from " + p; }
+        }
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("Adds the pages in this layout file (a name alone: in the REUI folder), with their pieces and widgets.\nPages here with the same names are replaced, so a newer file updates them.");
+        ImGui::SameLine(); ImGui::SetNextItemWidth(220); ImGui::InputText("##importpages", importPath, sizeof importPath);
+    }
     if (nfsu2Tools && !IsMenus(g_editMode)) {
         if (ImGui::Button("Import the multiplayer mod's overlay")) {
             std::string p = g_dir + "\\scripts\\NFSU2Multiplayer_overlay.txt";
