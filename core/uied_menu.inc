@@ -425,6 +425,8 @@ static std::vector<GItem> GridItemsAll(const Widget& w) {
                 if (tokens(k + ".on", o) && !o.empty()) it.on = o != "0";
                 if (tokens(k + ".locked", o) && !o.empty()) it.locked = o != "0";
                 tokens(k + ".action", it.action);
+                if (it.action.compare(0, 7, "page:~/") == 0)   // (a page beside the grid's own: the phone's Phone/Large/x and Phone/Compact/x share their lists)
+                    it.action = "page:" + GroupParent(OwnerPage(w.group)) + it.action.substr(6);
             }
             if (it.action.empty()) it.action = w.action;   // (the grid's own: a host command, {tile} the item picked)
             v.push_back(it);

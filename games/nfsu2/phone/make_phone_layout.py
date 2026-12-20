@@ -182,7 +182,121 @@ def mini_main_menu():
                           f"grid=3 2 {gw:g} {2 * ch + gap:g} {x0:g} {top_g:g} {cw:g} {ch:g} 1 0 0 0 {gap:g} {gap:g} 0 0", "num=0 1 0.05 0"]))
     page(g, (428, 321), SPOT_MINI, "phone.mini.box", "Main Menu", sel=c((35, 55, 13)))
 
+# ---- the large screen (428 x 321, framed into SPOT_LARGE): measured from the prototype's gameplay preview (1600 x 1200
+# on a 2560 x 1440 screen); X / Y below are the prototype's pixels from the screen's top left
+def LX(x): return x - 214
+def LY(y): return y - 160.5
+BG_L = hexc("#162211")
+def large_chrome(g, title, title_icon, right_label, hint=True):
+    """The large app screen: case, status bar (BAYVIEW, icon + title, HOLD [D-pad Up] COMPACT, battery), A / B nav bar."""
+    W, H = 428, 321
+    shape(g, "Case", 0, 0, W + 6, H + 6, hexc("#0e100d"), hexc("#2e3a26"), 1, (8, 8, 8, 8), layer=-10)
+    shape(g, "Screen", 0, 0, W, H, BG_L, r=(4, 4, 4, 4), layer=-9)
+    shape(g, "Status bar", 0, LY(22.7), W, 45.4, hexc("#121c0e"), r=(4, 4, 0, 0), layer=-8)
+    shape(g, "Status bar line", 0, LY(45.4), W, 1, c((184, 237, 114), 0.35), layer=-8)
+    for i, hgt in enumerate((6, 9, 12, 15)):
+        shape(g, f"Signal {i + 1}", LX(19.7 + i * 5), LY(29.6 - hgt / 2), 3.5, hgt, c((199, 251, 134)), layer=-7)
+    text(g, "Carrier", LX(41.5), LY(22.4), "BAYVIEW", MONO, 12.7, hexc("#efffdb"), layer=-7)
+    icon(g, "Title icon", LX(162), LY(22.4), 13, title_icon, hexc("#cef687"), layer=-7)
+    text(g, "Title", LX(174), LY(22.4), title, MONO, 12.6, hexc("#efffdb"), layer=-7)
+    if hint:
+        hc = c((202, 238, 167), 0.5)
+        text(g, "Hint hold", LX(320), LY(22.4), "HOLD", MONO, 7.7, hc, layer=-7)
+        icon(g, "Hint icon", LX(345), LY(22.4), 10, "DPadUp", c((255, 255, 255), 0.6), layer=-7)
+        text(g, "Hint compact", LX(353), LY(22.4), "COMPACT", MONO, 7.7, hc, layer=-7)
+    shape(g, "Battery", LX(401.7), LY(22.4), 19, 9.5, hexc("#caeea7", 0), hexc("#caeea7"), 1, (2, 2, 2, 2), layer=-7)
+    shape(g, "Battery level", LX(400), LY(22.4), 13, 5.5, hexc("#caeea7"), r=(1, 1, 1, 1), layer=-7)
+    shape(g, "Battery tip", LX(412.5), LY(22.4), 2, 3.5, hexc("#caeea7"), layer=-7)
+    # nav bar: (A) Select  ◇  (B) Back
+    shape(g, "Nav bar", 0, LY(309), W, 24, hexc("#111a0d"), r=(0, 0, 4, 4), layer=-8)
+    shape(g, "Nav bar line", 0, LY(297), W, 1, c((184, 237, 114), 0.35), layer=-8)
+    icon(g, "A icon", LX(21.3), LY(309), 18, "A", layer=-7)
+    text(g, "Select", LX(35), LY(309), "Select", MONO, 11.8, hexc("#efffdb"), layer=-7)
+    shape(g, "Diamond", 0, LY(309), 6, 6, hexc("#bce889", 0), hexc("#bce889"), 1, rot=45, layer=-7)
+    text(g, "Back", LX(414), LY(309), right_label, MONO, 11.8, hexc("#efffdb"), align=2, layer=-7)
+    icon(g, "B icon", LX(414) - len(right_label) * 7.1 - 12, LY(309), 18, "B", layer=-7)
+
+def walkie_large_home():
+    g = "Phone/Large/Walkie Talkie"
+    large_chrome(g, "Walkie Talkie", "walkie-talkie", "Back")
+    gg = g + "/Channels"
+    x0, cw, ch, pitch = LX(18.5), 390.5, 49, 55.5
+    top = LY(55)
+    cy = top + ch / 2
+    shape(gg, "Box", x0 + cw / 2, cy, cw, ch, hexc("#151e10"), hexc("#79934f"), 1, (4, 4, 4, 4))
+    shape(gg, "Box (selected)", x0 + cw / 2, cy, cw, ch, hexc("#34451f"), hexc("#dfff8b"), 1.5, (4, 4, 4, 4), selonly=1)
+    shape(gg, "Icon square", x0 + 27.5, cy, 35, 35, c((0, 0, 0), 0.3), r=(4, 4, 4, 4))
+    icon(gg, "Icon", x0 + 27.5, cy, 20, "waves", hexc("#d3ff67"), role="icon")
+    text(gg, "Name", LX(72.8), cy - 8.5, "{item}", SANS_B, 15.9, TXT, role="label")
+    text(gg, "Description", LX(72.8), cy + 9.5, "{item.desc}", SANS_M, 12.4, SUB)
+    icon(gg, "Chevron", LX(391.6), cy, 13, "chevron", hexc("#c4f677"))
+    grid(gg, "list:walkie.home", 1, 4, cw, 3 * pitch + ch, x0, top, cw, ch, spy=pitch - ch)
+    page(g, (428, 321), SPOT_LARGE, "phone.large.box", "Walkie Talkie")
+
+def walkie_large_channel():
+    """A channel, large: title, info line, You, the players (mic, name, distance, volume bar / state), Mute / Leave, tip."""
+    g = "Phone/Large/Walkie Talkie channel"
+    large_chrome(g, "{walkie.channel}", "walkie-talkie", "Back")
+    W = 428
+    line = hexc("#2b3624")
+    text(g, "Channel", LX(18.5), LY(54.3), "{walkie.channel}", SANS_B, 11.5, hexc("#d8ff8b"), layer=-5)
+    shape(g, "Channel line", 0, LY(69), W, 1, line, layer=-5)
+    text(g, "Info", LX(18.5), LY(78.4), "{walkie.info.large}", MONO, 9, SUB, layer=-5)
+    shape(g, "Info line", 0, LY(88), W, 1, line, layer=-5)
+    rh = 19.4
+    def cols(gr, cy, layer=0):
+        shape(gr, "Column line 1", LX(246.5), cy, 1, rh * 0.7, line, layer=layer)
+        shape(gr, "Column line 2", LX(339.5), cy, 1, rh * 0.7, line, layer=layer)
+    # You (not a list item: it can't be picked)
+    yc = LY(88 + rh / 2)
+    icon(g, "You mic", LX(23.5), yc, 11, "mic", hexc("#6f8a4f"), layer=-5)
+    text(g, "You", LX(36.4), yc, "You", SANS_B, 9.7, hexc("#e1ffa4"), layer=-5)
+    text(g, "You dash", LX(254), yc, "-", MONO, 9, SUB, layer=-5)
+    text(g, "You listen", LX(409.5), yc, "LISTEN", MONO, 8.9, hexc("#9fbd73"), align=2, layer=-5, showif="!walkie.muted")
+    text(g, "You muted", LX(409.5), yc, "MUTED", MONO, 8.9, hexc("#ffaaa2"), align=2, layer=-5, showif="walkie.muted")
+    cols(g, yc, -5)
+    shape(g, "You line", 0, LY(88 + rh), W, 1, line, layer=-5)
+    # the players: the mod's list walkie.players (name, .dist, .bar1-.bar10 or .state, .far)
+    gg = g + "/Players"
+    top = LY(88 + rh)
+    rows = 5
+    cy = top + rh / 2
+    shape(gg, "Row (selected)", 0, cy, W + 2, rh - 1, hexc("#34451f"), hexc("#dfff8b"), 1, selonly=1)
+    shape(gg, "Row line", 0, top + rh - 0.5, W, 1, line)
+    icon(gg, "Mic", LX(23.5), cy, 11, "mic", hexc("#6f8a4f"), role="icon")
+    text(gg, "Name", LX(36.4), cy, "{item}", SANS_M, 9.7, TXT, role="label", showif="!item.far")
+    text(gg, "Name far", LX(36.4), cy, "{item}", SANS_M, 9.7, c((237, 255, 218), 0.55), showif="item.far")
+    text(gg, "Name (selected)", LX(36.4), cy, "{item}", SANS_B, 9.7, hexc("#e1ffa4"), selonly=1, layer=1)
+    cols(gg, cy)
+    text(gg, "Distance", LX(254), cy, "{item.dist}", MONO, 9.1, SUB)
+    text(gg, "State", LX(409.5), cy, "{item.state}", MONO, 8.9, SUB, align=2)
+    bx, bw = LX(346), 63
+    shape(gg, "Bar track", bx + bw / 2, cy, bw, 4, hexc("#0b1208"), r=(2, 2, 2, 2), showif="item.bar")
+    for k in range(1, 11):
+        fw = max(bw * 0.06, bw * k / 10)
+        shape(gg, f"Bar {k}", bx + fw / 2, cy, fw, 4, hexc("#d3ff67"), r=(2, 2, 2, 2), showif=f"item.bar{k}")
+    grid(gg, "list:walkie.players", 1, rows, W, rows * rh, -W / 2, top, W, rh)
+    # Mute / Leave (the list walkie.buttons, as on the compact page)
+    gb = g + "/Buttons"
+    by, bh, bw2 = LY(228.2), 24.4, 78
+    bx2 = LX(18.5) + bw2 / 2
+    shape(gb, "Button", bx2, by, bw2, bh, hexc("#151e10"), hexc("#79934f"), 1, (4, 4, 4, 4), showif="!item.red")
+    shape(gb, "Button red", bx2, by, bw2, bh, hexc("#1e1310"), hexc("#9c5a52"), 1, (4, 4, 4, 4), showif="item.red")
+    shape(gb, "Button (selected)", bx2, by, bw2, bh, hexc("#34451f"), hexc("#dfff8b"), 1.5, (4, 4, 4, 4), selonly=1, showif="!item.red")
+    shape(gb, "Button red (selected)", bx2, by, bw2, bh, hexc("#4a1f1a"), hexc("#ff8a80"), 1.5, (4, 4, 4, 4), selonly=1, showif="item.red")
+    icon(gb, "Mute icon", bx2 - 17, by, 11, "mic", showif="!item.red")
+    text(gb, "Label", bx2 + 6, by, "{item}", SANS_B, 11, TXT, align=1, role="label", showif="!item.red")
+    text(gb, "Label red", bx2, by, "{item}", SANS_B, 11.5, hexc("#ffaaa2"), align=1, showif="item.red")
+    grid(gb, "list:walkie.buttons", 2, 1, 2 * bw2 + 5, bh + 2, LX(18.5), by - bh / 2 - 1, bw2 + 5, bh + 2)
+    # the tip above the nav bar
+    shape(g, "Tip band", 0, LY(284.35), W, 25.3, hexc("#10190d"), layer=-6)
+    shape(g, "Tip line", 0, LY(271.7), W, 1, line, layer=-5)
+    text(g, "Tip", LX(18.5), LY(283.5), "{walkie.tip}", SANS_M, 9.7, hexc("#dfe9d0"), layer=-5)
+    page(g, (428, 321), SPOT_LARGE, "phone.large.box", "{walkie.channel}")
+
 walkie_compact_home()
+walkie_large_home()
+walkie_large_channel()
 walkie_compact_channel()
 mini_main_menu()
 out = sys.argv[1] if len(sys.argv) > 1 else "phone_layout.txt"

@@ -564,6 +564,1756 @@ name=Case
 anchor=4
 x=0
 y=0
+w=434
+h=327
+scale=1
+color=0.1804 0.2275 0.1490 1
+visible=1
+group=Phone/Large/Walkie Talkie
+layer=-10
+shape=8 8 8 8 1
+fill=0.0549 0.0627 0.0510 1
+
+[element]
+mode=menus
+type=shape
+name=Screen
+anchor=4
+x=0
+y=0
+w=428
+h=321
+scale=1
+color=0.0863 0.1333 0.0667 1
+visible=1
+group=Phone/Large/Walkie Talkie
+layer=-9
+shape=4 4 4 4 0
+fill=0.0863 0.1333 0.0667 1
+
+[element]
+mode=menus
+type=shape
+name=Status bar
+anchor=4
+x=0
+y=-137.8
+w=428
+h=45.4
+scale=1
+color=0.0706 0.1098 0.0549 1
+visible=1
+group=Phone/Large/Walkie Talkie
+layer=-8
+shape=4 4 0 0 0
+fill=0.0706 0.1098 0.0549 1
+
+[element]
+mode=menus
+type=shape
+name=Status bar line
+anchor=4
+x=0
+y=-115.1
+w=428
+h=1
+scale=1
+color=0.7216 0.9294 0.4471 0.35
+visible=1
+group=Phone/Large/Walkie Talkie
+layer=-8
+shape=0 0 0 0 0
+fill=0.7216 0.9294 0.4471 0.35
+
+[element]
+mode=menus
+type=shape
+name=Signal 1
+anchor=4
+x=-194.3
+y=-133.9
+w=3.5
+h=6
+scale=1
+color=0.7804 0.9843 0.5255 1
+visible=1
+group=Phone/Large/Walkie Talkie
+layer=-7
+shape=0 0 0 0 0
+fill=0.7804 0.9843 0.5255 1
+
+[element]
+mode=menus
+type=shape
+name=Signal 2
+anchor=4
+x=-189.3
+y=-135.4
+w=3.5
+h=9
+scale=1
+color=0.7804 0.9843 0.5255 1
+visible=1
+group=Phone/Large/Walkie Talkie
+layer=-7
+shape=0 0 0 0 0
+fill=0.7804 0.9843 0.5255 1
+
+[element]
+mode=menus
+type=shape
+name=Signal 3
+anchor=4
+x=-184.3
+y=-136.9
+w=3.5
+h=12
+scale=1
+color=0.7804 0.9843 0.5255 1
+visible=1
+group=Phone/Large/Walkie Talkie
+layer=-7
+shape=0 0 0 0 0
+fill=0.7804 0.9843 0.5255 1
+
+[element]
+mode=menus
+type=shape
+name=Signal 4
+anchor=4
+x=-179.3
+y=-138.4
+w=3.5
+h=15
+scale=1
+color=0.7804 0.9843 0.5255 1
+visible=1
+group=Phone/Large/Walkie Talkie
+layer=-7
+shape=0 0 0 0 0
+fill=0.7804 0.9843 0.5255 1
+
+[element]
+mode=menus
+type=text
+name=Carrier
+anchor=4
+x=-172.5
+y=-138.1
+w=0
+h=32
+scale=0.496094
+color=0.9373 1.0000 0.8588 1
+visible=1
+group=Phone/Large/Walkie Talkie
+layer=-7
+font=IBMPlexMono-SemiBold
+text=BAYVIEW
+align=0
+
+[element]
+mode=menus
+type=image
+name=Title icon
+anchor=4
+x=-52
+y=-138.1
+w=13
+h=13
+scale=1
+color=0.8078 0.9647 0.5294 1
+visible=1
+group=Phone/Large/Walkie Talkie
+layer=-7
+texture=vec:phone/walkie-talkie
+pack=
+uv=0 0 1 1
+
+[element]
+mode=menus
+type=text
+name=Title
+anchor=4
+x=-40
+y=-138.1
+w=0
+h=32
+scale=0.492188
+color=0.9373 1.0000 0.8588 1
+visible=1
+group=Phone/Large/Walkie Talkie
+layer=-7
+font=IBMPlexMono-SemiBold
+text=Walkie Talkie
+align=0
+
+[element]
+mode=menus
+type=text
+name=Hint hold
+anchor=4
+x=106
+y=-138.1
+w=0
+h=32
+scale=0.300781
+color=0.7922 0.9333 0.6549 0.5
+visible=1
+group=Phone/Large/Walkie Talkie
+layer=-7
+font=IBMPlexMono-SemiBold
+text=HOLD
+align=0
+
+[element]
+mode=menus
+type=image
+name=Hint icon
+anchor=4
+x=131
+y=-138.1
+w=10
+h=10
+scale=1
+color=1.0000 1.0000 1.0000 0.6
+visible=1
+group=Phone/Large/Walkie Talkie
+layer=-7
+texture=vec:phone/DPadUp
+pack=
+uv=0 0 1 1
+
+[element]
+mode=menus
+type=text
+name=Hint compact
+anchor=4
+x=139
+y=-138.1
+w=0
+h=32
+scale=0.300781
+color=0.7922 0.9333 0.6549 0.5
+visible=1
+group=Phone/Large/Walkie Talkie
+layer=-7
+font=IBMPlexMono-SemiBold
+text=COMPACT
+align=0
+
+[element]
+mode=menus
+type=shape
+name=Battery
+anchor=4
+x=187.7
+y=-138.1
+w=19
+h=9.5
+scale=1
+color=0.7922 0.9333 0.6549 1
+visible=1
+group=Phone/Large/Walkie Talkie
+layer=-7
+shape=2 2 2 2 1
+fill=0.7922 0.9333 0.6549 0
+
+[element]
+mode=menus
+type=shape
+name=Battery level
+anchor=4
+x=186
+y=-138.1
+w=13
+h=5.5
+scale=1
+color=0.7922 0.9333 0.6549 1
+visible=1
+group=Phone/Large/Walkie Talkie
+layer=-7
+shape=1 1 1 1 0
+fill=0.7922 0.9333 0.6549 1
+
+[element]
+mode=menus
+type=shape
+name=Battery tip
+anchor=4
+x=198.5
+y=-138.1
+w=2
+h=3.5
+scale=1
+color=0.7922 0.9333 0.6549 1
+visible=1
+group=Phone/Large/Walkie Talkie
+layer=-7
+shape=0 0 0 0 0
+fill=0.7922 0.9333 0.6549 1
+
+[element]
+mode=menus
+type=shape
+name=Nav bar
+anchor=4
+x=0
+y=148.5
+w=428
+h=24
+scale=1
+color=0.0667 0.1020 0.0510 1
+visible=1
+group=Phone/Large/Walkie Talkie
+layer=-8
+shape=0 0 4 4 0
+fill=0.0667 0.1020 0.0510 1
+
+[element]
+mode=menus
+type=shape
+name=Nav bar line
+anchor=4
+x=0
+y=136.5
+w=428
+h=1
+scale=1
+color=0.7216 0.9294 0.4471 0.35
+visible=1
+group=Phone/Large/Walkie Talkie
+layer=-8
+shape=0 0 0 0 0
+fill=0.7216 0.9294 0.4471 0.35
+
+[element]
+mode=menus
+type=image
+name=A icon
+anchor=4
+x=-192.7
+y=148.5
+w=18
+h=18
+scale=1
+color=1 1 1 1
+visible=1
+group=Phone/Large/Walkie Talkie
+layer=-7
+texture=vec:phone/A
+pack=
+uv=0 0 1 1
+
+[element]
+mode=menus
+type=text
+name=Select
+anchor=4
+x=-179
+y=148.5
+w=0
+h=32
+scale=0.460938
+color=0.9373 1.0000 0.8588 1
+visible=1
+group=Phone/Large/Walkie Talkie
+layer=-7
+font=IBMPlexMono-SemiBold
+text=Select
+align=0
+
+[element]
+mode=menus
+type=shape
+name=Diamond
+anchor=4
+x=0
+y=148.5
+w=6
+h=6
+scale=1
+color=0.7373 0.9098 0.5373 1
+visible=1
+group=Phone/Large/Walkie Talkie
+layer=-7
+shape=0 0 0 0 1
+fill=0.7373 0.9098 0.5373 0
+rot=45
+
+[element]
+mode=menus
+type=text
+name=Back
+anchor=4
+x=200
+y=148.5
+w=0
+h=32
+scale=0.460938
+color=0.9373 1.0000 0.8588 1
+visible=1
+group=Phone/Large/Walkie Talkie
+layer=-7
+font=IBMPlexMono-SemiBold
+text=Back
+align=2
+
+[element]
+mode=menus
+type=image
+name=B icon
+anchor=4
+x=159.6
+y=148.5
+w=18
+h=18
+scale=1
+color=1 1 1 1
+visible=1
+group=Phone/Large/Walkie Talkie
+layer=-7
+texture=vec:phone/B
+pack=
+uv=0 0 1 1
+
+[element]
+mode=menus
+type=shape
+name=Box
+anchor=4
+x=-0.25
+y=-81
+w=390.5
+h=49
+scale=1
+color=0.4745 0.5765 0.3098 1
+visible=1
+group=Phone/Large/Walkie Talkie/Channels
+shape=4 4 4 4 1
+fill=0.0824 0.1176 0.0627 1
+
+[element]
+mode=menus
+type=shape
+name=Box (selected)
+anchor=4
+x=-0.25
+y=-81
+w=390.5
+h=49
+scale=1
+color=0.8745 1.0000 0.5451 1
+visible=1
+group=Phone/Large/Walkie Talkie/Channels
+shape=4 4 4 4 1.5
+fill=0.2039 0.2706 0.1216 1
+selonly=1
+
+[element]
+mode=menus
+type=shape
+name=Icon square
+anchor=4
+x=-168
+y=-81
+w=35
+h=35
+scale=1
+color=0.0000 0.0000 0.0000 0.3
+visible=1
+group=Phone/Large/Walkie Talkie/Channels
+shape=4 4 4 4 0
+fill=0.0000 0.0000 0.0000 0.3
+
+[element]
+mode=menus
+type=image
+name=Icon
+anchor=4
+x=-168
+y=-81
+w=20
+h=20
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Walkie Talkie/Channels
+texture=vec:phone/waves
+pack=
+uv=0 0 1 1
+role=icon
+
+[element]
+mode=menus
+type=text
+name=Name
+anchor=4
+x=-141.2
+y=-89.5
+w=0
+h=32
+scale=0.621094
+color=0.9294 1.0000 0.8549 1
+visible=1
+group=Phone/Large/Walkie Talkie/Channels
+font=SpaceGrotesk-Bold
+text={item}
+align=0
+role=label
+
+[element]
+mode=menus
+type=text
+name=Description
+anchor=4
+x=-141.2
+y=-71.5
+w=0
+h=32
+scale=0.484375
+color=0.7490 0.8157 0.6745 1
+visible=1
+group=Phone/Large/Walkie Talkie/Channels
+font=SpaceGrotesk-Medium
+text={item.desc}
+align=0
+
+[element]
+mode=menus
+type=image
+name=Chevron
+anchor=4
+x=177.6
+y=-81
+w=13
+h=13
+scale=1
+color=0.7686 0.9647 0.4667 1
+visible=1
+group=Phone/Large/Walkie Talkie/Channels
+texture=vec:phone/chevron
+pack=
+uv=0 0 1 1
+
+[widget]
+group=Phone/Large/Walkie Talkie/Channels
+type=grid
+bind=list:walkie.home
+grid=1 4 390.5 215.5 -195.5 -105.5 390.5 49 1 0 0 0 0 6.5 0 0
+num=0 1 0.05 0
+
+[page]
+group=Phone/Large/Walkie Talkie
+start=0
+selcolor=0 1 1 1 1
+dedicated=1
+title=Walkie Talkie
+frame=0 0 428 321
+frameto=0 0 533.333 400
+frameclip=1
+frametoken=phone.large.box
+
+[element]
+mode=menus
+type=shape
+name=Case
+anchor=4
+x=0
+y=0
+w=434
+h=327
+scale=1
+color=0.1804 0.2275 0.1490 1
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-10
+shape=8 8 8 8 1
+fill=0.0549 0.0627 0.0510 1
+
+[element]
+mode=menus
+type=shape
+name=Screen
+anchor=4
+x=0
+y=0
+w=428
+h=321
+scale=1
+color=0.0863 0.1333 0.0667 1
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-9
+shape=4 4 4 4 0
+fill=0.0863 0.1333 0.0667 1
+
+[element]
+mode=menus
+type=shape
+name=Status bar
+anchor=4
+x=0
+y=-137.8
+w=428
+h=45.4
+scale=1
+color=0.0706 0.1098 0.0549 1
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-8
+shape=4 4 0 0 0
+fill=0.0706 0.1098 0.0549 1
+
+[element]
+mode=menus
+type=shape
+name=Status bar line
+anchor=4
+x=0
+y=-115.1
+w=428
+h=1
+scale=1
+color=0.7216 0.9294 0.4471 0.35
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-8
+shape=0 0 0 0 0
+fill=0.7216 0.9294 0.4471 0.35
+
+[element]
+mode=menus
+type=shape
+name=Signal 1
+anchor=4
+x=-194.3
+y=-133.9
+w=3.5
+h=6
+scale=1
+color=0.7804 0.9843 0.5255 1
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-7
+shape=0 0 0 0 0
+fill=0.7804 0.9843 0.5255 1
+
+[element]
+mode=menus
+type=shape
+name=Signal 2
+anchor=4
+x=-189.3
+y=-135.4
+w=3.5
+h=9
+scale=1
+color=0.7804 0.9843 0.5255 1
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-7
+shape=0 0 0 0 0
+fill=0.7804 0.9843 0.5255 1
+
+[element]
+mode=menus
+type=shape
+name=Signal 3
+anchor=4
+x=-184.3
+y=-136.9
+w=3.5
+h=12
+scale=1
+color=0.7804 0.9843 0.5255 1
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-7
+shape=0 0 0 0 0
+fill=0.7804 0.9843 0.5255 1
+
+[element]
+mode=menus
+type=shape
+name=Signal 4
+anchor=4
+x=-179.3
+y=-138.4
+w=3.5
+h=15
+scale=1
+color=0.7804 0.9843 0.5255 1
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-7
+shape=0 0 0 0 0
+fill=0.7804 0.9843 0.5255 1
+
+[element]
+mode=menus
+type=text
+name=Carrier
+anchor=4
+x=-172.5
+y=-138.1
+w=0
+h=32
+scale=0.496094
+color=0.9373 1.0000 0.8588 1
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-7
+font=IBMPlexMono-SemiBold
+text=BAYVIEW
+align=0
+
+[element]
+mode=menus
+type=image
+name=Title icon
+anchor=4
+x=-52
+y=-138.1
+w=13
+h=13
+scale=1
+color=0.8078 0.9647 0.5294 1
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-7
+texture=vec:phone/walkie-talkie
+pack=
+uv=0 0 1 1
+
+[element]
+mode=menus
+type=text
+name=Title
+anchor=4
+x=-40
+y=-138.1
+w=0
+h=32
+scale=0.492188
+color=0.9373 1.0000 0.8588 1
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-7
+font=IBMPlexMono-SemiBold
+text={walkie.channel}
+align=0
+
+[element]
+mode=menus
+type=text
+name=Hint hold
+anchor=4
+x=106
+y=-138.1
+w=0
+h=32
+scale=0.300781
+color=0.7922 0.9333 0.6549 0.5
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-7
+font=IBMPlexMono-SemiBold
+text=HOLD
+align=0
+
+[element]
+mode=menus
+type=image
+name=Hint icon
+anchor=4
+x=131
+y=-138.1
+w=10
+h=10
+scale=1
+color=1.0000 1.0000 1.0000 0.6
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-7
+texture=vec:phone/DPadUp
+pack=
+uv=0 0 1 1
+
+[element]
+mode=menus
+type=text
+name=Hint compact
+anchor=4
+x=139
+y=-138.1
+w=0
+h=32
+scale=0.300781
+color=0.7922 0.9333 0.6549 0.5
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-7
+font=IBMPlexMono-SemiBold
+text=COMPACT
+align=0
+
+[element]
+mode=menus
+type=shape
+name=Battery
+anchor=4
+x=187.7
+y=-138.1
+w=19
+h=9.5
+scale=1
+color=0.7922 0.9333 0.6549 1
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-7
+shape=2 2 2 2 1
+fill=0.7922 0.9333 0.6549 0
+
+[element]
+mode=menus
+type=shape
+name=Battery level
+anchor=4
+x=186
+y=-138.1
+w=13
+h=5.5
+scale=1
+color=0.7922 0.9333 0.6549 1
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-7
+shape=1 1 1 1 0
+fill=0.7922 0.9333 0.6549 1
+
+[element]
+mode=menus
+type=shape
+name=Battery tip
+anchor=4
+x=198.5
+y=-138.1
+w=2
+h=3.5
+scale=1
+color=0.7922 0.9333 0.6549 1
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-7
+shape=0 0 0 0 0
+fill=0.7922 0.9333 0.6549 1
+
+[element]
+mode=menus
+type=shape
+name=Nav bar
+anchor=4
+x=0
+y=148.5
+w=428
+h=24
+scale=1
+color=0.0667 0.1020 0.0510 1
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-8
+shape=0 0 4 4 0
+fill=0.0667 0.1020 0.0510 1
+
+[element]
+mode=menus
+type=shape
+name=Nav bar line
+anchor=4
+x=0
+y=136.5
+w=428
+h=1
+scale=1
+color=0.7216 0.9294 0.4471 0.35
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-8
+shape=0 0 0 0 0
+fill=0.7216 0.9294 0.4471 0.35
+
+[element]
+mode=menus
+type=image
+name=A icon
+anchor=4
+x=-192.7
+y=148.5
+w=18
+h=18
+scale=1
+color=1 1 1 1
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-7
+texture=vec:phone/A
+pack=
+uv=0 0 1 1
+
+[element]
+mode=menus
+type=text
+name=Select
+anchor=4
+x=-179
+y=148.5
+w=0
+h=32
+scale=0.460938
+color=0.9373 1.0000 0.8588 1
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-7
+font=IBMPlexMono-SemiBold
+text=Select
+align=0
+
+[element]
+mode=menus
+type=shape
+name=Diamond
+anchor=4
+x=0
+y=148.5
+w=6
+h=6
+scale=1
+color=0.7373 0.9098 0.5373 1
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-7
+shape=0 0 0 0 1
+fill=0.7373 0.9098 0.5373 0
+rot=45
+
+[element]
+mode=menus
+type=text
+name=Back
+anchor=4
+x=200
+y=148.5
+w=0
+h=32
+scale=0.460938
+color=0.9373 1.0000 0.8588 1
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-7
+font=IBMPlexMono-SemiBold
+text=Back
+align=2
+
+[element]
+mode=menus
+type=image
+name=B icon
+anchor=4
+x=159.6
+y=148.5
+w=18
+h=18
+scale=1
+color=1 1 1 1
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-7
+texture=vec:phone/B
+pack=
+uv=0 0 1 1
+
+[element]
+mode=menus
+type=text
+name=Channel
+anchor=4
+x=-195.5
+y=-106.2
+w=0
+h=32
+scale=0.449219
+color=0.8471 1.0000 0.5451 1
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-5
+font=SpaceGrotesk-Bold
+text={walkie.channel}
+align=0
+
+[element]
+mode=menus
+type=shape
+name=Channel line
+anchor=4
+x=0
+y=-91.5
+w=428
+h=1
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-5
+shape=0 0 0 0 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=text
+name=Info
+anchor=4
+x=-195.5
+y=-82.1
+w=0
+h=32
+scale=0.351562
+color=0.7490 0.8157 0.6745 1
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-5
+font=IBMPlexMono-SemiBold
+text={walkie.info.large}
+align=0
+
+[element]
+mode=menus
+type=shape
+name=Info line
+anchor=4
+x=0
+y=-72.5
+w=428
+h=1
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-5
+shape=0 0 0 0 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=image
+name=You mic
+anchor=4
+x=-190.5
+y=-62.8
+w=11
+h=11
+scale=1
+color=0.4353 0.5412 0.3098 1
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-5
+texture=vec:phone/mic
+pack=
+uv=0 0 1 1
+
+[element]
+mode=menus
+type=text
+name=You
+anchor=4
+x=-177.6
+y=-62.8
+w=0
+h=32
+scale=0.378906
+color=0.8824 1.0000 0.6431 1
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-5
+font=SpaceGrotesk-Bold
+text=You
+align=0
+
+[element]
+mode=menus
+type=text
+name=You dash
+anchor=4
+x=40
+y=-62.8
+w=0
+h=32
+scale=0.351562
+color=0.7490 0.8157 0.6745 1
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-5
+font=IBMPlexMono-SemiBold
+text=-
+align=0
+
+[element]
+mode=menus
+type=text
+name=You listen
+anchor=4
+x=195.5
+y=-62.8
+w=0
+h=32
+scale=0.347656
+color=0.6235 0.7412 0.4510 1
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-5
+font=IBMPlexMono-SemiBold
+text=LISTEN
+align=2
+showif=!walkie.muted
+
+[element]
+mode=menus
+type=text
+name=You muted
+anchor=4
+x=195.5
+y=-62.8
+w=0
+h=32
+scale=0.347656
+color=1.0000 0.6667 0.6353 1
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-5
+font=IBMPlexMono-SemiBold
+text=MUTED
+align=2
+showif=walkie.muted
+
+[element]
+mode=menus
+type=shape
+name=Column line 1
+anchor=4
+x=32.5
+y=-62.8
+w=1
+h=13.58
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-5
+shape=0 0 0 0 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Column line 2
+anchor=4
+x=125.5
+y=-62.8
+w=1
+h=13.58
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-5
+shape=0 0 0 0 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=You line
+anchor=4
+x=0
+y=-53.1
+w=428
+h=1
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-5
+shape=0 0 0 0 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Row (selected)
+anchor=4
+x=0
+y=-43.4
+w=430
+h=18.4
+scale=1
+color=0.8745 1.0000 0.5451 1
+visible=1
+group=Phone/Large/Walkie Talkie channel/Players
+shape=0 0 0 0 1
+fill=0.2039 0.2706 0.1216 1
+selonly=1
+
+[element]
+mode=menus
+type=shape
+name=Row line
+anchor=4
+x=0
+y=-34.2
+w=428
+h=1
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Walkie Talkie channel/Players
+shape=0 0 0 0 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=image
+name=Mic
+anchor=4
+x=-190.5
+y=-43.4
+w=11
+h=11
+scale=1
+color=0.4353 0.5412 0.3098 1
+visible=1
+group=Phone/Large/Walkie Talkie channel/Players
+texture=vec:phone/mic
+pack=
+uv=0 0 1 1
+role=icon
+
+[element]
+mode=menus
+type=text
+name=Name
+anchor=4
+x=-177.6
+y=-43.4
+w=0
+h=32
+scale=0.378906
+color=0.9294 1.0000 0.8549 1
+visible=1
+group=Phone/Large/Walkie Talkie channel/Players
+font=SpaceGrotesk-Medium
+text={item}
+align=0
+role=label
+showif=!item.far
+
+[element]
+mode=menus
+type=text
+name=Name far
+anchor=4
+x=-177.6
+y=-43.4
+w=0
+h=32
+scale=0.378906
+color=0.9294 1.0000 0.8549 0.55
+visible=1
+group=Phone/Large/Walkie Talkie channel/Players
+font=SpaceGrotesk-Medium
+text={item}
+align=0
+showif=item.far
+
+[element]
+mode=menus
+type=text
+name=Name (selected)
+anchor=4
+x=-177.6
+y=-43.4
+w=0
+h=32
+scale=0.378906
+color=0.8824 1.0000 0.6431 1
+visible=1
+group=Phone/Large/Walkie Talkie channel/Players
+layer=1
+font=SpaceGrotesk-Bold
+text={item}
+align=0
+selonly=1
+
+[element]
+mode=menus
+type=shape
+name=Column line 1
+anchor=4
+x=32.5
+y=-43.4
+w=1
+h=13.58
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Walkie Talkie channel/Players
+shape=0 0 0 0 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=shape
+name=Column line 2
+anchor=4
+x=125.5
+y=-43.4
+w=1
+h=13.58
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Walkie Talkie channel/Players
+shape=0 0 0 0 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=text
+name=Distance
+anchor=4
+x=40
+y=-43.4
+w=0
+h=32
+scale=0.355469
+color=0.7490 0.8157 0.6745 1
+visible=1
+group=Phone/Large/Walkie Talkie channel/Players
+font=IBMPlexMono-SemiBold
+text={item.dist}
+align=0
+
+[element]
+mode=menus
+type=text
+name=State
+anchor=4
+x=195.5
+y=-43.4
+w=0
+h=32
+scale=0.347656
+color=0.7490 0.8157 0.6745 1
+visible=1
+group=Phone/Large/Walkie Talkie channel/Players
+font=IBMPlexMono-SemiBold
+text={item.state}
+align=2
+
+[element]
+mode=menus
+type=shape
+name=Bar track
+anchor=4
+x=163.5
+y=-43.4
+w=63
+h=4
+scale=1
+color=0.0431 0.0706 0.0314 1
+visible=1
+group=Phone/Large/Walkie Talkie channel/Players
+shape=2 2 2 2 0
+fill=0.0431 0.0706 0.0314 1
+showif=item.bar
+
+[element]
+mode=menus
+type=shape
+name=Bar 1
+anchor=4
+x=135.15
+y=-43.4
+w=6.3
+h=4
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Walkie Talkie channel/Players
+shape=2 2 2 2 0
+fill=0.8275 1.0000 0.4039 1
+showif=item.bar1
+
+[element]
+mode=menus
+type=shape
+name=Bar 2
+anchor=4
+x=138.3
+y=-43.4
+w=12.6
+h=4
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Walkie Talkie channel/Players
+shape=2 2 2 2 0
+fill=0.8275 1.0000 0.4039 1
+showif=item.bar2
+
+[element]
+mode=menus
+type=shape
+name=Bar 3
+anchor=4
+x=141.45
+y=-43.4
+w=18.9
+h=4
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Walkie Talkie channel/Players
+shape=2 2 2 2 0
+fill=0.8275 1.0000 0.4039 1
+showif=item.bar3
+
+[element]
+mode=menus
+type=shape
+name=Bar 4
+anchor=4
+x=144.6
+y=-43.4
+w=25.2
+h=4
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Walkie Talkie channel/Players
+shape=2 2 2 2 0
+fill=0.8275 1.0000 0.4039 1
+showif=item.bar4
+
+[element]
+mode=menus
+type=shape
+name=Bar 5
+anchor=4
+x=147.75
+y=-43.4
+w=31.5
+h=4
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Walkie Talkie channel/Players
+shape=2 2 2 2 0
+fill=0.8275 1.0000 0.4039 1
+showif=item.bar5
+
+[element]
+mode=menus
+type=shape
+name=Bar 6
+anchor=4
+x=150.9
+y=-43.4
+w=37.8
+h=4
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Walkie Talkie channel/Players
+shape=2 2 2 2 0
+fill=0.8275 1.0000 0.4039 1
+showif=item.bar6
+
+[element]
+mode=menus
+type=shape
+name=Bar 7
+anchor=4
+x=154.05
+y=-43.4
+w=44.1
+h=4
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Walkie Talkie channel/Players
+shape=2 2 2 2 0
+fill=0.8275 1.0000 0.4039 1
+showif=item.bar7
+
+[element]
+mode=menus
+type=shape
+name=Bar 8
+anchor=4
+x=157.2
+y=-43.4
+w=50.4
+h=4
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Walkie Talkie channel/Players
+shape=2 2 2 2 0
+fill=0.8275 1.0000 0.4039 1
+showif=item.bar8
+
+[element]
+mode=menus
+type=shape
+name=Bar 9
+anchor=4
+x=160.35
+y=-43.4
+w=56.7
+h=4
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Walkie Talkie channel/Players
+shape=2 2 2 2 0
+fill=0.8275 1.0000 0.4039 1
+showif=item.bar9
+
+[element]
+mode=menus
+type=shape
+name=Bar 10
+anchor=4
+x=163.5
+y=-43.4
+w=63
+h=4
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/Walkie Talkie channel/Players
+shape=2 2 2 2 0
+fill=0.8275 1.0000 0.4039 1
+showif=item.bar10
+
+[widget]
+group=Phone/Large/Walkie Talkie channel/Players
+type=grid
+bind=list:walkie.players
+grid=1 5 428 97 -214 -53.1 428 19.4 1 0 0 0 0 0 0 0
+num=0 1 0.05 0
+
+[element]
+mode=menus
+type=shape
+name=Button
+anchor=4
+x=-156.5
+y=67.7
+w=78
+h=24.4
+scale=1
+color=0.4745 0.5765 0.3098 1
+visible=1
+group=Phone/Large/Walkie Talkie channel/Buttons
+shape=4 4 4 4 1
+fill=0.0824 0.1176 0.0627 1
+showif=!item.red
+
+[element]
+mode=menus
+type=shape
+name=Button red
+anchor=4
+x=-156.5
+y=67.7
+w=78
+h=24.4
+scale=1
+color=0.6118 0.3529 0.3216 1
+visible=1
+group=Phone/Large/Walkie Talkie channel/Buttons
+shape=4 4 4 4 1
+fill=0.1176 0.0745 0.0627 1
+showif=item.red
+
+[element]
+mode=menus
+type=shape
+name=Button (selected)
+anchor=4
+x=-156.5
+y=67.7
+w=78
+h=24.4
+scale=1
+color=0.8745 1.0000 0.5451 1
+visible=1
+group=Phone/Large/Walkie Talkie channel/Buttons
+shape=4 4 4 4 1.5
+fill=0.2039 0.2706 0.1216 1
+selonly=1
+showif=!item.red
+
+[element]
+mode=menus
+type=shape
+name=Button red (selected)
+anchor=4
+x=-156.5
+y=67.7
+w=78
+h=24.4
+scale=1
+color=1.0000 0.5412 0.5020 1
+visible=1
+group=Phone/Large/Walkie Talkie channel/Buttons
+shape=4 4 4 4 1.5
+fill=0.2902 0.1216 0.1020 1
+selonly=1
+showif=item.red
+
+[element]
+mode=menus
+type=image
+name=Mute icon
+anchor=4
+x=-173.5
+y=67.7
+w=11
+h=11
+scale=1
+color=1 1 1 1
+visible=1
+group=Phone/Large/Walkie Talkie channel/Buttons
+texture=vec:phone/mic
+pack=
+uv=0 0 1 1
+showif=!item.red
+
+[element]
+mode=menus
+type=text
+name=Label
+anchor=4
+x=-150.5
+y=67.7
+w=0
+h=32
+scale=0.429688
+color=0.9294 1.0000 0.8549 1
+visible=1
+group=Phone/Large/Walkie Talkie channel/Buttons
+font=SpaceGrotesk-Bold
+text={item}
+align=1
+role=label
+showif=!item.red
+
+[element]
+mode=menus
+type=text
+name=Label red
+anchor=4
+x=-156.5
+y=67.7
+w=0
+h=32
+scale=0.449219
+color=1.0000 0.6667 0.6353 1
+visible=1
+group=Phone/Large/Walkie Talkie channel/Buttons
+font=SpaceGrotesk-Bold
+text={item}
+align=1
+showif=item.red
+
+[widget]
+group=Phone/Large/Walkie Talkie channel/Buttons
+type=grid
+bind=list:walkie.buttons
+grid=2 1 161 26.4 -195.5 54.5 83 26.4 1 0 0 0 0 0 0 0
+num=0 1 0.05 0
+
+[element]
+mode=menus
+type=shape
+name=Tip band
+anchor=4
+x=0
+y=123.85
+w=428
+h=25.3
+scale=1
+color=0.0627 0.0980 0.0510 1
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-6
+shape=0 0 0 0 0
+fill=0.0627 0.0980 0.0510 1
+
+[element]
+mode=menus
+type=shape
+name=Tip line
+anchor=4
+x=0
+y=111.2
+w=428
+h=1
+scale=1
+color=0.1686 0.2118 0.1412 1
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-5
+shape=0 0 0 0 0
+fill=0.1686 0.2118 0.1412 1
+
+[element]
+mode=menus
+type=text
+name=Tip
+anchor=4
+x=-195.5
+y=123
+w=0
+h=32
+scale=0.378906
+color=0.8745 0.9137 0.8157 1
+visible=1
+group=Phone/Large/Walkie Talkie channel
+layer=-5
+font=SpaceGrotesk-Medium
+text={walkie.tip}
+align=0
+
+[page]
+group=Phone/Large/Walkie Talkie channel
+start=0
+selcolor=0 1 1 1 1
+dedicated=1
+title={walkie.channel}
+frame=0 0 428 321
+frameto=0 0 533.333 400
+frameclip=1
+frametoken=phone.large.box
+
+[element]
+mode=menus
+type=shape
+name=Case
+anchor=4
+x=0
+y=0
 w=321
 h=428
 scale=1
