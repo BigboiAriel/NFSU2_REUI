@@ -187,7 +187,7 @@ def mini_main_menu():
 def LX(x): return x - 214
 def LY(y): return y - 160.5
 BG_L = hexc("#162211")
-def large_chrome(g, title, title_icon, right_label, hint=True):
+def large_chrome(g, title, title_icon, right_label, hint=True, nav=True):
     """The large app screen: case, status bar (BAYVIEW, icon + title, HOLD [D-pad Up] COMPACT, battery), A / B nav bar."""
     W, H = 428, 321
     shape(g, "Case", 0, 0, W + 6, H + 6, hexc("#0e100d"), hexc("#2e3a26"), 1, (8, 8, 8, 8), layer=-10)
@@ -207,6 +207,7 @@ def large_chrome(g, title, title_icon, right_label, hint=True):
     shape(g, "Battery", LX(401.7), LY(22.4), 19, 9.5, hexc("#caeea7", 0), hexc("#caeea7"), 1, (2, 2, 2, 2), layer=-7)
     shape(g, "Battery level", LX(400), LY(22.4), 13, 5.5, hexc("#caeea7"), r=(1, 1, 1, 1), layer=-7)
     shape(g, "Battery tip", LX(412.5), LY(22.4), 2, 3.5, hexc("#caeea7"), layer=-7)
+    if not nav: return
     # nav bar: (A) Select  ◇  (B) Back
     shape(g, "Nav bar", 0, LY(309), W, 24, hexc("#111a0d"), r=(0, 0, 4, 4), layer=-8)
     shape(g, "Nav bar line", 0, LY(297), W, 1, c((184, 237, 114), 0.35), layer=-8)
@@ -294,7 +295,59 @@ def walkie_large_channel():
     text(g, "Tip", LX(18.5), LY(283.5), "{walkie.tip}", SANS_M, 9.7, hexc("#dfe9d0"), layer=-5)
     page(g, (428, 321), SPOT_LARGE, "phone.large.box", "{walkie.channel}")
 
+def world_map_large():
+    """The World Map (large): stands in for the game's World Map screen, which the phone opens (UniPad), so the legend,
+    the view, show / hide and the GPS are the game's own (UniPad's tokens map.*). Laid out as the prototype's: a header,
+    a key and the legend on the left (39 %), the map on the right; nav bar X Hide / A Set GPS / B Back."""
+    g = "Phone/Large/World Map"
+    large_chrome(g, "World Map", "world-map", "Back", hint=False, nav=False)
+    W = 428
+    em = 10.7
+    # header
+    shape(g, "Header", 0, LY(59.3), W, 27.8, hexc("#10190d"), layer=-6)
+    shape(g, "Header line", 0, LY(73.2), W, 1, hexc("#789251"), layer=-5)
+    text(g, "Heading", LX(6.4), LY(59.3), "World Map", SANS_B, 13.9, hexc("#d8ff8b"), layer=-5)
+    text(g, "View", LX(297.5), LY(59.3), "{map.view}", SANS_B, 12.8, TXT, align=1, layer=-5)
+    # left column: key, legend
+    top, bot = 73.7, 297
+    shape(g, "Legend column", LX(83.5), LY((top + bot) / 2), 167, bot - top, hexc("#191f16"), layer=-6)
+    shape(g, "Column line", LX(167), LY((top + bot) / 2), 1, bot - top, hexc("#617347"), layer=-5)
+    shape(g, "Key", LX(83.5), LY(top + 16.4), 167, 32.8, hexc("#242c20"), layer=-5)
+    shape(g, "Key line", LX(83.5), LY(top + 33.85), 167, 2.1, hexc("#0e130c"), layer=-5)
+    for i, (lab, col) in enumerate((("You", "#d3ff67"), ("Rival", "#c4b1ed"))):
+        cy = LY(top + 2.1 + 7.2 + i * 14.4)
+        elem(g, "image", f"{lab} icon", LX(27), cy, 10, 10, hexc(col), ["texture=MINIMAP_ICON_CAR", "pack=", "uv=0 0 1 1"], layer=-4)
+        text(g, f"{lab} label", LX(37.9), cy, lab, SANS_M, em, hexc("#edf4e2"), layer=-4)
+    gg = g + "/Legend"
+    lt, rh, rows = top + 34.9, 16.0, 11
+    cy = LY(lt + rh / 2)
+    shape(gg, "Row (selected)", LX(83.5), cy, 166, rh - 1, hexc("#314322"), selonly=1)
+    shape(gg, "Row line", LX(83.5), LY(lt + rh - 0.65), 167, 1.3, hexc("#0e130c"))
+    shape(gg, "Check line", LX(18.2), cy, 1.3, rh, hexc("#0e130c"))
+    icon(gg, "Shown", LX(9.1), cy, 9, "check", hexc("#c9fa79"), role="on")
+    text(gg, "Hidden", LX(9.1), cy, "-", SANS_B, em, hexc("#b5bea8"), align=1, role="off")
+    elem(gg, "image", "Icon", LX(29), cy, 11, 11, "1 1 1 1", ["texture=", "pack=", "uv=0 0 1 1"], role="icon")
+    text(gg, "Name", LX(39), cy, "{item}", SANS_M, em, hexc("#edf4e2"), role="label")
+    text(gg, "Name (selected)", LX(39), cy, "{item}", SANS_B, em, hexc("#e1ffa4"), selonly=1, layer=1)
+    grid(gg, "list:map.legend", 1, rows, 167, rows * rh, LX(0), LY(lt), 167, rh)
+    # the map: the game's own (REUI's world map element: the track map, its icons, the selected place's ring)
+    shape(g, "Map back", LX(297.5), LY((top + bot) / 2), 261, bot - top, hexc("#111c18"), layer=-6)
+    side = bot - top
+    elem(g, "image", "Map (world map)", LX(297.5), LY((top + bot) / 2), side, side, "1 1 1 1", ["texture=", "pack=", "uv=0 0 1 1", "worldmap=1", "mapblip=1", "mapplayer=1"], layer=-3)
+    # nav bar: (X) Hide  (A) Set GPS  (B) Back
+    y = LY(309)
+    shape(g, "Nav bar", 0, y, W, 24, hexc("#111a0d"), r=(0, 0, 4, 4), layer=-8)
+    shape(g, "Nav bar line", 0, LY(297), W, 1, c((184, 237, 114), 0.35), layer=-8)
+    icon(g, "X icon", LX(21.3), y, 18, "X", layer=-7)
+    text(g, "Hide", LX(35), y, "{map.toggle.action}", MONO, 11.8, hexc("#efffdb"), layer=-7)
+    icon(g, "A icon", -38, y, 18, "A", layer=-7)
+    text(g, "GPS", -26, y, "{map.gps.short}", MONO, 11.8, hexc("#efffdb"), layer=-7)
+    text(g, "Back", LX(414), y, "Back", MONO, 11.8, hexc("#efffdb"), align=2, layer=-7)
+    icon(g, "B icon", LX(414) - 4 * 7.1 - 12, y, 18, "B", layer=-7)
+    page(g, (428, 321), SPOT_LARGE, "phone.large.box", "World Map")
+
 walkie_compact_home()
+world_map_large()
 walkie_large_home()
 walkie_large_channel()
 walkie_compact_channel()

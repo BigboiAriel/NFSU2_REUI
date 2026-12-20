@@ -569,6 +569,795 @@ h=327
 scale=1
 color=0.1804 0.2275 0.1490 1
 visible=1
+group=Phone/Large/World Map
+layer=-10
+shape=8 8 8 8 1
+fill=0.0549 0.0627 0.0510 1
+
+[element]
+mode=menus
+type=shape
+name=Screen
+anchor=4
+x=0
+y=0
+w=428
+h=321
+scale=1
+color=0.0863 0.1333 0.0667 1
+visible=1
+group=Phone/Large/World Map
+layer=-9
+shape=4 4 4 4 0
+fill=0.0863 0.1333 0.0667 1
+
+[element]
+mode=menus
+type=shape
+name=Status bar
+anchor=4
+x=0
+y=-137.8
+w=428
+h=45.4
+scale=1
+color=0.0706 0.1098 0.0549 1
+visible=1
+group=Phone/Large/World Map
+layer=-8
+shape=4 4 0 0 0
+fill=0.0706 0.1098 0.0549 1
+
+[element]
+mode=menus
+type=shape
+name=Status bar line
+anchor=4
+x=0
+y=-115.1
+w=428
+h=1
+scale=1
+color=0.7216 0.9294 0.4471 0.35
+visible=1
+group=Phone/Large/World Map
+layer=-8
+shape=0 0 0 0 0
+fill=0.7216 0.9294 0.4471 0.35
+
+[element]
+mode=menus
+type=shape
+name=Signal 1
+anchor=4
+x=-194.3
+y=-133.9
+w=3.5
+h=6
+scale=1
+color=0.7804 0.9843 0.5255 1
+visible=1
+group=Phone/Large/World Map
+layer=-7
+shape=0 0 0 0 0
+fill=0.7804 0.9843 0.5255 1
+
+[element]
+mode=menus
+type=shape
+name=Signal 2
+anchor=4
+x=-189.3
+y=-135.4
+w=3.5
+h=9
+scale=1
+color=0.7804 0.9843 0.5255 1
+visible=1
+group=Phone/Large/World Map
+layer=-7
+shape=0 0 0 0 0
+fill=0.7804 0.9843 0.5255 1
+
+[element]
+mode=menus
+type=shape
+name=Signal 3
+anchor=4
+x=-184.3
+y=-136.9
+w=3.5
+h=12
+scale=1
+color=0.7804 0.9843 0.5255 1
+visible=1
+group=Phone/Large/World Map
+layer=-7
+shape=0 0 0 0 0
+fill=0.7804 0.9843 0.5255 1
+
+[element]
+mode=menus
+type=shape
+name=Signal 4
+anchor=4
+x=-179.3
+y=-138.4
+w=3.5
+h=15
+scale=1
+color=0.7804 0.9843 0.5255 1
+visible=1
+group=Phone/Large/World Map
+layer=-7
+shape=0 0 0 0 0
+fill=0.7804 0.9843 0.5255 1
+
+[element]
+mode=menus
+type=text
+name=Carrier
+anchor=4
+x=-172.5
+y=-138.1
+w=0
+h=32
+scale=0.496094
+color=0.9373 1.0000 0.8588 1
+visible=1
+group=Phone/Large/World Map
+layer=-7
+font=IBMPlexMono-SemiBold
+text=BAYVIEW
+align=0
+
+[element]
+mode=menus
+type=image
+name=Title icon
+anchor=4
+x=-52
+y=-138.1
+w=13
+h=13
+scale=1
+color=0.8078 0.9647 0.5294 1
+visible=1
+group=Phone/Large/World Map
+layer=-7
+texture=vec:phone/world-map
+pack=
+uv=0 0 1 1
+
+[element]
+mode=menus
+type=text
+name=Title
+anchor=4
+x=-40
+y=-138.1
+w=0
+h=32
+scale=0.492188
+color=0.9373 1.0000 0.8588 1
+visible=1
+group=Phone/Large/World Map
+layer=-7
+font=IBMPlexMono-SemiBold
+text=World Map
+align=0
+
+[element]
+mode=menus
+type=shape
+name=Battery
+anchor=4
+x=187.7
+y=-138.1
+w=19
+h=9.5
+scale=1
+color=0.7922 0.9333 0.6549 1
+visible=1
+group=Phone/Large/World Map
+layer=-7
+shape=2 2 2 2 1
+fill=0.7922 0.9333 0.6549 0
+
+[element]
+mode=menus
+type=shape
+name=Battery level
+anchor=4
+x=186
+y=-138.1
+w=13
+h=5.5
+scale=1
+color=0.7922 0.9333 0.6549 1
+visible=1
+group=Phone/Large/World Map
+layer=-7
+shape=1 1 1 1 0
+fill=0.7922 0.9333 0.6549 1
+
+[element]
+mode=menus
+type=shape
+name=Battery tip
+anchor=4
+x=198.5
+y=-138.1
+w=2
+h=3.5
+scale=1
+color=0.7922 0.9333 0.6549 1
+visible=1
+group=Phone/Large/World Map
+layer=-7
+shape=0 0 0 0 0
+fill=0.7922 0.9333 0.6549 1
+
+[element]
+mode=menus
+type=shape
+name=Header
+anchor=4
+x=0
+y=-101.2
+w=428
+h=27.8
+scale=1
+color=0.0627 0.0980 0.0510 1
+visible=1
+group=Phone/Large/World Map
+layer=-6
+shape=0 0 0 0 0
+fill=0.0627 0.0980 0.0510 1
+
+[element]
+mode=menus
+type=shape
+name=Header line
+anchor=4
+x=0
+y=-87.3
+w=428
+h=1
+scale=1
+color=0.4706 0.5725 0.3176 1
+visible=1
+group=Phone/Large/World Map
+layer=-5
+shape=0 0 0 0 0
+fill=0.4706 0.5725 0.3176 1
+
+[element]
+mode=menus
+type=text
+name=Heading
+anchor=4
+x=-207.6
+y=-101.2
+w=0
+h=32
+scale=0.542969
+color=0.8471 1.0000 0.5451 1
+visible=1
+group=Phone/Large/World Map
+layer=-5
+font=SpaceGrotesk-Bold
+text=World Map
+align=0
+
+[element]
+mode=menus
+type=text
+name=View
+anchor=4
+x=83.5
+y=-101.2
+w=0
+h=32
+scale=0.5
+color=0.9294 1.0000 0.8549 1
+visible=1
+group=Phone/Large/World Map
+layer=-5
+font=SpaceGrotesk-Bold
+text={map.view}
+align=1
+
+[element]
+mode=menus
+type=shape
+name=Legend column
+anchor=4
+x=-130.5
+y=24.85
+w=167
+h=223.3
+scale=1
+color=0.0980 0.1216 0.0863 1
+visible=1
+group=Phone/Large/World Map
+layer=-6
+shape=0 0 0 0 0
+fill=0.0980 0.1216 0.0863 1
+
+[element]
+mode=menus
+type=shape
+name=Column line
+anchor=4
+x=-47
+y=24.85
+w=1
+h=223.3
+scale=1
+color=0.3804 0.4510 0.2784 1
+visible=1
+group=Phone/Large/World Map
+layer=-5
+shape=0 0 0 0 0
+fill=0.3804 0.4510 0.2784 1
+
+[element]
+mode=menus
+type=shape
+name=Key
+anchor=4
+x=-130.5
+y=-70.4
+w=167
+h=32.8
+scale=1
+color=0.1412 0.1725 0.1255 1
+visible=1
+group=Phone/Large/World Map
+layer=-5
+shape=0 0 0 0 0
+fill=0.1412 0.1725 0.1255 1
+
+[element]
+mode=menus
+type=shape
+name=Key line
+anchor=4
+x=-130.5
+y=-52.95
+w=167
+h=2.1
+scale=1
+color=0.0549 0.0745 0.0471 1
+visible=1
+group=Phone/Large/World Map
+layer=-5
+shape=0 0 0 0 0
+fill=0.0549 0.0745 0.0471 1
+
+[element]
+mode=menus
+type=image
+name=You icon
+anchor=4
+x=-187
+y=-77.5
+w=10
+h=10
+scale=1
+color=0.8275 1.0000 0.4039 1
+visible=1
+group=Phone/Large/World Map
+layer=-4
+texture=MINIMAP_ICON_CAR
+pack=
+uv=0 0 1 1
+
+[element]
+mode=menus
+type=text
+name=You label
+anchor=4
+x=-176.1
+y=-77.5
+w=0
+h=32
+scale=0.417969
+color=0.9294 0.9569 0.8863 1
+visible=1
+group=Phone/Large/World Map
+layer=-4
+font=SpaceGrotesk-Medium
+text=You
+align=0
+
+[element]
+mode=menus
+type=image
+name=Rival icon
+anchor=4
+x=-187
+y=-63.1
+w=10
+h=10
+scale=1
+color=0.7686 0.6941 0.9294 1
+visible=1
+group=Phone/Large/World Map
+layer=-4
+texture=MINIMAP_ICON_CAR
+pack=
+uv=0 0 1 1
+
+[element]
+mode=menus
+type=text
+name=Rival label
+anchor=4
+x=-176.1
+y=-63.1
+w=0
+h=32
+scale=0.417969
+color=0.9294 0.9569 0.8863 1
+visible=1
+group=Phone/Large/World Map
+layer=-4
+font=SpaceGrotesk-Medium
+text=Rival
+align=0
+
+[element]
+mode=menus
+type=shape
+name=Row (selected)
+anchor=4
+x=-130.5
+y=-43.9
+w=166
+h=15
+scale=1
+color=0.1922 0.2627 0.1333 1
+visible=1
+group=Phone/Large/World Map/Legend
+shape=0 0 0 0 0
+fill=0.1922 0.2627 0.1333 1
+selonly=1
+
+[element]
+mode=menus
+type=shape
+name=Row line
+anchor=4
+x=-130.5
+y=-36.55
+w=167
+h=1.3
+scale=1
+color=0.0549 0.0745 0.0471 1
+visible=1
+group=Phone/Large/World Map/Legend
+shape=0 0 0 0 0
+fill=0.0549 0.0745 0.0471 1
+
+[element]
+mode=menus
+type=shape
+name=Check line
+anchor=4
+x=-195.8
+y=-43.9
+w=1.3
+h=16
+scale=1
+color=0.0549 0.0745 0.0471 1
+visible=1
+group=Phone/Large/World Map/Legend
+shape=0 0 0 0 0
+fill=0.0549 0.0745 0.0471 1
+
+[element]
+mode=menus
+type=image
+name=Shown
+anchor=4
+x=-204.9
+y=-43.9
+w=9
+h=9
+scale=1
+color=0.7882 0.9804 0.4745 1
+visible=1
+group=Phone/Large/World Map/Legend
+texture=vec:phone/check
+pack=
+uv=0 0 1 1
+role=on
+
+[element]
+mode=menus
+type=text
+name=Hidden
+anchor=4
+x=-204.9
+y=-43.9
+w=0
+h=32
+scale=0.417969
+color=0.7098 0.7451 0.6588 1
+visible=1
+group=Phone/Large/World Map/Legend
+font=SpaceGrotesk-Bold
+text=-
+align=1
+role=off
+
+[element]
+mode=menus
+type=image
+name=Icon
+anchor=4
+x=-185
+y=-43.9
+w=11
+h=11
+scale=1
+color=1 1 1 1
+visible=1
+group=Phone/Large/World Map/Legend
+texture=
+pack=
+uv=0 0 1 1
+role=icon
+
+[element]
+mode=menus
+type=text
+name=Name
+anchor=4
+x=-175
+y=-43.9
+w=0
+h=32
+scale=0.417969
+color=0.9294 0.9569 0.8863 1
+visible=1
+group=Phone/Large/World Map/Legend
+font=SpaceGrotesk-Medium
+text={item}
+align=0
+role=label
+
+[element]
+mode=menus
+type=text
+name=Name (selected)
+anchor=4
+x=-175
+y=-43.9
+w=0
+h=32
+scale=0.417969
+color=0.8824 1.0000 0.6431 1
+visible=1
+group=Phone/Large/World Map/Legend
+layer=1
+font=SpaceGrotesk-Bold
+text={item}
+align=0
+selonly=1
+
+[widget]
+group=Phone/Large/World Map/Legend
+type=grid
+bind=list:map.legend
+grid=1 11 167 176 -214 -51.9 167 16 1 0 0 0 0 0 0 0
+num=0 1 0.05 0
+
+[element]
+mode=menus
+type=shape
+name=Map back
+anchor=4
+x=83.5
+y=24.85
+w=261
+h=223.3
+scale=1
+color=0.0667 0.1098 0.0941 1
+visible=1
+group=Phone/Large/World Map
+layer=-6
+shape=0 0 0 0 0
+fill=0.0667 0.1098 0.0941 1
+
+[element]
+mode=menus
+type=image
+name=Map (world map)
+anchor=4
+x=83.5
+y=24.85
+w=223.3
+h=223.3
+scale=1
+color=1 1 1 1
+visible=1
+group=Phone/Large/World Map
+layer=-3
+texture=
+pack=
+uv=0 0 1 1
+worldmap=1
+mapblip=1
+mapplayer=1
+
+[element]
+mode=menus
+type=shape
+name=Nav bar
+anchor=4
+x=0
+y=148.5
+w=428
+h=24
+scale=1
+color=0.0667 0.1020 0.0510 1
+visible=1
+group=Phone/Large/World Map
+layer=-8
+shape=0 0 4 4 0
+fill=0.0667 0.1020 0.0510 1
+
+[element]
+mode=menus
+type=shape
+name=Nav bar line
+anchor=4
+x=0
+y=136.5
+w=428
+h=1
+scale=1
+color=0.7216 0.9294 0.4471 0.35
+visible=1
+group=Phone/Large/World Map
+layer=-8
+shape=0 0 0 0 0
+fill=0.7216 0.9294 0.4471 0.35
+
+[element]
+mode=menus
+type=image
+name=X icon
+anchor=4
+x=-192.7
+y=148.5
+w=18
+h=18
+scale=1
+color=1 1 1 1
+visible=1
+group=Phone/Large/World Map
+layer=-7
+texture=vec:phone/X
+pack=
+uv=0 0 1 1
+
+[element]
+mode=menus
+type=text
+name=Hide
+anchor=4
+x=-179
+y=148.5
+w=0
+h=32
+scale=0.460938
+color=0.9373 1.0000 0.8588 1
+visible=1
+group=Phone/Large/World Map
+layer=-7
+font=IBMPlexMono-SemiBold
+text={map.toggle.action}
+align=0
+
+[element]
+mode=menus
+type=image
+name=A icon
+anchor=4
+x=-38
+y=148.5
+w=18
+h=18
+scale=1
+color=1 1 1 1
+visible=1
+group=Phone/Large/World Map
+layer=-7
+texture=vec:phone/A
+pack=
+uv=0 0 1 1
+
+[element]
+mode=menus
+type=text
+name=GPS
+anchor=4
+x=-26
+y=148.5
+w=0
+h=32
+scale=0.460938
+color=0.9373 1.0000 0.8588 1
+visible=1
+group=Phone/Large/World Map
+layer=-7
+font=IBMPlexMono-SemiBold
+text={map.gps.short}
+align=0
+
+[element]
+mode=menus
+type=text
+name=Back
+anchor=4
+x=200
+y=148.5
+w=0
+h=32
+scale=0.460938
+color=0.9373 1.0000 0.8588 1
+visible=1
+group=Phone/Large/World Map
+layer=-7
+font=IBMPlexMono-SemiBold
+text=Back
+align=2
+
+[element]
+mode=menus
+type=image
+name=B icon
+anchor=4
+x=159.6
+y=148.5
+w=18
+h=18
+scale=1
+color=1 1 1 1
+visible=1
+group=Phone/Large/World Map
+layer=-7
+texture=vec:phone/B
+pack=
+uv=0 0 1 1
+
+[page]
+group=Phone/Large/World Map
+start=0
+selcolor=0 1 1 1 1
+dedicated=1
+title=World Map
+frame=0 0 428 321
+frameto=0 0 533.333 400
+frameclip=1
+frametoken=phone.large.box
+
+[element]
+mode=menus
+type=shape
+name=Case
+anchor=4
+x=0
+y=0
+w=434
+h=327
+scale=1
+color=0.1804 0.2275 0.1490 1
+visible=1
 group=Phone/Large/Walkie Talkie
 layer=-10
 shape=8 8 8 8 1
