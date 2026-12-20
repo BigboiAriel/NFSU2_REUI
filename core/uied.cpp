@@ -3609,7 +3609,7 @@ static void PanelBody() {
         static char importPath[260] = "phone_layout.txt";
         if (ImGui::Button("Import pages")) {
             std::string p = importPath;
-            if (p.find(':') == std::string::npos && (p.empty() || (p[0] != '\\' && p[0] != '/'))) p = (dataDir.empty() ? g_dir + "\\REUI\\" : dataDir) + p;   // (plain names: in REUI\\)
+            if (p.find(':') == std::string::npos && (p.empty() || (p[0] != '\\' && p[0] != '/'))) { std::string d = dataDir.empty() ? g_dir + "\\REUI\\" : dataDir; if (d.back() != '\\' && d.back() != '/') d += '\\'; p = d + p; }   // (plain names: in REUI\\)
             int n = 0;
             if (ImportPages(p, &n)) { g_dirty = true; Log("ui editor: imported %d pages from %s", n, p.c_str()); g_prefabMsg = "imported " + std::to_string(n) + " pages (Save to keep them)"; }
             else { Log("ui editor: couldn't import pages from %s", p.c_str()); g_prefabMsg = "couldn't import pages from " + p; }
