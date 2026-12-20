@@ -139,6 +139,7 @@ namespace uied {
     bool MenuIsOpen();
     void MenuFrame(const MenuInput& held, double dt);  // every frame while open: held buttons (repeat is handled here)
     std::vector<std::string> MenuPages();
+    int ImportPagesFile(const std::string& path);   // adds a layout file's pages (same names replaced); pages added, or -1
     std::string MenuPausePage();                       // the page that replaces the game's pause menu ("" none)
     std::string MenuPauseOptionsPage();                // ... its Options screen ("" none)
     std::string MenuConfirmPage();                     // ... the game's Yes / No dialogs ("" none)

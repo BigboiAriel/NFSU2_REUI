@@ -2,7 +2,7 @@
 // HUD layouts) in a loop without starting NFSU2. Linux build: tools/harness/build.sh.
 //
 //   reui_shot --layout <file> --out <png> [--size 2560x1440] [--page <menu page> | --mode <0..5>] [--tokens <file>]
-//             [--input "down,down,accept,..."] [--frames 90] [--data <dir>] [--prefabs <dir>] [--bg rrggbbaa]
+//             [--input "down,down,accept,..."] [--frames 90] [--data <dir>] [--import <layout file>] [--prefabs <dir>] [--bg rrggbbaa]
 //             [--fonts <dir>]   (TrueType / OpenType files there are the layout's fonts, by file name without .ttf)
 //             [--list]          (prints the layout's menu pages and exits)
 //
@@ -30,12 +30,13 @@ static void LogLine(const char* s) { fprintf(stderr, "[reui] %s\n", s); }
 
 int main(int argc, char** argv) {
     std::string fonts, layout, out = "shot.png", page, tokens, input, data = "/tmp/reui_shot/", prefabs = "/tmp/reui_shot/prefabs/";
+    std::vector<std::string> imports;
     int W = 2560, H = 1440, mode = -1, frames = 90; uint32_t bg = 0xFF101010; bool list = false;
     for (int i = 1; i < argc; ++i) {
         std::string a = argv[i]; auto next = [&]() { return i + 1 < argc ? std::string(argv[++i]) : std::string(); };
         if (a == "--layout") layout = next(); else if (a == "--out") out = next(); else if (a == "--page") page = next();
         else if (a == "--mode") mode = atoi(next().c_str()); else if (a == "--tokens") tokens = next(); else if (a == "--input") input = next();
-        else if (a == "--frames") frames = atoi(next().c_str()); else if (a == "--data") data = next(); else if (a == "--prefabs") prefabs = next();
+        else if (a == "--frames") frames = atoi(next().c_str()); else if (a == "--data") data = next(); else if (a == "--import") imports.push_back(next()); else if (a == "--prefabs") prefabs = next();
         else if (a == "--size") { std::string s = next(); sscanf(s.c_str(), "%dx%d", &W, &H); }
         else if (a == "--bg") { unsigned v = (unsigned)strtoul(next().c_str(), nullptr, 16); bg = (v >> 24) | ((v >> 8) & 0xFF00) | ((v << 8) & 0xFF0000) | (v << 24); }
         else if (a == "--list") list = true;
@@ -70,6 +71,7 @@ int main(int argc, char** argv) {
     CreateDirectoryA(data.c_str(), nullptr); CreateDirectoryA(prefabs.c_str(), nullptr);
     uied::tokens = [](const std::string& k, std::string& o) { auto it = g_tokens.find(k); if (it == g_tokens.end()) return false; o = it->second; return true; };
     uied::Init("/tmp/reui_shot", layout, LogLine);
+    for (auto& p : imports) printf("import %s: %d pages\n", p.c_str(), uied::ImportPagesFile(p));
     if (list) { for (auto& p : uied::MenuPages()) printf("%s\n", p.c_str()); return 0; }
     std::this_thread::sleep_for(std::chrono::milliseconds(150));   // the (empty) asset scan runs on a thread
 
