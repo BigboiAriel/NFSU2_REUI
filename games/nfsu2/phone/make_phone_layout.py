@@ -550,7 +550,75 @@ def career_large():
     icon(g, "B icon", LX(414) - 4 * 7.1 - 12, y, 18, "B", layer=-7)
     page(g, (428, 321), SPOT_LARGE, "phone.large.box", "Career")
 
+def large_nav_ab(g, left="Select", right="Back"):
+    y = LY(309)
+    shape(g, "Nav bar", 0, y, 428, 24, hexc("#111a0d"), r=(0, 0, 4, 4), layer=-8)
+    shape(g, "Nav bar line", 0, LY(297), 428, 1, c((184, 237, 114), 0.35), layer=-8)
+    icon(g, "A icon", LX(21.3), y, 18, "A", layer=-7)
+    text(g, "Select", LX(35), y, left, MONO, 11.8, hexc("#efffdb"), layer=-7)
+    shape(g, "Diamond", 0, y, 6, 6, hexc("#bce889", 0), hexc("#bce889"), 1, rot=45, layer=-7)
+    text(g, "Back", LX(414), y, right, MONO, 11.8, hexc("#efffdb"), align=2, layer=-7)
+    icon(g, "B icon", LX(414) - len(right) * 7.1 - 12, y, 18, "B", layer=-7)
+
+def players_large():
+    """Players (large): everyone in the session, nearest first (the Living mod's list players.rows: blip colour, name,
+    what they're doing, distance); A opens a player's page."""
+    g = "Phone/Large/Players"
+    large_chrome(g, "Players", "players", "Back", hint=False, nav=False)
+    W = 428
+    shape(g, "Back", 0, LY((45.9 + 297) / 2), W, 297 - 45.9, hexc("#141e0f", 0.85), layer=-8)
+    x0, w = LX(17), W - 34
+    by = LY(51.8 + 12.8)
+    shape(g, "Title bar", 0, by, w, 25.6, hexc("#1b2614"), hexc("#627b45"), 1, (4, 4, 4, 4), layer=-6)
+    text(g, "Title", 0, by, "{players.title}", SANS_B, 11.2, hexc("#d8ff8b"), align=1, layer=-5)
+    text(g, "Empty", 0, LY(170), "{players.empty}", SANS_M, 11.2, SUB, align=1, layer=-5)
+    gg = g + "/List"
+    top = LY(51.8 + 25.6 + 4.8)
+    rh, gap = 25.6, 3.2
+    cy = top + rh / 2
+    shape(gg, "Row", 0, cy, w, rh, hexc("#151e10"), hexc("#3e5030"), 1, (4, 4, 4, 4))
+    shape(gg, "Row (selected)", 0, cy, w, rh, hexc("#34451f"), hexc("#dfff8b"), 1.5, (4, 4, 4, 4), selonly=1)
+    icon(gg, "Blip", x0 + 12, cy, 8, "dot", "1 1 1 1", role="icon")
+    text(gg, "Name", x0 + 24, cy, "{item}", SANS_B, 11.2, TXT, role="label")
+    text(gg, "Status", x0 + 150, cy, "{item.status}", SANS_M, 9.6, SUB)
+    text(gg, "Distance", x0 + w - 8, cy, "{item.dist}", MONO, 9.6, SUB, align=2)
+    rows = int((LY(290.6) - top + gap) // (rh + gap))
+    grid(gg, "list:players.rows", 1, rows, w, rows * rh + (rows - 1) * gap, x0, top, w, rh, spy=gap)
+    large_nav_ab(g)
+    page(g, (428, 321), SPOT_LARGE, "phone.large.box", "Players")
+
+def player_large():
+    """A player's page (large): name, what they're doing, where; Teleport, Spectate / Stop watching; the last result."""
+    g = "Phone/Large/Players player"
+    large_chrome(g, "Players", "players", "Back", hint=False, nav=False)
+    W = 428
+    shape(g, "Back", 0, LY((45.9 + 297) / 2), W, 297 - 45.9, hexc("#141e0f", 0.85), layer=-8)
+    x0, w = LX(17), W - 34
+    by = LY(51.8 + 12.8)
+    shape(g, "Title bar", 0, by, w, 25.6, hexc("#1b2614"), hexc("#627b45"), 1, (4, 4, 4, 4), layer=-6)
+    text(g, "Name", 0, by, "{players.sel.name}", SANS_B, 12.8, hexc("#e1ffa4"), align=1, layer=-5)
+    for i, (lab, tok) in enumerate((("Status", "{players.sel.status}"), ("Where", "{players.sel.where}"))):
+        y = LY(51.8 + 25.6 + 6 + 12.8 + i * 28.8)
+        shape(g, f"{lab} row", 0, y, w, 25.6, hexc("#151e10"), hexc("#3e5030"), 1, (4, 4, 4, 4), layer=-6)
+        text(g, f"{lab} label", x0 + 12.8, y, lab + ":", SANS_M, 11.2, hexc("#edf4e2"), layer=-5)
+        text(g, f"{lab} value", x0 + w - 6.4, y, tok, SANS_B, 11.2, hexc("#d8ff8b"), align=2, layer=-5)
+    gg = g + "/Actions"
+    top = LY(51.8 + 25.6 + 6 + 2 * 28.8 + 8)
+    bh, gap = 34, 6
+    cy = top + bh / 2
+    shape(gg, "Box", 0, cy, w, bh, hexc("#151e10"), hexc("#79934f"), 1, (4, 4, 4, 4))
+    shape(gg, "Box (selected)", 0, cy, w, bh, hexc("#34451f"), hexc("#dfff8b"), 1.5, (4, 4, 4, 4), selonly=1)
+    text(gg, "Action", x0 + 12, cy - 6, "{item}", SANS_B, 12, TXT, role="label")
+    text(gg, "What", x0 + 12, cy + 7, "{item.desc}", SANS_M, 9.6, SUB)
+    icon(gg, "Chevron", x0 + w - 12, cy, 12, "chevron", hexc("#c4f677"))
+    grid(gg, "list:players.actions", 1, 2, w, 2 * bh + gap, x0, top, w, bh, spy=gap)
+    text(g, "Note", x0, LY(282), "{players.sel.note}", MONO, 9.6, SUB, layer=-5)
+    large_nav_ab(g)
+    page(g, (428, 321), SPOT_LARGE, "phone.large.box", "{players.sel.name}")
+
 walkie_compact_home()
+players_large()
+player_large()
 career_large()
 inbox_mini()
 inbox_message_large()
