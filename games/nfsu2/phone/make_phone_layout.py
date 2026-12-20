@@ -7,6 +7,8 @@ mod can move them live with the values phone.compact.box / phone.mini.box / phon
 
 Fonts (REUI\\fonts): SpaceGrotesk-Bold, SpaceGrotesk-Medium, IBMPlexMono-SemiBold. Icons (REUI\\vector\\phone): the
 phone's SVGs (vector/phone in this folder).
+Page names (UniPad's Phone controls go by them): Phone/Mini/<x> and Phone/Compact/<x> are small (LB / RB, you keep
+driving), Phone/Large/<x> large (A / B); a hold of D-pad Up switches Phone/Large/<x> and Phone/Compact/<x>.
 Usage: make_phone_layout.py [out.txt]
 """
 import sys
@@ -83,7 +85,7 @@ def compact_chrome(g, title, title_icon, right_label):
     return top + 35, bot - 35          # the content area between the bars
 
 def walkie_compact_home():
-    g = "Phone/Walkie compact"
+    g = "Phone/Compact/Walkie Talkie"
     y0, y1 = compact_chrome(g, "Walkie Talkie", "walkie-talkie", "Close")
     # the channel boxes: a grid of the mod's list walkie.home (label, .icon, .desc), the large app's rounded boxes
     gg = g + "/Channels"
@@ -108,7 +110,7 @@ def walkie_compact_home():
 
 def walkie_compact_channel():
     """A channel: info line + players (mic, name, distance / volume / state) in the see-through box, Mute / Leave under it."""
-    g = "Phone/Walkie compact channel"
+    g = "Phone/Compact/Walkie Talkie channel"
     y0, y1 = compact_chrome(g, "{walkie.channel}", "walkie-talkie", "Back")
     gg = g + "/Players"
     x0, w, rh = -151.5, 303, 32
@@ -135,7 +137,7 @@ def walkie_compact_channel():
 
 def mini_main_menu():
     """The mini phone's main menu: 3 x 2 app tiles (the mod's list phone.apps: label, .icon), status bar, nav bar."""
-    g = "Phone/Main menu"
+    g = "Phone/Mini/Main menu"
     W, H = 428, 321
     shape(g, "Case", 0, 0, W, H, hexc("#111411"), hexc("#111311"), 1, (8, 8, 8, 8), layer=-10)
     shape(g, "Wallpaper", 0, 0, W - 6, H - 6, hexc("#26361c"), r=(5, 5, 5, 5), layer=-9)

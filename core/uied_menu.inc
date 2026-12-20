@@ -341,7 +341,7 @@ static std::vector<GItem> GridItemsAll(const Widget& w) {
         for (int i = 1; i <= std::min(n, 1000); ++i) {
             GItem it; std::string k = key + "." + std::to_string(i); it.key = k;
             if (tokens) {
-                tokens(k, it.label); tokens(k + ".icon", it.icon);
+                tokens(k, it.label); tokens(k + ".icon", it.icon); tokens(k + ".action", it.action);   // (.action: page:<page> / back / close, as a tile's)
                 std::string c, o; int r, g, b;
                 if (tokens(k + ".color", c) && sscanf(c.c_str(), "%d %d %d", &r, &g, &b) == 3) { it.tint[0] = r / 255.f; it.tint[1] = g / 255.f; it.tint[2] = b / 255.f; it.hasTint = true; }
                 if (tokens(k + ".on", o) && !o.empty()) it.on = o != "0";
@@ -509,7 +509,12 @@ static void GridAccept(Widget& w) {
             if (s->run) { Snd(SND_ACCEPT); s->run(); return; }
         }
     }
-    if (Setting* s = SettingOf(w.bind)) { if (s->set) { s->set((float)st.sel); if (menuChanged) menuChanged(); Snd(SND_ACCEPT); return; } }
+    // a choice setting bound to the grid gets the item picked (a live list: the setting "list:<key>"); an item that also opens
+    // a page (its .action) opens it after (the phone: the mod learns which channel, then the channel page opens)
+    if (Setting* s = SettingOf(w.bind)) if (s->set) {
+        s->set((float)st.sel); if (menuChanged) menuChanged();
+        if (it.action.compare(0, 5, "page:") != 0 || !PageOf(it.action.substr(5))) { Snd(SND_ACCEPT); return; }
+    }
     if (it.action.compare(0, 5, "page:") == 0 && PageOf(it.action.substr(5))) { Snd(SND_ACCEPT); MenuGo(it.action.substr(5)); return; }
     if (it.action == "back") { MenuBack(); return; }
     if (it.action == "close") { Snd(SND_BACK); MenuClose(); return; }

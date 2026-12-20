@@ -379,7 +379,8 @@ messages; new GitHub repo (user creates it; sessions can't create repos). Rename
   with alpha), so grids, scrolling, shapes and text all follow.
 - **Live list item fields (2026-12-20).** In a grid bound to `list:<key>`, `{item.<field>}` in a piece's text is
   `<key>.N.<field>` (the phone lobby's car, class, rating...), and a piece's show-if `item.<field>` / `!item.<field>`
-  reads the item's own field (a HOST / PARTY tag only on that row).
+  reads the item's own field (a HOST / PARTY tag only on that row). `<key>.N.action` (page:<page> / back / close) is the
+  item's action, as a tile's; a choice setting named `list:<key>` gets the picked item's index first (then the page opens).
 - **Screenshot harness (2026-12-20).** tools/harness: `reui_shot` builds core/ for Linux with a software renderer and
   draws a layout's menu page / HUD mode to a PNG (tokens from a file, menu input, TrueType fonts) - pages checked in a
   loop without the game. No game textures / FEng fonts there yet.
