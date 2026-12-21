@@ -217,6 +217,101 @@ def large_chrome(g, title, title_icon, right_label, hint=True, nav=True):
     text(g, "Back", LX(414), LY(309), right_label, MONO, 11.8, hexc("#efffdb"), align=2, layer=-7)
     icon(g, "B icon", LX(414) - len(right_label) * 7.1 - 12, LY(309), 18, "B", layer=-7)
 
+
+def party_large():
+    """Party (large): the banner (name · members / 6, who leads; the Living mod's party.banner / .sub), the members
+    (party.rows: blip, name, LEAD tag, status, distance; A opens a member's page), the buttons (party.buttons: Create
+    party / Invite players / Leave party in red) and the last result (party.note)."""
+    g = "Phone/Large/Party"
+    large_chrome(g, "Party", "party", "Back", hint=False, nav=False)
+    W = 428
+    shape(g, "Back", 0, LY((45.9 + 297) / 2), W, 297 - 45.9, hexc("#141e0f", 0.85), layer=-8)
+    x0, w = LX(17), W - 34
+    bh = 36
+    by = LY(51.8 + bh / 2)
+    shape(g, "Banner", 0, by, w, bh, hexc("#1b2614"), hexc("#627b45"), 1, (4, 4, 4, 4), layer=-6)
+    text(g, "Banner name", x0 + 8, by - 7, "{party.banner}", SANS_B, 11.2, hexc("#d8ff8b"), layer=-5)
+    text(g, "Banner sub", x0 + 8, by + 8, "{party.sub}", SANS_M, 9.6, SUB, layer=-5)
+    gg = g + "/Members"
+    top = LY(51.8 + bh + 4.8)
+    rh, gap = 25.6, 3.2
+    cy = top + rh / 2
+    shape(gg, "Row", 0, cy, w, rh, hexc("#151e10"), hexc("#3e5030"), 1, (4, 4, 4, 4))
+    shape(gg, "Row (selected)", 0, cy, w, rh, hexc("#34451f"), hexc("#dfff8b"), 1.5, (4, 4, 4, 4), selonly=1)
+    icon(gg, "Blip", x0 + 12, cy, 8, "dot", "1 1 1 1", role="icon")
+    text(gg, "Name", x0 + 24, cy, "{item}", SANS_B, 11.2, TXT, role="label")
+    shape(gg, "Lead tag", x0 + 128, cy, 26, 11, hexc("#d3ff67"), r=(2, 2, 2, 2), showif="item.tag")
+    text(gg, "Lead", x0 + 128, cy, "{item.tag}", MONO, 7.2, hexc("#1b290d"), align=1, showif="item.tag")
+    text(gg, "Status", x0 + 150, cy, "{item.status}", SANS_M, 9.6, SUB)
+    text(gg, "Distance", x0 + w - 8, cy, "{item.dist}", MONO, 9.6, SUB, align=2)
+    grid(gg, "list:party.rows", 1, 5, w, 5 * rh + 4 * gap, x0, top, w, rh, spy=gap)
+    text(g, "Note", x0, LY(258), "{party.note}", MONO, 9.6, SUB, layer=-5)
+    gb = g + "/Buttons"
+    bw2, bh2 = (w - 5) / 2, 24
+    by2 = LY(280)
+    bx2 = x0 + bw2 / 2
+    shape(gb, "Button", bx2, by2, bw2, bh2, hexc("#151e10"), hexc("#79934f"), 1, (4, 4, 4, 4), showif="!item.red")
+    shape(gb, "Button red", bx2, by2, bw2, bh2, hexc("#1e1310"), hexc("#9c5a52"), 1, (4, 4, 4, 4), showif="item.red")
+    shape(gb, "Button (selected)", bx2, by2, bw2, bh2, hexc("#34451f"), hexc("#dfff8b"), 1.5, (4, 4, 4, 4), selonly=1, showif="!item.red")
+    shape(gb, "Button red (selected)", bx2, by2, bw2, bh2, hexc("#4a1f1a"), hexc("#ff8a80"), 1.5, (4, 4, 4, 4), selonly=1, showif="item.red")
+    icon(gb, "Plus", bx2 - 52, by2, 11, "plus", hexc("#d3ff67"), showif="item.plain")
+    text(gb, "Label", bx2 + 4, by2, "{item}", SANS_B, 11, TXT, align=1, role="label", showif="!item.red")
+    text(gb, "Label red", bx2, by2, "{item}", SANS_B, 11, hexc("#ffaaa2"), align=1, showif="item.red")
+    grid(gb, "list:party.buttons", 2, 1, w, bh2 + 2, x0, by2 - bh2 / 2 - 1, bw2 + 5, bh2 + 2)
+    large_nav_ab(g)
+    page(g, (428, 321), SPOT_LARGE, "phone.large.box", "Party")
+
+def party_invite_large():
+    """Invite players (large): the session's players who aren't in your party (party.inv: blip, name, another party's
+    tag, Invite / Invited... / In a party / Full); A invites (party.inv.pick)."""
+    g = "Phone/Large/Party invite"
+    large_chrome(g, "Party", "party", "Back", hint=False, nav=False)
+    W = 428
+    shape(g, "Back", 0, LY((45.9 + 297) / 2), W, 297 - 45.9, hexc("#141e0f", 0.85), layer=-8)
+    x0, w = LX(17), W - 34
+    by = LY(51.8 + 12.8)
+    shape(g, "Title bar", 0, by, w, 25.6, hexc("#1b2614"), hexc("#627b45"), 1, (4, 4, 4, 4), layer=-6)
+    text(g, "Title", 0, by, "Invite players", SANS_B, 12.8, hexc("#e1ffa4"), align=1, layer=-5)
+    text(g, "What", x0 + 2, LY(87), "{party.inv.title}", SANS_M, 9.6, SUB, layer=-5)
+    text(g, "Empty", 0, LY(160), "{party.inv.empty}", SANS_M, 11.2, SUB, align=1, layer=-5)
+    gg = g + "/List"
+    top = LY(97)
+    rh, gap = 25.6, 3.2
+    cy = top + rh / 2
+    shape(gg, "Row", 0, cy, w, rh, hexc("#151e10"), hexc("#3e5030"), 1, (4, 4, 4, 4))
+    shape(gg, "Row (selected)", 0, cy, w, rh, hexc("#34451f"), hexc("#dfff8b"), 1.5, (4, 4, 4, 4), selonly=1)
+    icon(gg, "Blip", x0 + 12, cy, 8, "dot", "1 1 1 1", role="icon")
+    text(gg, "Name", x0 + 24, cy, "{item}", SANS_B, 11.2, TXT, role="label")
+    text(gg, "Their party", x0 + 150, cy, "{item.tag}", MONO, 8.8, hexc("#5ad8e6"))
+    text(gg, "State", x0 + w - 8, cy, "{item.state}", MONO, 9.6, hexc("#d8ff8b"), align=2)
+    text(g, "Note", x0, LY(285), "{party.note}", MONO, 9.6, SUB, layer=-5)
+    rows = int((LY(276) - top + gap) // (rh + gap))
+    grid(gg, "list:party.inv", 1, rows, w, rows * rh + (rows - 1) * gap, x0, top, w, rh, spy=gap)
+    large_nav_ab(g)
+    page(g, (428, 321), SPOT_LARGE, "phone.large.box", "Invite players")
+
+def invite_mini():
+    """A party invite (mini pop-up, 6 s; UniPad opens it): who invited you to which party; hold Left to join, hold
+    Right to decline; LB opens the Inbox, RB later (UniPad: party.popup.from / .name, the time left .fill 0..1, the
+    hold .hold 0..1 while .holding)."""
+    g = "Phone/Mini/Invite"
+    y0, y1 = mini_chrome(g, "Party", "party", "Inbox", "Later")
+    x0, w = -214 + 3 + 17, 428 - 6 - 34
+    cy = (y0 + y1) / 2
+    shape(g, "Card", 0, cy - 6, w, 124, hexc("#1b2614"), hexc("#627b45"), 1, (4, 4, 4, 4), layer=-6)
+    icon(g, "Icon", x0 + 22, cy - 48, 18, "party", hexc("#d3ff67"), layer=-5)
+    text(g, "Heading", x0 + 40, cy - 48, "Party invite", SANS_B, 15, hexc("#d8ff8b"), layer=-5)
+    text(g, "From", x0 + 14, cy - 22, "{party.popup.from} invited you to", SANS_M, 13, TXT, layer=-5)
+    text(g, "Name", x0 + 14, cy - 2, "{party.popup.name}", SANS_B, 14, hexc("#e1ffa4"), layer=-5)
+    icon(g, "Left", x0 + 22, cy + 26, 16, "DPadLeft", layer=-5)
+    text(g, "Accept", x0 + 34, cy + 26, "Hold to join", MONO, 11, hexc("#d8ff8b"), layer=-5)
+    icon(g, "Right", x0 + w - 22, cy + 26, 16, "DPadRight", layer=-5)
+    text(g, "Decline", x0 + w - 34, cy + 26, "Hold to decline", MONO, 11, hexc("#ffaaa2"), align=2, layer=-5)
+    shape(g, "Hold", 0, cy + 42, w - 28, 3, hexc("#d3ff67"), r=(1.5, 1.5, 1.5, 1.5), layer=-5, bind="party.popup.hold", bindkind=1, bindrange="0 1", showif="party.popup.holding")
+    shape(g, "Time track", 0, cy + 52, w - 28, 4, hexc("#2b3624"), r=(2, 2, 2, 2), layer=-6)
+    shape(g, "Time left", 0, cy + 52, w - 28, 4, hexc("#5ad8e6"), r=(2, 2, 2, 2), layer=-5, bind="party.popup.fill", bindkind=1, bindrange="0 1")
+    page(g, (428, 321), SPOT_MINI, "phone.mini.box", "Party invite")
+
 def walkie_large_home():
     g = "Phone/Large/Walkie Talkie"
     large_chrome(g, "Walkie Talkie", "walkie-talkie", "Back")
@@ -495,6 +590,18 @@ def inbox_message_large():
     elem(g, "text", "Subject", 0, 240 + LY(73.7 + 26), W - 19.2, 32, hexc("#edf4e2"), ["font=" + SANS_B, "text={inbox.msg.subject}", "align=0", "wrap=1"], scale=12.3 * EM / 32, layer=-4, anchor=1)
     shape(g, "Subject line", 0, LY(73.7 + 50), W - 19.2, 1.3, hexc("#465638"), layer=-4)
     elem(g, "text", "Body", 0, 240 + LY(73.7 + 58), W - 19.2, 32, hexc("#edf4e2"), ["font=" + SANS_M, "text={inbox.msg.body}", "align=0", "wrap=1"], scale=em * EM / 32, layer=-4, anchor=1)
+    # a Session message's buttons (a party invite: Join / Decline - UniPad's inbox.msg.actions; none for the game's)
+    gb = g + "/Buttons"
+    bw2, bh2 = (W - 19.2 - 5) / 2, 24
+    by2, x0 = LY(280), LX(9.6)
+    bx2 = x0 + bw2 / 2
+    shape(gb, "Button", bx2, by2, bw2, bh2, hexc("#151e10"), hexc("#79934f"), 1, (4, 4, 4, 4), showif="!item.red")
+    shape(gb, "Button red", bx2, by2, bw2, bh2, hexc("#1e1310"), hexc("#9c5a52"), 1, (4, 4, 4, 4), showif="item.red")
+    shape(gb, "Button (selected)", bx2, by2, bw2, bh2, hexc("#34451f"), hexc("#dfff8b"), 1.5, (4, 4, 4, 4), selonly=1, showif="!item.red")
+    shape(gb, "Button red (selected)", bx2, by2, bw2, bh2, hexc("#4a1f1a"), hexc("#ff8a80"), 1.5, (4, 4, 4, 4), selonly=1, showif="item.red")
+    text(gb, "Label", bx2, by2, "{item}", SANS_B, 11, TXT, align=1, role="label", showif="!item.red")
+    text(gb, "Label red", bx2, by2, "{item}", SANS_B, 11, hexc("#ffaaa2"), align=1, showif="item.red")
+    grid(gb, "list:inbox.msg.actions", 2, 1, W - 19.2, bh2 + 2, x0, by2 - bh2 / 2 - 1, bw2 + 5, bh2 + 2)
     y = LY(309)
     shape(g, "Nav bar", 0, y, W, 24, hexc("#111a0d"), r=(0, 0, 4, 4), layer=-8)
     shape(g, "Nav bar line", 0, LY(297), W, 1, c((184, 237, 114), 0.35), layer=-8)
@@ -586,69 +693,75 @@ def players_large():
     icon(gg, "Blip", x0 + 12, cy, 8, "dot", "1 1 1 1", role="icon")
     text(gg, "Name", x0 + 24, cy, "{item}", SANS_B, 11.2, TXT, role="label")
     text(gg, "Status", x0 + 150, cy, "{item.status}", SANS_M, 9.6, SUB)
+    text(gg, "Party", x0 + w - 62, cy, "{item.tag}", MONO, 8.4, hexc("#5ad8e6"), align=2)   # (PARTY: yours; else their party's name)
     text(gg, "Distance", x0 + w - 8, cy, "{item.dist}", MONO, 9.6, SUB, align=2)
     rows = int((LY(290.6) - top + gap) // (rh + gap))
     grid(gg, "list:players.rows", 1, rows, w, rows * rh + (rows - 1) * gap, x0, top, w, rh, spy=gap)
     large_nav_ab(g)
     page(g, (428, 321), SPOT_LARGE, "phone.large.box", "Players")
 
-def player_large():
+def player_large(g="Phone/Large/Players player", pre="players", title="Players", ticon="players", nact=2):
     """A player's page (large): name; what they're doing and where; Set GPS, Invite to party; their car as the lobby's
     player card shows it (Career Stage, car + class, the class line, Acceleration / Top Speed / Handling / Visual
     rating in 10 steps - the Living mod's carinfo.cpp); the last result."""
-    g = "Phone/Large/Players player"
-    large_chrome(g, "Players", "players", "Back", hint=False, nav=False)
+    large_chrome(g, title, ticon, "Back", hint=False, nav=False)
+    sh = (nact - 2) * 16   # (more actions: the car's rows move down)
     W = 428
     shape(g, "Back", 0, LY((45.9 + 297) / 2), W, 297 - 45.9, hexc("#141e0f", 0.85), layer=-8)
     x0, w = LX(17), W - 34
     by = LY(51.8 + 12.8)
     shape(g, "Title bar", 0, by, w, 25.6, hexc("#1b2614"), hexc("#627b45"), 1, (4, 4, 4, 4), layer=-6)
-    text(g, "Name", 0, by, "{players.sel.name}", SANS_B, 12.8, hexc("#e1ffa4"), align=1, layer=-5)
+    text(g, "Name", 0, by, "{" + pre + ".sel.name}", SANS_B, 12.8, hexc("#e1ffa4"), align=1, layer=-5)
     cy = LY(81 + 11)
     shape(g, "Card", 0, cy, w, 22, hexc("#151e10"), hexc("#3e5030"), 1, (4, 4, 4, 4), layer=-6)
-    text(g, "Card text", x0 + 10, cy, "{players.sel.card}", SANS_M, 10.4, hexc("#edf4e2"), layer=-5)
+    text(g, "Card text", x0 + 10, cy, "{" + pre + ".sel.card}", SANS_M, 10.4, hexc("#edf4e2"), layer=-5)
     # Set GPS / Invite to party: label left, what it does on the right
     gg = g + "/Actions"
     top = LY(107)
-    bh, gap = 24, 4
+    bh, gap = (24, 4) if nact <= 2 else (20, 3)
     ay = top + bh / 2
     shape(gg, "Box", 0, ay, w, bh, hexc("#151e10"), hexc("#79934f"), 1, (4, 4, 4, 4))
     shape(gg, "Box (selected)", 0, ay, w, bh, hexc("#34451f"), hexc("#dfff8b"), 1.5, (4, 4, 4, 4), selonly=1)
-    text(gg, "Action", x0 + 12, ay, "{item}", SANS_B, 11.2, TXT, role="label")
+    text(gg, "Action", x0 + 12, ay, "{item}", SANS_B, 11.2, TXT, role="label", showif="!item.red")
+    text(gg, "Action red", x0 + 12, ay, "{item}", SANS_B, 11.2, hexc("#ffaaa2"), showif="item.red")
     text(gg, "What", x0 + w - 24, ay, "{item.desc}", SANS_M, 9.2, SUB, align=2)
     icon(gg, "Chevron", x0 + w - 11, ay, 10, "chevron", hexc("#c4f677"))
-    grid(gg, "list:players.actions", 1, 2, w, 2 * bh + gap, x0, top, w, bh, spy=gap)
+    grid(gg, f"list:{pre}.actions", 1, nact, w, nact * bh + (nact - 1) * gap, x0, top, w, bh, spy=gap)
     # their car
-    y = LY(168)
-    text(g, "Career", x0 + 2, y, "{players.sel.career}", SANS_M, 9.6, SUB, layer=-5)
-    shape(g, "Car divider", 0, LY(176), w, 1, hexc("#2b3624"), layer=-6)
-    y = LY(186)
-    text(g, "Car", x0 + 2, y, "{players.sel.car}", SANS_B, 11.2, TXT, layer=-5)
-    text(g, "Car class", x0 + w - 2, y, "{players.sel.carclass}", MONO, 10.4, hexc("#d8ff8b"), align=2, layer=-5)
-    text(g, "Class line", x0 + 2, LY(199), "{players.sel.classline}", SANS_M, 8.8, SUB, layer=-5)
+    y = LY(168 + sh)
+    text(g, "Career", x0 + 2, y, "{" + pre + ".sel.career}", SANS_M, 9.6, SUB, layer=-5)
+    shape(g, "Car divider", 0, LY(176 + sh), w, 1, hexc("#2b3624"), layer=-6)
+    y = LY(186 + sh)
+    text(g, "Car", x0 + 2, y, "{" + pre + ".sel.car}", SANS_B, 11.2, TXT, layer=-5)
+    text(g, "Car class", x0 + w - 2, y, "{" + pre + ".sel.carclass}", MONO, 10.4, hexc("#d8ff8b"), align=2, layer=-5)
+    text(g, "Class line", x0 + 2, LY(199 + sh), "{" + pre + ".sel.classline}", SANS_M, 8.8, SUB, layer=-5)
     tx, tw = x0 + w * 0.34, w * 0.66 - 34
     for i, (lab, k) in enumerate((("ACCELERATION", "a"), ("TOP SPEED", "t"), ("HANDLING", "h"), ("VISUAL RATING", "v"))):
-        y = LY(213 + i * 13)
+        y = LY(213 + sh + i * 13)
         text(g, f"{lab.title()} label", x0 + 2, y, lab, SANS_M, 8.8, SUB, layer=-5)
         if k != "v":   # performance: one solid bar, filled to its value (0..10) - user, 2026-12-20
             shape(g, f"{lab.title()} track", tx + tw / 2, y, tw, 5, hexc("#2b3624"), r=(2.5, 2.5, 2.5, 2.5), layer=-6)
             shape(g, f"{lab.title()} fill", tx + tw / 2, y, tw, 5, hexc("#d3ff67"), r=(2.5, 2.5, 2.5, 2.5), layer=-5,
-                  bind=f"players.sel.fill{k}", bindkind=1, bindrange="0 10")
-            text(g, f"{lab.title()} value", x0 + w - 2, y, "{players.sel.stat" + k + "}", MONO, 9.6, hexc("#d8ff8b"), align=2, layer=-5)
+                  bind=f"{pre}.sel.fill{k}", bindkind=1, bindrange="0 10")
+            text(g, f"{lab.title()} value", x0 + w - 2, y, "{" + pre + ".sel.stat" + k + "}", MONO, 9.6, hexc("#d8ff8b"), align=2, layer=-5)
             continue
         sw = (tw - 9 * 2) / 10   # the visual rating: 10 steps (as the game's 10 stars)
         for s_ in range(10):
             sx = tx + s_ * (sw + 2) + sw / 2
             shape(g, f"{lab.title()} step {s_ + 1} off", sx, y, sw, 5, hexc("#2b3624"), r=(1.5, 1.5, 1.5, 1.5), layer=-6)
-            shape(g, f"{lab.title()} step {s_ + 1}", sx, y, sw, 5, hexc("#d3ff67"), r=(1.5, 1.5, 1.5, 1.5), layer=-5, showif=f"players.sel.{k}{s_ + 1}")
-        text(g, f"{lab.title()} value", x0 + w - 2, y, "{players.sel.stat" + k + "}", MONO, 9.6, hexc("#d8ff8b"), align=2, layer=-5)
-    text(g, "Note", x0, LY(285), "{players.sel.note}", MONO, 9.6, SUB, layer=-5)
+            shape(g, f"{lab.title()} step {s_ + 1}", sx, y, sw, 5, hexc("#d3ff67"), r=(1.5, 1.5, 1.5, 1.5), layer=-5, showif=f"{pre}.sel.{k}{s_ + 1}")
+        text(g, f"{lab.title()} value", x0 + w - 2, y, "{" + pre + ".sel.stat" + k + "}", MONO, 9.6, hexc("#d8ff8b"), align=2, layer=-5)
+    text(g, "Note", x0, LY(285), "{" + pre + ".sel.note}", MONO, 9.6, SUB, layer=-5)
     large_nav_ab(g)
-    page(g, (428, 321), SPOT_LARGE, "phone.large.box", "{players.sel.name}")
+    page(g, (428, 321), SPOT_LARGE, "phone.large.box", "{" + pre + ".sel.name}")
 
 walkie_compact_home()
 players_large()
 player_large()
+player_large("Phone/Large/Party member", "party", "Party", "party", 3)
+party_large()
+party_invite_large()
+invite_mini()
 career_large()
 inbox_mini()
 inbox_message_large()
