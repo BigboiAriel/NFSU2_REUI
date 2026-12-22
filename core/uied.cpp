@@ -234,7 +234,22 @@ static std::string WrapText(const Font& f, const std::string& s, float maxW) {
     return out + line;
 }
 // draw s with its top-left at p, glyphs scaled by k (screen pixels per font pixel)
+static float g_slant = 0;   // (the text being drawn: its lean)
+static void DrawTextUpright(ImDrawList* dl, const Font& f, ImVec2 p, float k, ImU32 col, const std::string& s, int align, float boxW);
 static void DrawText(ImDrawList* dl, const Font& f, ImVec2 p, float k, ImU32 col, const std::string& s, int align, float boxW) {
+    if (g_slant == 0) { DrawTextUpright(dl, f, p, k, col, s, align, boxW); return; }
+    size_t start = 0; ImVec2 at = p;   // leaned: line by line, about each line's baseline
+    while (start <= s.size()) {
+        size_t e = s.find('\n', start); if (e == std::string::npos) e = s.size();
+        const int v0 = dl->VtxBuffer.Size;
+        DrawTextUpright(dl, f, at, k, col, s.substr(start, e - start), align, boxW);
+        const float base = at.y + f.line * k * 0.78f;
+        for (int i = v0; i < dl->VtxBuffer.Size; ++i) dl->VtxBuffer[i].pos.x += (base - dl->VtxBuffer[i].pos.y) * g_slant;
+        at.y += f.line * k;
+        start = e + 1;
+    }
+}
+static void DrawTextUpright(ImDrawList* dl, const Font& f, ImVec2 p, float k, ImU32 col, const std::string& s, int align, float boxW) {
     if (ImFont* im = VecFont(f)) {   // a vector font: line by line at its size on screen
         size_t start = 0; float y = p.y, size = f.line * k;
         while (start <= s.size()) {
@@ -274,6 +289,7 @@ static void DrawText(ImDrawList* dl, const Font& f, ImVec2 p, float k, ImU32 col
 }
 static std::string g_titleNow;   // {page.title}: the header text of the menu being drawn (ElemText sets it; "" = none)
 static std::string g_tokGroup;   // the group of the element being drawn (the menu {page.prompt...} values are of)
+static bool GridPageToken(const std::string& key, std::string& v);   // {menu.page} / {menu.pages}, menu.pageprev / menu.pagenext (uied_menu.inc)
 static bool PageToken(const std::string& key, std::string& v);   // {page.prompt...}: the menu's button prompts
 static std::string TitleFor(const std::string& group);           // {page.title}: the header text of a group's menu
 // {key} -> live value. In an element bound to leaderboard row N, {name} {pos} ... mean that row's ({rN.name} ...).
@@ -292,6 +308,7 @@ static std::string Expand(const std::string& s, int row = 0) {
                 std::string key = s.substr(i + 1, e - i - 1), v;
                 if (key.find('{') != std::string::npos) key = Expand(key, row);   // (its inner tokens)
                 if (key == "page.title") v = g_titleNow;
+                else if (key.compare(0, 9, "menu.page") == 0 && GridPageToken(key, v)) {}
                 else if (key == "menu.tile") v = std::to_string(MenuSelectedTile());   // (the open page's selected tile)
                 else if (key.compare(0, 11, "page.prompt") == 0) PageToken(key, v);
                 else if (key == "clock") { time_t now = time(nullptr); tm* lt = localtime(&now); char b[16]; strftime(b, sizeof b, "%H:%M", lt); v = b; }
@@ -350,6 +367,11 @@ struct Elem {
     bool wrap = false;                    // text: broken into lines to fit its box width (a game screen's long message)
     bool swapAnim = false;                // text: a change of its text animates as the game's help bar ticker does (the
                                           // name / cash: Fade_Out the old, Fade_In the new - SwapText)
+    float slant = 0;                      // text: leaned to the right, its top moved by this much of its height (0.2: an italic)
+    // attached to another element of its group (by name), as wide as that is now: attach 1 = starts attachGap after its end,
+    // 2 = ends attachGap before its start (a title's icon, a tag after a name). Not shown now: what that is attached to
+    // counts instead. fitTo: shapes - as wide as that text, fitPad more on each side (a tag's box)
+    int attach = 0; std::string attachTo, fitTo; float attachGap = 0, fitPad = 0;
     bool afterLabel = false;              // menus, a grid's piece: moves with the end of its tile's label text (a binding's icon)
     int tileKinds = 0;                    // menus, a grid's piece: the tiles it shows on (1 buttons, 2 sliders, 4 pickers, 8 bindings; 0 all)
     int tileParity = 0;                   // menus, a grid's piece: 0 every tile, 1 the 1st / 3rd / 5th..., 2 the 2nd / 4th... (striped rows)
@@ -603,6 +625,32 @@ static bool FollowBox(const Elem& e, GameObject& g, ImVec2& a, ImVec2& b) {
 // a followed picture's fade-in when its page comes up (by group + name: the menus draw copies)
 struct FollowFade { double called = -100, at = -100; bool pending = false; };
 static FollowFade& FollowFadeOf(const Elem& e) { static std::unordered_map<std::string, FollowFade> m; return m[e.group + '\x1f' + e.name]; }
+static std::vector<Elem>* g_drawList = nullptr;   // the elements being drawn now (where a shape's cutters are)
+static bool CondOk(const std::string& condIn, const std::string& group);
+static void ElemRect(Elem& e, ImVec2& a, ImVec2& b);
+static Elem* DrawnBy(const Elem& e, const std::string& name) {   // the element of its group called so, in what's being drawn
+    if (g_drawList) for (auto& o : *g_drawList) if (&o != &e && o.name == name && o.group == e.group) return &o;
+    return nullptr;
+}
+static void ElemAttach(Elem& e, ImVec2& a, ImVec2& b) {
+    const float k = Unit();
+    if (!e.fitTo.empty())
+        if (Elem* o = DrawnBy(e, e.fitTo)) {
+            const float w = (ElemSize(*o).x + 2 * e.fitPad) * k, c = (a.x + b.x) / 2;
+            a.x = c - w / 2; b.x = c + w / 2;
+        }
+    if (!e.attach || e.attachTo.empty()) return;
+    float gap = e.attachGap;
+    Elem* o = DrawnBy(e, e.attachTo);
+    for (int hops = 0; o && hops < 8 && !(o->visible && CondOk(o->showIf, o->group)); ++hops) {   // (hidden: on to what it's attached to)
+        if (o->attach != e.attach || o->attachTo.empty()) return;
+        o = DrawnBy(*o, o->attachTo);
+    }
+    if (!o) return;
+    ImVec2 ta, tb; ElemRect(*o, ta, tb);
+    const float w = b.x - a.x;
+    if (e.attach == 1) { a.x = tb.x + gap * k; b.x = a.x + w; } else { b.x = ta.x - gap * k; a.x = b.x - w; }
+}
 static void ElemRect(Elem& e, ImVec2& a, ImVec2& b) {
     if (e.follow && (e.type == E_IMAGE || e.type == E_SHAPE)) { GameObject g; if (FollowBox(e, g, a, b)) return; }
     ImVec2 ds = ImGui::GetIO().DisplaySize; float k = Unit();
@@ -613,6 +661,7 @@ static void ElemRect(Elem& e, ImVec2& a, ImVec2& b) {
     float px = (e.type == E_TEXT && e.w <= 0.f) ? e.align * 0.5f : ax;
     a = ImVec2(ax * ds.x + e.x * k - px * sz.x * k, ay * ds.y + e.y * k - ay * sz.y * k);
     b = ImVec2(a.x + sz.x * k, a.y + sz.y * k);
+    if (e.attach || !e.fitTo.empty()) ElemAttach(e, a, b);
 }
 // a new anchor without moving it on screen
 static void SetAnchorKeep(Elem& e, int na) {
@@ -675,6 +724,7 @@ static bool CondOk(const std::string& condIn, const std::string& group) {
         bool set = !v.empty() && v != "0";
         return neg ? !set : set;
     }
+    if (key.compare(0, 9, "menu.page") == 0 && GridPageToken(key, v)) { const bool on = Truthy(v); return neg ? !on : on; }
     if (anim::SimToken(key, v)) { const bool on = Truthy(v); return neg ? !on : on; }
     bool set = tokens && tokens(key, v) && Truthy(v);
     return neg ? !set : set;
@@ -962,7 +1012,6 @@ static void DrawWorldMap(ImDrawList* dl, Elem& e, ImVec2 a, ImVec2 b, ImU32 col,
 }
 
 // ---- shapes
-static std::vector<Elem>* g_drawList = nullptr;   // the elements being drawn now (where a shape's cutters are)
 // a grid's tiles' cutters as they were last drawn, by the grid's group: they cut shapes outside the grid too (an options
 // bar cutting its row's gap into the box behind the list), following the rows as they scroll. While a grid has a fresh set,
 // its cutter pieces themselves (the first tile's template) don't cut outside it
@@ -1675,6 +1724,7 @@ static void DrawElem(ImDrawList* dl, Elem& e, bool editing) {
         if (e.fontIdx >= 0 && e.swapAnim && !editing && SwapText(dl, e, a, b, col, s)) return;
         if (e.fontIdx >= 0) {
             const int v0 = dl->VtxBuffer.Size;
+            struct Lean { ~Lean() { g_slant = 0; } } lean; g_slant = e.slant;
             bool wipeClip = false;
             if (fxOn && fx.wipe > 0) { ImVec2 lo, hi; if (!WipeRect(fx.wipe, fxReveal, a, b, lo, hi)) return; dl->PushClipRect(lo, hi, true); wipeClip = true; }
             const float ku = Unit();
@@ -2274,6 +2324,9 @@ static void PutElemS(std::string& o, int m, const Elem& e) {   // one element as
     if (e.tileKinds) Pf(o, "tilekinds=%d\n", e.tileKinds);
     if (e.tileParity) Pf(o, "tileparity=%d\n", e.tileParity);
     if (e.afterLabel) Pf(o, "afterlabel=1\n");
+    if (e.slant != 0) Pf(o, "slant=%g\n", e.slant);
+    if (e.attach) Pf(o, "attach=%d %g;%s\n", e.attach, e.attachGap, Esc(e.attachTo).c_str());
+    if (!e.fitTo.empty()) Pf(o, "fit=%g;%s\n", e.fitPad, Esc(e.fitTo).c_str());
     if (e.wrap) Pf(o, "wrap=1\n");
     if (e.swapAnim) Pf(o, "swapanim=1\n");
     if (!e.showIf.empty()) Pf(o, "showif=%s\n", e.showIf.c_str());
@@ -2371,6 +2424,9 @@ static void ElemKey(Elem& e, const std::string& k, const std::string& v) {   // 
     else if (k == "tileparity") e.tileParity = std::max(0, std::min(2, atoi(v.c_str())));
     else if (k == "afterlabel") e.afterLabel = atoi(v.c_str()) != 0;
     else if (k == "wrap") e.wrap = atoi(v.c_str()) != 0;
+    else if (k == "slant") e.slant = std::max(-1.f, std::min(1.f, (float)atof(v.c_str())));
+    else if (k == "attach") { size_t sc = v.find(';'); sscanf(v.c_str(), "%d %f", &e.attach, &e.attachGap); e.attach = std::max(0, std::min(2, e.attach)); e.attachTo = sc == std::string::npos ? "" : Unesc(v.substr(sc + 1)); }
+    else if (k == "fit") { size_t sc = v.find(';'); e.fitPad = (float)atof(v.c_str()); e.fitTo = sc == std::string::npos ? "" : Unesc(v.substr(sc + 1)); }
     else if (k == "swapanim") e.swapAnim = atoi(v.c_str()) != 0;
     else if (k == "kit") e.kit = Unesc(v);
     else if (k == "showif") e.showIf = v;

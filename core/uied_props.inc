@@ -127,6 +127,7 @@ static void PTextSection(Elem& e) {
     PIndent();
     if (ImGui::Checkbox("wrap", &e.wrap)) g_dirty = true;
     PTip("Break the text into lines to fit the box width (Size's W) - a long message from the game.");
+    { bool it = e.slant != 0; ImGui::SameLine(); if (ImGui::Checkbox("italic", &it)) { e.slant = it ? 0.2f : 0.f; g_dirty = true; } }
     ImGui::SameLine(); if (ImGui::Checkbox("animate changes", &e.swapAnim)) g_dirty = true;
     PTip("When its text changes, the old text shrinks and fades out while the new one grows and fades in\n(0.32 s) - the game's help bar swapping the profile name and the cash ({bar.ticker}).");
 }
@@ -295,7 +296,7 @@ static void PApplyChanged(const Elem& was, const Elem& now, const std::vector<El
 #define PG(f) if (!SameGrad(was.f, now.f)) for (Elem* o : P) o->f = now.f;
     PA(rad) PF(radLink) PF(stroke) PF(strokeAlign) PA(col) PF(colTok) PF(colTokA) PA(fillCol) PF(fillTok) PF(fillTokA) PG(strokeGrad) PG(fillGrad)
     PF(cut) PF(merge) PF(cutTarget) PF(cutGap) PF(follow)
-    PF(text) PF(font) PF(fontIdx) PF(scale) PF(align) PF(wrap) PF(swapAnim)
+    PF(text) PF(font) PF(fontIdx) PF(scale) PF(align) PF(wrap) PF(slant) PF(attach) PF(attachTo) PF(attachGap) PF(fitTo) PF(fitPad) PF(swapAnim)
     PF(tex) PF(pack) PF(texIdx) PF(u0) PF(v0) PF(u1) PF(v1) PF(clipTo) PA(clipBox) PF(circle) PF(additive) PF(minimap) PF(worldMap) PF(mapZoom) PF(mapBlip) PF(mapPlayer)
     PF(showIf) PF(tint) PF(row) PF(hiMine) PA(hiCol) PF(hiTok) PF(hiTokA)
     PF(bindKind) PF(bind) PF(bindMin) PF(bindMax) PF(rotMin) PF(rotMax) PF(cutLo) PF(cutHi)

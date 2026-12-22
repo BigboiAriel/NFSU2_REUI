@@ -63,6 +63,9 @@ struct Widget {
     bool vertical = false;               // carousel: its tiles in one column (rows of them on screen), up / down scroll it
                                          // (the game's Body Parts list)
     float stagger = 0;                   // grids: each tile's In waits this much longer than the one before (ms; 0: together)
+    bool paged = false;                  // grids: tiles past cols x rows go on pages side by side (left / right past the edge
+                                         // turns the page, up / down stays on it), not on rows below; its pieces with the role
+                                         // "empty" show in a page's free places
     std::string moveCmd;                 // grids: a host command run as the cursor moves ({tile}: where to; Joy Ride: the movie's
                                          // own list follows - "fe:@mcRowControlArea.mcRowControl.setIndex({tile})", which plays its sound)
 };
@@ -482,6 +485,11 @@ static std::vector<GSlot> GridLayout(const Widget& w, int n) {
     std::vector<GSlot> v; v.reserve(n);
     int cols = std::max(1, w.cols), r = 0, c = 0;
     if (w.type == W_CAROUSEL) { for (int i = 0; i < n; ++i) v.push_back(w.vertical ? GSlot{i, 0, 1} : GSlot{0, i, 1}); return v; }   // (one row / column)
+    if (w.type == W_GRID && w.paged) {
+        const int per = cols * std::max(1, w.rows);
+        for (int i = 0; i < n; ++i) v.push_back({i % per / cols, i / per * cols + i % cols, 1});
+        return v;
+    }
     for (int i = 0; i < n; ++i) {
         if (GridWide(w, i)) { if (c > 0) { ++r; c = 0; } v.push_back({r, 0, cols}); ++r; continue; }
         v.push_back({r, c, 1});
@@ -489,9 +497,11 @@ static std::vector<GSlot> GridLayout(const Widget& w, int n) {
     }
     return v;
 }
-static int GridRowsOf(const std::vector<GSlot>& L) { return L.empty() ? 0 : L.back().row + 1; }
+static int GridRowsOf(const std::vector<GSlot>& L) { int r = 0; for (auto& s : L) r = std::max(r, s.row + 1); return r; }
+static bool GridPaged(const Widget& w) { return w.type == W_GRID && w.paged; }
 // how many cells a row's tiles are moved across (a short row, starting from the centre / right)
 static float GridRowShift(const Widget& w, const std::vector<GSlot>& L, int row) {
+    if (GridPaged(w)) return 0.f;
     int cols = std::max(1, w.cols), in = 0;
     for (auto& s : L) if (s.row == row) in += s.span;
     return in <= 0 ? 0.f : (cols - std::min(cols, in)) * 0.5f * std::max(0, std::min(2, w.startAt));
@@ -551,6 +561,7 @@ static void GridKeepVisible(const Widget& w, MenuState::GridSt& st, int count) {
         return;
     }
     int rows = std::max(1, w.rows);
+    if (GridPaged(w)) { st.top = st.sel >= 0 && st.sel < count ? st.sel / (rows * std::max(1, w.cols)) : 0; return; }   // (its page)
     auto L = GridLayout(w, count);
     int total = GridRowsOf(L), r = st.sel >= 0 && st.sel < count ? L[st.sel].row : 0;
     if (r < st.top) st.top = r;
@@ -588,12 +599,16 @@ static bool GridMove(Widget& w, int dx, int dy) {
             for (int i = 0; i < n; ++i) if (L[i].row == cs.row && i != st.sel && (best < 0 || (dx > 0 ? L[i].col < L[best].col : L[i].col > L[best].col))) best = i;
             ns = best;
         }
+        if (ns < 0 && GridPaged(w)) {   // (the next page has nothing on this row: its nearest tile)
+            int best = 1 << 30;
+            for (int i = 0; i < n; ++i) if (L[i].col == cs.col + dx) { int d = abs(L[i].row - cs.row); if (d < best) { best = d; ns = i; } }
+        }
         if (ns < 0) return false;
         st.wantCol = -1;
     }
     if (dy) {
         int nr = cs.row + dy;
-        if ((nr < 0 || nr >= GridRowsOf(L)) && w.wrap && !g_moveHeld && GridRowsOf(L) > 1) nr = nr < 0 ? GridRowsOf(L) - 1 : 0;   // (wraps: top <-> bottom)
+        if ((nr < 0 || nr >= GridRowsOf(L)) && (w.wrap || GridPaged(w)) && !g_moveHeld && GridRowsOf(L) > 1) nr = nr < 0 ? GridRowsOf(L) - 1 : 0;   // (wraps: top <-> bottom)
         if (nr < 0 || nr >= GridRowsOf(L)) return false;
         if (w.type == W_LISTBOX) { g_menu.lastDir[w.group] = dy < 0 ? -1 : 1; (dy < 0 ? g_menu.flashU : g_menu.flashD) = g_menu.t; }
         // the same column on screen (short rows can be moved across; a whole-row tile keeps the column you came from)
@@ -601,7 +616,7 @@ static bool GridMove(Widget& w, int dx, int dy) {
         if (cs.span == 1) st.wantCol = (int)lroundf(vis);
         float best = 1e9f;
         for (int i = 0; i < n; ++i) {
-            if (L[i].row != nr) continue;
+            if (L[i].row != nr || (GridPaged(w) && L[i].col / std::max(1, w.cols) != cs.col / std::max(1, w.cols))) continue;   // (paged: on its page)
             float lo = L[i].col + GridRowShift(w, L, nr), d = vis < lo ? lo - vis : vis > lo + L[i].span - 1 ? vis - (lo + L[i].span - 1) : 0.f;
             if (d < best) { best = d; ns = i; }
         }
@@ -848,6 +863,9 @@ static void DrawGrid(ImDrawList* dl, const Page* p, Widget& w, bool on, float sc
     auto& els = MenuElems();
     std::vector<int> order; for (int i : DrawOrder(els)) if (InGroup(els[i].group, w.group) && els[i].visible && GridPiece(els[i])) order.push_back(i);
     if (order.empty()) return;
+    const bool paged = GridPaged(w) && !preview;
+    const int real = n;   // (paged: the free places of its last page come after, for its "empty" pieces)
+    if (paged) { const int per = cols * rows; while (n % per) { items.push_back(GItem()); ++n; } }
     // slider tiles: the fill piece (as laid out in the first tile) is the bar's full length; the tab moves along it
     const Elem* fillPc = nullptr;
     for (int i : order) if (els[i].role == "fill" && els[i].w > 0.5f) { fillPc = &els[i]; break; }
@@ -894,6 +912,12 @@ static void DrawGrid(ImDrawList* dl, const Page* p, Widget& w, bool on, float sc
             float pad = w.spX * 0.5f + 1.f;
             dl->PushClipRect(ImVec2(ga.x - pad * (gb.x - ga.x) / std::max(1.f, w.gw), -10000), ImVec2(gb.x + pad * (gb.x - ga.x) / std::max(1.f, w.gw), 10000), true);
         }
+    } else if (paged) {   // its pages slide across
+        for (int idx = 0; idx < n; ++idx) {
+            const float cx = L[idx].col - scroll * cols;
+            if (cx > -1.f && cx < (float)cols) at.push_back({idx, cx * px, L[idx].row * py});
+        }
+        dl->PushClipRect(ImVec2(ga.x - 2, -10000), ImVec2(gb.x + 2, 10000), true);
     } else {
         int r0 = (int)floorf(scroll), r1 = r0 + rows + (scroll != (float)r0 ? 1 : 0);
         std::map<int, float> shift; for (int r = r0; r < r1; ++r) shift[r] = GridRowShift(w, L, r);
@@ -947,6 +971,7 @@ static void DrawGrid(ImDrawList* dl, const Page* p, Widget& w, bool on, float sc
             if (cur && selStill) selDrawn = true;
             for (int i : order) {
                 Elem& src = els[i];
+                if ((src.role == "empty") != (idx >= real)) continue;
                 if (src.selOnly && !selHere) continue;
                 if (src.unselOnly && cur) continue;
                 if ((src.tileParity == 1 && idx % 2 == 1) || (src.tileParity == 2 && idx % 2 == 0)) continue;   // (striped rows)
@@ -1309,6 +1334,21 @@ static void MenuChange(Widget& w, int dir, double heldFor) {
 }
 // the selected tile of the open page's selected grid (-1: none); and setting it (a host bringing the cursor back to where
 // the game's own menu was left)
+// the open page's paged grid: menu.page (from 1), menu.pages, and menu.pageprev / menu.pagenext ("1" with a page that way)
+static bool GridPageToken(const std::string& key, std::string& v) {
+    if (key != "menu.page" && key != "menu.pages" && key != "menu.pageprev" && key != "menu.pagenext") return false;
+    v.clear();
+    if (!g_menu.open || g_menu.stack.empty()) return true;
+    for (auto& w : g_widgets) {
+        if (!GridPaged(w) || OwnerPage(w.group) != g_menu.stack.back()) continue;
+        const int n = (int)GridItems(w).size(), per = std::max(1, w.cols) * std::max(1, w.rows), pages = std::max(1, (n + per - 1) / per);
+        auto it = g_menu.grids.find(w.group);
+        const int at = it == g_menu.grids.end() ? 0 : std::max(0, std::min(pages - 1, it->second.top));
+        v = key == "menu.page" ? std::to_string(at + 1) : key == "menu.pages" ? std::to_string(pages) : key == "menu.pageprev" ? (at > 0 ? "1" : "") : (at + 1 < pages ? "1" : "");
+        return true;
+    }
+    return false;
+}
 int MenuSelectedTile() {
     Page* p = g_menu.open ? MenuPage() : nullptr; if (!p) return -1;
     auto rows = PageRows(*p);
@@ -1794,6 +1834,8 @@ static void GridPanel(Widget& w) {
         }
         PIndent(); if (ImGui::Checkbox("wraps", &w.wrap)) g_dirty = true;
         PTip("Up from the top row goes to the bottom one (and down from the bottom to the top; left / right round\nits row). Holding the button stops at the end, as the game's lists do.");
+        if (w.type == W_GRID) { ImGui::SameLine(); if (ImGui::Checkbox("pages", &w.paged)) g_dirty = true;
+            PTip("Tiles that don't fit go on pages side by side (left / right past the edge turns the page), not on rows\nbelow. {menu.page} / {menu.pages} in a text: the page shown, how many."); }
     }
     {   // align
         static const char* aligns[] = {"left", "centre", "right"};
@@ -2535,6 +2577,7 @@ static void SaveWidgetProps(FILE* f, const Widget& w) {
         fprintf(f, "grid=%d %d %g %g %g %g %g %g %d %d %g %g %g %g %d %d\n", w.cols, w.rows, w.gw, w.gh, w.gx, w.gy, w.refW, w.refH, w.scalePieces ? 1 : 0, w.startAt, c.ox, c.oy, w.spX, w.spY, w.totalRows, w.rowSpace ? 1 : 0);
         if (w.stagger > 0) fprintf(f, "stagger=%g\n", w.stagger);
         if (w.wrap && w.type != W_CAROUSEL) fprintf(f, "gwrap=1\n");
+        if (w.paged) fprintf(f, "gpages=1\n");
         if (!w.moveCmd.empty()) fprintf(f, "gmove=%s\n", Esc(w.moveCmd).c_str());
         // its tiles: "tile=<label>" starts one, the lines after it are its own
         for (int i = 0, n = std::min((int)w.tiles.size(), GridTileCount(w)); i < n; ++i) {
@@ -2615,6 +2658,7 @@ static bool LoadWidgetKey(Widget& w, const std::string& k, const std::string& v)
     else if (k == "num") sscanf(v.c_str(), "%f %f %f %f", &w.min, &w.max, &w.step, &w.value);
     else if (k == "stagger") w.stagger = std::max(0.f, (float)atof(v.c_str()));
     else if (k == "gwrap") w.wrap = atoi(v.c_str()) != 0;
+    else if (k == "gpages") w.paged = atoi(v.c_str()) != 0;
     else if (k == "gmove") w.moveCmd = Unesc(v);
     else if (k == "carousel") { int c = 1, r = 0, h = 1, vt = 0; float us = 0.85f; sscanf(v.c_str(), "%d %d %d %d %f", &c, &r, &h, &vt, &us); w.unselScale = std::max(0.1f, std::min(2.f, us)); w.centred = c != 0; w.wrap = r != 0; w.selStill = h != 0; w.vertical = vt != 0; }
     else if (k == "tile") { Widget t; t.type = W_BUTTON; t.label = Unesc(v); w.tiles.push_back(t); }
